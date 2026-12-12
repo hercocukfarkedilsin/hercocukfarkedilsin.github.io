@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Her Çocuk Fark Edilsin</title>
+<meta name="claude:search" content="Sınıf içi erken fark etme projesi SymbioSense EduBot / CWPF için tanıtım sitesi. Projenin nasıl çalıştığını, pilot uygulama planını ve hayali örnek veriyle bir öğretmen panelini gösterir: kodlu sınıf listesi, ders ders dikkat, okuma hızı ve matematik grafikleri. Defter sayfası görünümünde, kırmızı kalem vurgulu bir eğitim teknolojisi sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, güvenilir, öğretmenden öğretmene
+   IDEA: öğretmenin sınıf defteri; kareli kâğıt, kırmızı kalem
+   PICTURE: sınıfın kuşbakışı oturma planı, kodlu sıralar, kamera
+   COLOUR+TYPE: defter kâğıdı, lacivert mürekkep, kırmızı kalem; Nunito 800 + Nunito Sans
+   LAYOUT: tam genişlik bantlar, en fazla 1240px içerik */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#121821);--card:light-dark(#ffffff,#1a2230);--ink:light-dark(#18243a,#e8edf5);--mute:light-dark(#5a6678,#9aa7ba);--line:light-dark(#dbe2ec,#2c3749);--blue:light-dark(#2f5d9e,#86aee8);--red:light-dark(#c8362b,#ff7f70);--amber:light-dark(#9a6400,#f2b84b);--good:light-dark(#2e7d4f,#6fcf97);--grid:light-dark(#eaeff6,#1e2737)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,"Nunito Sans",sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}p{max-width:68ch;margin:0 0 1em}a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.small{font-size:13px;color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}
+.chip{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid currentColor}
+.c-ok{color:var(--good)}.c-obs{color:var(--mute)}.c-ext{color:var(--amber)}.c-flag{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px)}
+.brand{font:800 18px Nunito,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 16px}.top nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;display:inline-block}.top nav a:hover{color:var(--ink)}
+@media(max-width:900px){.top{position:static}}
+</style>
+<div class="wrap"><a class="brand" href="#proje">Her Çocuk Fark Edilsin</a>
+<nav aria-label="Bölümler"><a href="#nasil">Nasıl çalışır</a><a href="#pilot">Pilot planı</a><a href="#panel">Öğretmen paneli</a><a href="#ilkeler">İlkeler</a><a href="#iletisim">İletişim</a></nav></div>
+</header>
+
+<section id="proje" class="band hero"><style>
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,52px);line-height:1.05;margin-bottom:.35em}.eyebrow{font-weight:700;color:var(--red);margin:0 0 10px}.lead{font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}.facts li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+#plan{min-height:430px}.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#plan{min-height:360px}}
+</style>
+<div class="wrap">
+<div><p class="eyebrow">SymbioSense EduBot · CWPF</p><h1>Her çocuk fark edilsin</h1>
+<p class="lead">Öğretmenin gözlemi ile uzman arasında bir köprü. Sınıftaki kamera ve tabletler her çocuğun derse yönelimini, okuma hızını ve matematik çalışmasını yalnızca sayılarla izler. Bir çocuk birkaç ders üst üste kendi olağan düzeyinden belirgin biçimde uzaklaşırsa öğretmen bunu erkenden görür.</p>
+<ul class="facts"><li>Görüntü saklanmaz</li><li>İsim yok, yalnızca kod</li><li>Tanı koymaz</li><li>İnternet gerekmez</li></ul></div>
+<div><figure class="fig" id="plan" style="margin:0"><svg id="planSvg" role="img" aria-label="Sınıfın kuşbakışı planı: tahta üstünde kamera, dört sırada 24 oturma yeri, kodlu öğrenciler"></svg></figure>
+<div class="legend"><span><i class="dot" style="background:var(--red)"></i>Daha yakından incele</span><span><i class="dot" style="background:var(--amber)"></i>Gözlem uzatıldı</span><span><i class="dot" style="background:var(--grid);border:1px solid var(--line)"></i>Kendi düzeyinde</span><span><i class="dot" style="border:2px dashed var(--blue)"></i>Tavan kamerası (derin sınıflarda)</span></div>
+<p class="small" style="margin-top:6px">Plan, aşağıdaki öğretmen panelindeki hayali örnek sınıftan çizilir.</p></div>
+</div></section>
+
+<section id="nasil" class="band"><style>
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s}.steps h3::before{content:counter(s) ". ";color:var(--red)}.steps p{margin:0;color:var(--mute)}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><h2>Nasıl çalışır</h2>
+<p>Sistem çocuğa bakan bir göz değil, öğretmene yardım eden bir defterdir. Görüntü sayıya dönüşür ve hemen silinir; her çocuk yalnızca kendi geçmişiyle karşılaştırılır.</p>
+<ol class="steps">
+<li class="card"><h3>Görür, kaydetmez</h3><p>Tahtanın üstündeki kamera sınıfı izler; derin sınıflarda tavana ikinci bir kamera eklenir. Görüntü yalnızca bellekte birkaç kare tutulur ve hemen silinir, diske hiçbir görüntü yazılmaz.</p></li>
+<li class="card"><h3>Sayıya çevirir</h3><p>Her oturma yeri için yalnızca sayılar çıkar: derse ya da göreve yönelme oranı, hareket, varlık. Tablet her görevin okuma ve cevaplama süresini, doğruluğunu ekler.</p></li>
+<li class="card"><h3>Çocuğu kendisiyle karşılaştırır</h3><p>İlk derslerden her çocuğun kendi başlangıç düzeyi çıkarılır. Çocuk sınıf arkadaşlarıyla değil, yalnızca kendi önceki dersleriyle karşılaştırılır.</p></li>
+<li class="card"><h3>Öğretmene haber verir</h3><p>Sapma birkaç ders üst üste sürerse panelde "Daha yakından incele" notu çıkar. Bu bir tanı değildir; öğretmen kendi gözlemiyle birleştirir, gerekirse rehberlik servisiyle paylaşır.</p></li>
+</ol></div></section>
+
+<section id="pilot" class="band" style="background:var(--card);border-block:1px solid var(--line)"><style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:12px}
+.need{width:100%;border-collapse:collapse}.need th,.need td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}.need th{width:34%;font-weight:700}
+.time{list-style:none;padding:0;margin:0}.time li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.time b{font-family:Nunito,sans-serif;color:var(--blue)}
+.status{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><h2>Bir sınıfta uygulanabilir mi?</h2>
+<p>Evet: okulda zaten bulunan bir dizüstü bilgisayar, bir USB kamera ve tabletlerle çalışır. Ekran kartı ya da internet bağlantısı gerekmez; bütün veri sınıftaki bilgisayarda kalır.</p>
+<div class="pgrid">
+<div><h3>Gerekenler</h3><table class="need"><tbody>
+<tr><th>Bilgisayar</th><td>Piyasadaki sıradan bir dizüstü bilgisayar; ekran kartı gerekmez.</td></tr>
+<tr><th>Kamera</th><td>Tahtanın üstüne bir USB kamera. Derinliği yaklaşık 7 metreyi geçen sınıfta tavana ikinci kamera.</td></tr>
+<tr><th>Tablet</th><td>Görevler için öğrenci tabletleri; tablet, ekranında kısa bir ışık deseniyle kendi sırasına kendiliğinden eşleşir.</td></tr>
+<tr><th>Ağ</th><td>İnternet gerekmez; sınıf içinde şifreli yerel ağ.</td></tr>
+<tr><th>Kurulum</th><td>Masa düzeni bir kez girilir, birkaç masaya ayar kâğıdı konur; sistem kameraların yerini kendisi hesaplar.</td></tr>
+</tbody></table></div>
+<div><h3>Pilot takvimi (bir sınıf)</h3><ol class="time">
+<li><b>1. hafta</b><span>Okul ve veli izinleri, kurulum ve ayar. Çocuklara yalnızca kod verilir.</span></li>
+<li><b>2.–3. hafta</b><span>Başlangıç düzeyi: ilk derslerde her çocuğun kendi olağan değerleri çıkarılır.</span></li>
+<li><b>4.–6. hafta</b><span>Gözlem. Bildirimler öğretmen ve rehber öğretmen tarafından birlikte değerlendirilir.</span></li>
+<li><b>Sonunda</b><span>Okul ve üniversite için grup düzeyinde rapor; isim ve kod içermez, 10 kişiden küçük gruplar gösterilmez.</span></li>
+</ol>
+<h3 style="margin-top:20px">Pilotta neyi ölçeceğiz</h3>
+<p style="margin:0">Sistemin her oturma yerini ne kadar güvenilir ölçebildiğini, bildirimlerin öğretmenin kendi gözlemiyle ne kadar örtüştüğünü ve öğretmene ne kadar zaman kazandırdığını.</p></div>
+</div>
+<div class="status"><b>Şu anki durum:</b> Prototip çalışıyor · Türkiye'de ve Almanya'da patent başvurusu yapıldı (TÜRKPATENT 2026/022820, DPMA 10 2026 153 122.9) · Pilot okul planlanıyor.</div>
+</div></section>
+
+<section id="panel" class="band"><style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1.1 Nunito,sans-serif}.kpi span{color:var(--mute);font-size:14px}
+.pan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tabs button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:var(--card)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.list{width:100%;border-collapse:collapse;font-size:15px}.list th,.list td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.list th:first-child,.list td:first-child,.list th:last-child,.list td:last-child{text-align:left}
+.list th{font-size:13px;color:var(--mute);font-weight:700}.list .on{background:color-mix(in srgb,var(--blue) 9%,transparent)}.list tr.sel td{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.list button{font:700 15px "Nunito Sans",sans-serif;background:none;border:0;color:var(--blue);cursor:pointer;min-height:36px;padding:0;text-decoration:underline;text-underline-offset:3px}
+#chartFig{min-height:300px}.short{min-height:230px}.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--card);font-size:13px;font-weight:700;padding:4px 8px;border-radius:6px;transform:translate(-50%,-120%);opacity:0;white-space:nowrap}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}textarea{width:100%;min-height:140px;font:15px/1.4 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:var(--card);cursor:pointer;margin:10px 8px 0 0}.btn.alt{background:none;color:var(--blue)}
+@media(max-width:980px){.pan{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.list{font-size:14px}}
+</style>
+<div class="wrap"><h2>Öğretmen paneli</h2>
+<p>Öğretmenin ders sonunda gördüğü ekran. Listede çocuklar yalnızca koduyla görünür; isimlerle eşleşme öğretmenin kendi şifreli dosyasındadır. Bir koda tıklayınca o çocuğun ders ders grafiği açılır.</p>
+<p class="small" id="srcNote">Örnek veri: hayali bir 4. sınıf, 24 öğrenci, 12 ders. Hiçbir gerçek öğrenciye ait değildir.</p>
+<div class="kpis" id="kpis"></div>
+<div class="tabs" role="tablist" aria-label="Ölçüm" id="tabs">
+<button role="tab" data-m="att" aria-selected="true">Dikkat</button><button role="tab" data-m="read" aria-selected="false">Okuma hızı</button><button role="tab" data-m="math" aria-selected="false">Matematik</button></div>
+<div class="pan">
+<div class="card"><div class="scroll"><table class="list" id="list"></table></div><p class="small" style="margin:10px 0 0">Değerler son üç geçerli dersin ortalamasıdır.</p></div>
+<div class="card"><h3 id="who"></h3><p id="note" style="margin-bottom:8px"></p>
+<figure class="fig" id="chartFig" style="margin:0"><svg id="chart" role="img" aria-label="Seçilen öğrencinin ders ders grafiği"></svg><div class="tip"></div></figure>
+<p class="small" style="margin:8px 0 0">Gri bant: çocuğun ilk üç dersten çıkan kendi olağan aralığı. Kırmızı nokta: bu aralığın belirgin dışında kalan ders. "yok": devamsız ya da ölçülemeyen ders; eksik ders düşük değer sayılmaz.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3 id="classTitle">Sınıfın ders ders ortanca değeri</h3>
+<figure class="fig short" style="margin:0"><svg id="classChart" role="img" aria-label="Sınıfın ders ders ortanca değeri"></svg><div class="tip"></div></figure></div>
+<details class="card"><summary>Kendi ölçümlerinizi yapıştırın</summary>
+<p class="small">Her satır: kod, ders numarası, dikkat (%), okuma hızı (kelime/dk), matematik doğruluk (%). Kod sütununa asla isim yazmayın. Veri yalnızca bu sayfada, sizin tarayıcınızda işlenir.</p>
+<textarea id="csv" spellcheck="false">kod,ders,dikkat,okuma,matematik
+4A-01,1,72,88,80
+4A-01,2,70,90,85</textarea>
+<button class="btn" id="apply" type="button">Uygula</button><button class="btn alt" id="reset" type="button">Örnek veriye dön</button><p class="small" id="msg" aria-live="polite"></p></details>
+</div></section>
+
+<section id="ilkeler" class="band" style="background:var(--card);border-block:1px solid var(--line)"><style>
+.prin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:12px}.prin div{border-top:2px solid var(--ink);padding-top:12px}.prin p{color:var(--mute);margin:0}
+@media(max-width:860px){.prin{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.prin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap"><h2>Çocuğun korunması önce gelir</h2>
+<div class="prin">
+<div><h3>Görüntü kaydedilmez</h3><p>Kamera görüntüsü bellekte işlenip silinir; ekranda hiçbir zaman kamera görüntüsü gösterilmez. Ses hiç alınmaz.</p></div>
+<div><h3>İsim yok</h3><p>Sistem yalnızca 4A-07 gibi kodlarla çalışır. Kod ile isim arasındaki eşleşme öğretmenin şifreli dosyasındadır.</p></div>
+<div><h3>Tanı yok</h3><p>Sistem bir çocuğa hastalık ya da bozukluk adı vermez. Yalnızca "kendi düzeyinden uzaklaştı" der; değerlendirme uzmanındır.</p></div>
+<div><h3>Yüz tanıma ve duygu tahmini yok</h3><p>Yüzden kimlik çıkarılmaz, yüz ifadesi değerlendirilmez, duygu ya da kişilik tahmini yapılmaz.</p></div>
+<div><h3>Veri sınıfta kalır</h3><p>Bilgisayar internete bağlanmaz. Üst makamlara yalnızca grup düzeyinde sayılar gider.</p></div>
+<div><h3>Son söz öğretmenin</h3><p>Her bildirimi öğretmen kendi gözlemiyle birlikte değerlendirir; sistem hiçbir kararı kendisi vermez.</p></div>
+</div></div></section>
+
+<footer id="iletisim" class="band"><div class="wrap"><h2>İletişim</h2>
+<p><b>Murat DEMİR</b>, sınıf öğretmeni, Diyarbakır. Proje sahibi ve geliştiricisi.</p>
+<p>E-posta: <a id="mail" href="#iletisim">dile007 [at] gmail.com</a></p>
+<style>
+.cf{display:grid;gap:10px;max-width:640px;margin:18px 0}
+.cf label{display:grid;gap:4px;font-weight:600}
+.cf input,.cf textarea{font:inherit;font-size:16px;padding:10px 12px;border:2px solid currentColor;border-radius:10px;background:transparent;color:inherit}
+.cf textarea{min-height:110px}
+.cf .row{display:flex;flex-wrap:wrap;gap:10px}
+.cf button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.cf button.pri{background:#c8371e;border-color:#c8371e;color:#fff}
+#cfOk{min-height:1.4em}
+</style>
+<form class="cf" id="cf" novalidate>
+<p class="small">Pilot uygulamaya katılmak ya da bilgi almak isterseniz yazın. Lütfen hiçbir çocuğun adını ya da kişisel bilgisini yazmayın.</p>
+<label for="cfAd">Adınız ve göreviniz<input id="cfAd" autocomplete="name" placeholder="Örn. Ayşe Yılmaz, okul müdürü"></label>
+<label for="cfOkul">Okul ve şehir<input id="cfOkul" placeholder="Örn. ... İlkokulu, Diyarbakır"></label>
+<label for="cfMs">Mesajınız<textarea id="cfMs"></textarea></label>
+<div class="row"><button class="pri" type="submit">E-posta programında aç</button><button type="button" id="cfCopy">Metni kopyala</button></div>
+<p id="cfOk" role="status"></p>
+</form>
+<p class="small">© 2026 Murat DEMİR · Patent başvurusu yapıldı (TÜRKPATENT 2026/022820, DPMA 10 2026 153 122.9)</p></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>Math.round(v*100)+'%';
+const M={att:{name:'Dikkat',fmt:pct,axis:pct,head:'Dikkat',max:1,span:.3},read:{name:'Okuma hızı',fmt:v=>Math.round(v)+' kel/dk',axis:v=>String(Math.round(v)),head:'Okuma (kel/dk)',span:30},math:{name:'Matematik doğruluğu',fmt:pct,axis:pct,head:'Matematik',max:1,span:.3}};
+const ST={ok:['✓','Kendi düzeyinde'],obs:['…','Gözlem sürüyor'],ext:['◐','Gözlem uzatıldı'],flag:['!','Daha yakından incele']};
+const RANK={ok:0,obs:1,ext:2,flag:3};
+const chip=s=>`<span class="chip c-${s}"><span aria-hidden="true">${ST[s][0]}</span>${ST[s][1]}</span>`;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function makeSample(){
+  const R=rng(20261209),out=[],N=12,special=['4A-03','4A-07','4A-15','4A-19','4A-22'];
+  for(let i=1;i<=24;i++){
+    const code='4A-'+String(i).padStart(2,'0');
+    const a0=.58+R()*.27;let r0=72+R()*38;const m0=.66+R()*.26;
+    if(code==='4A-15')r0=47;
+    const s={code,att:[],read:[],math:[]};
+    for(let k=0;k<N;k++){
+      let miss=R()<.05;
+      if(special.includes(code))miss=false;
+      if(code==='4A-22')miss=[1,3,4,6,8,9,11].includes(k);
+      let a=a0+(R()-.5)*.08,r=r0+(R()-.5)*8,m=m0+(R()-.5)*.1;
+      if(code==='4A-07'&&k>=9)a-=.27;
+      if(code==='4A-03'&&k===10)a-=.3;
+      if(code==='4A-19'&&k>=9)m-=.33;
+      s.att.push(miss?null:clamp(a,.05,.98));s.read.push(miss?null:Math.max(10,r));s.math.push(miss?null:clamp(m,0,1));
+    }
+    out.push(s);
+  }
+  return out;
+}
+const median=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):null};
+function evaluate(vals){
+  const idx=vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0);
+  const r={st:'obs',M:null,MAD:null,flags:vals.map(()=>false),last:null,n:idx.length};
+  if(idx.length)r.last=idx.slice(-3).reduce((s,i)=>s+vals[i],0)/Math.min(3,idx.length);
+  if(idx.length<3)return r;
+  const ref=idx.slice(0,3).map(i=>vals[i]);
+  r.M=median(ref);r.MAD=Math.max(median(ref.map(v=>Math.abs(v-r.M)))*1.4826,Math.abs(r.M)*.1);
+  idx.slice(3).forEach(i=>{r.flags[i]=Math.abs((vals[i]-r.M)/r.MAD)>2.5});
+  if(idx.length<6)return r;
+  const last3=idx.slice(-3).map(i=>r.flags[i]),hits=last3.filter(Boolean).length;
+  r.st=hits===3?'flag':hits>0?'ext':'ok';
+  return r;
+}
+let data=makeSample(),metric='att',sel='4A-07',sample=true;
+function compute(){
+  data.forEach(s=>{s.ev={};s.status='ok';for(const k of Object.keys(M)){s.ev[k]=evaluate(s[k]);if(RANK[s.ev[k].st]>RANK[s.status])s.status=s.ev[k].st}});
+}
+const lessons=()=>Math.max(...data.map(s=>s.att.length));
+function renderKpis(){
+  const c=k=>data.filter(s=>s.status===k).length;
+  const items=[[data.length,'öğrenci (yalnızca kod)'],[lessons(),'ders kaydı'],[c('flag'),'Daha yakından incele'],[c('ext'),'Gözlem uzatıldı']];
+  $('#kpis').innerHTML=items.map(([n,l])=>`<div class="card kpi"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
+}
+function renderList(){
+  const keys=Object.keys(M);
+  let h=`<thead><tr><th>Kod</th>${keys.map(k=>`<th class="${k===metric?'on':''}">${M[k].head}</th>`).join('')}<th>Durum</th></tr></thead><tbody>`;
+  h+=data.map(s=>`<tr class="${s.code===sel?'sel':''}"><td><button type="button" data-c="${esc(s.code)}" aria-pressed="${s.code===sel}">${esc(s.code)}</button></td>${keys.map(k=>`<td class="${k===metric?'on':''}">${s.ev[k].last==null?'–':esc(M[k].fmt(s.ev[k].last))}</td>`).join('')}<td>${chip(s.status)}</td></tr>`).join('');
+  $('#list').innerHTML=h+'</tbody>';
+}
+function renderDetail(){
+  const s=data.find(x=>x.code===sel)||data[0];if(!s)return;sel=s.code;
+  const e=s.ev[metric],m=M[metric];
+  $('#who').innerHTML=`${esc(s.code)} · ${esc(m.name)} &nbsp;${chip(e.st)}`;
+  let t='';
+  if(e.st==='flag'){const dir=e.last<e.M?'altında':'üstünde';t=`Son üç geçerli derste ${m.name.toLowerCase()} çocuğun kendi başlangıç düzeyinin belirgin ${dir}. Bu bir tanı değildir: uyku, sağlık, evdeki bir değişiklik ya da derse ilgi gibi pek çok neden olabilir. Kendi gözleminizle birlikte değerlendirin; gerekirse rehberlik servisiyle paylaşın.`}
+  else if(e.st==='ext')t='Son üç dersin bazılarında kendi aralığının dışında bir değer var. Ölçüt değiştirilmeden gözlem uzatıldı.';
+  else if(e.st==='obs')t=`Henüz yeterli geçerli ders yok (${e.n} ders; karşılaştırma için en az 6 gerekir). Gözlem sürüyor.`;
+  else t='Değerler çocuğun kendi olağan aralığında.';
+  const all=data.map(x=>x.ev[metric].last).filter(v=>v!=null),cm=median(all);
+  if(e.st==='ok'&&e.last!=null&&cm&&e.last<cm*.75)t+=' Sınıf ortancasının altında olsa da bu çocuk için olağan düzey; sistem çocukları birbiriyle karşılaştırmaz.';
+  $('#note').textContent=t;
+  draw($('#chart'),s[metric],{band:e.M==null?null:[e.M-2.5*e.MAD,e.M+2.5*e.MAD],flags:e.flags,fmt:m.fmt,axis:m.axis,max:m.max,span:m.span});
+}
+function renderClass(){
+  const n=lessons(),vals=[];
+  for(let i=0;i<n;i++){const v=data.map(s=>s[metric][i]).filter(x=>x!=null);vals.push(v.length?median(v):null)}
+  $('#classTitle').textContent='Sınıfın ders ders ortanca değeri: '+M[metric].name.toLowerCase();
+  draw($('#classChart'),vals,{fmt:M[metric].fmt,axis:M[metric].axis,max:M[metric].max,span:M[metric].span});
+}
+function draw(svg,vals,o){
+  svg._v=vals;svg._o=o;const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const m={l:48,r:14,t:12,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,n=vals.length;
+  const xs=i=>m.l+(n<2?iw/2:i*iw/(n-1));
+  let ys=vals.filter(v=>v!=null);if(o.band)ys=ys.concat(o.band);
+  let lo=ys.length?Math.min(...ys):0,hi=ys.length?Math.max(...ys):1;
+  if(o.span&&hi-lo<o.span){const c=(hi+lo)/2;lo=c-o.span/2;hi=c+o.span/2}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;if(lo<0)lo=0;if(o.max!=null&&hi>o.max){lo=Math.max(0,lo-(hi-o.max));hi=o.max}
+  const y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+  let g='';
+  [0,1,2,3].map(j=>lo+(hi-lo)*j/3).forEach(t=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(o.axis(t))}</text>`});
+  if(o.band){const b0=Math.max(lo,o.band[0]),b1=Math.min(hi,o.band[1]);g+=`<rect x="${m.l}" width="${iw}" y="${y(b1)}" height="${Math.max(0,y(b0)-y(b1))}" fill="var(--mute)" opacity=".15" rx="4"/>`}
+  const step=W<520?3:(W<720?2:1);
+  for(let i=0;i<n;i++)if(i%step===0)g+=`<text x="${xs(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${W<520?i+1:'D'+(i+1)}</text>`;
+  let d='',pen=false;
+  vals.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+xs(i).toFixed(1)+' '+y(v).toFixed(1);pen=true});
+  g+=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>`;
+  vals.forEach((v,i)=>{if(v==null){g+=`<text x="${xs(i)}" y="${m.t+ih-6}" text-anchor="middle" font-size="11" fill="var(--mute)">yok</text>`;return}
+    const f=o.flags&&o.flags[i];g+=`<circle cx="${xs(i)}" cy="${y(v)}" r="${f?6:4.5}" fill="${f?'var(--red)':'var(--blue)'}" stroke="var(--card)" stroke-width="2"/>`});
+  g+=`<line class="guide" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mute)" stroke-dasharray="3 3" opacity="0"/><rect class="hit" x="${m.l-10}" y="0" width="${iw+20}" height="${H}" fill="transparent"/>`;
+  svg.innerHTML=g;svg._geo={xs,y,n,m,iw};
+}
+function hover(svg){
+  const tip=svg.parentNode.querySelector('.tip');
+  svg.addEventListener('pointermove',ev=>{const G=svg._geo;if(!G)return;const r=svg.getBoundingClientRect();
+    const i=clamp(Math.round((ev.clientX-r.left-G.m.l)/G.iw*(G.n-1)),0,G.n-1),v=svg._v[i],x=G.xs(i);
+    const gl=svg.querySelector('.guide');if(gl){gl.setAttribute('x1',x);gl.setAttribute('x2',x);gl.setAttribute('opacity','1')}
+    tip.textContent=`Ders ${i+1}: `+(v==null?'yok':svg._o.fmt(v));tip.style.left=clamp(x,60,r.width-60)+'px';tip.style.top=(v==null?G.m.t+40:G.y(v))+'px';tip.style.opacity=1});
+  svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;const gl=svg.querySelector('.guide');if(gl)gl.setAttribute('opacity','0')});
+}
+function drawPlan(){
+  const s=$('#planSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const x0=6,y0=6,w=W-12,h=H-12,cx=x0+w/2;
+  let g=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="16" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>`;
+  g+=`<path d="M${cx} ${y0+30} L${x0+16} ${y0+h-8} L${x0+w-16} ${y0+h-8} Z" fill="var(--blue)" opacity=".07"/>`;
+  const bw=w*.44,bx=x0+(w-bw)/2;
+  g+=`<rect x="${bx}" y="${y0+12}" width="${bw}" height="8" rx="3" fill="var(--ink)"/><text x="${bx-10}" y="${y0+21}" text-anchor="end" font-size="12" fill="var(--mute)">Tahta</text>`;
+  g+=`<rect x="${cx-10}" y="${y0+22}" width="20" height="13" rx="3" fill="var(--blue)"/><text x="${cx+18}" y="${y0+46}" font-size="12" font-weight="700" fill="var(--blue)">Kamera</text>`;
+  const dw=Math.min(92,w*.2);
+  g+=`<rect x="${x0+w-dw-14}" y="${y0+36}" width="${dw}" height="26" rx="5" fill="none" stroke="var(--mute)"/><text x="${x0+w-14-dw/2}" y="${y0+53}" text-anchor="middle" font-size="12" fill="var(--mute)">Öğretmen</text>`;
+  const top=y0+80,bot=y0+h-10,rh=(bot-top)/4,gw=(w-28)/3;let k=0;
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++){
+    const gx=x0+14+c*gw,tw=gw*.74,tx=gx+(gw-tw)/2,ty=top+r*rh,th=Math.min(16,rh*.22);
+    g+=`<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="4" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+    for(let q=0;q<2;q++){
+      const st=data[k++],rad=clamp(Math.min(rh*.21,tw*.18),9,15),sx=tx+tw*(q?.73:.27),sy=ty+th+rad+4;
+      const f=!st?'var(--grid)':st.status==='flag'?'var(--red)':st.status==='ext'?'var(--amber)':'var(--grid)';
+      const tc=st&&(st.status==='flag'||st.status==='ext')?'var(--card)':'var(--ink)';
+      g+=`<circle cx="${sx}" cy="${sy}" r="${rad}" fill="${f}" stroke="var(--line)"/>`;
+      if(st)g+=`<text x="${sx}" y="${sy+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${tc}">${esc(String(st.code).slice(-2))}</text>`;
+    }
+  }
+  const ax=x0+14+gw,ay=top+rh*3-4;
+  g+=`<circle cx="${ax}" cy="${ay}" r="9" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="3 3"/>`;
+  s.innerHTML=g;
+}
+function renderAll(){compute();renderKpis();renderList();renderDetail();renderClass();drawPlan()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;metric=b.dataset.m;
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderList();renderDetail();renderClass()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;sel=b.dataset.c;renderList();renderDetail()});
+$('#apply').addEventListener('click',()=>{
+  const lines=$('#csv').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),map=new Map();let maxL=0,bad=0;
+  const num=v=>v===''||v==null||isNaN(+v)?null:+v;
+  lines.forEach((l,i)=>{const p=l.split(/[;,\t]/).map(t=>t.trim());if(i===0&&isNaN(+p[1]))return;
+    const L=parseInt(p[1],10);if(p.length<5||!p[0]||!(L>=1&&L<=80)){bad++;return}
+    maxL=Math.max(maxL,L);if(!map.has(p[0]))map.set(p[0],{code:p[0],att:[],read:[],math:[]});
+    const s=map.get(p[0]);let a=num(p[2]),m=num(p[4]);if(a!=null&&a>1)a/=100;if(m!=null&&m>1)m/=100;
+    s.att[L-1]=a;s.read[L-1]=num(p[3]);s.math[L-1]=m});
+  if(!map.size){$('#msg').textContent='Veri okunamadı. Örnekteki sütun sırasını kullanın.';return}
+  data=[...map.values()].sort((a,b)=>a.code.localeCompare(b.code,'tr'));
+  data.forEach(s=>['att','read','math'].forEach(k=>{for(let i=0;i<maxL;i++)if(s[k][i]===undefined)s[k][i]=null}));
+  sel=data[0].code;sample=false;$('#srcNote').textContent=`Kendi veriniz: ${data.length} kod, ${maxL} ders. Yalnızca bu tarayıcıda işlendi, hiçbir yere gönderilmedi.`;
+  $('#msg').textContent=bad?`${bad} satır okunamadı ve atlandı.`:'Veri uygulandı.';renderAll()});
+$('#reset').addEventListener('click',()=>{data=makeSample();sel='4A-07';sample=true;$('#srcNote').textContent='Örnek veri: hayali bir 4. sınıf, 24 öğrenci, 12 ders. Hiçbir gerçek öğrenciye ait değildir.';$('#msg').textContent='';renderAll()});
+hover($('#chart'));hover($('#classChart'));
+renderAll();
+const ro=new ResizeObserver(()=>{drawPlan();const a=$('#chart'),b=$('#classChart');if(a._v)draw(a,a._v,a._o);if(b._v)draw(b,b._v,b._o)});
+ro.observe($('#planSvg'));ro.observe($('#chart'));ro.observe($('#classChart'));
+}
+{
+const u='dile007',d='gmail.com',addr=u+'@'+d,m=document.getElementById('mail');
+m.textContent=addr;m.href='mailto:'+addr;
+const v=id=>document.getElementById(id).value.trim(),ok=document.getElementById('cfOk');
+const body=()=>`Ad / görev: ${v('cfAd')}\nOkul / şehir: ${v('cfOkul')}\n\n${v('cfMs')}`;
+document.getElementById('cf').addEventListener('submit',e=>{e.preventDefault();
+  if(!v('cfMs')){ok.textContent='Lütfen bir mesaj yazın.';return}
+  location.href='mailto:'+addr+'?subject='+encodeURIComponent('Her Çocuk Fark Edilsin – iletişim')+'&body='+encodeURIComponent(body());
+  ok.textContent='E-posta programınız açılmadıysa metni kopyalayıp '+addr+' adresine gönderebilirsiniz.'});
+document.getElementById('cfCopy').addEventListener('click',()=>{
+  navigator.clipboard.writeText(body()).then(()=>{ok.textContent='Metin kopyalandı. '+addr+' adresine yapıştırıp gönderebilirsiniz.'}).catch(()=>{ok.textContent='Kopyalanamadı; metni elle seçip kopyalayın.'})});
+}
+</script>
+</body>
+</html>
