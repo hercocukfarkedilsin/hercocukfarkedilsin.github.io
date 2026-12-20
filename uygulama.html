@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<title>Uygulama – Her Çocuk Fark Edilsin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaf6;--card:#fff;--ink:#18243a;--mute:#5a6678;--line:#dbe2ec;--blue:#2f5d9e;--blue2:#e8f0fb;--red:#c8362b;--red2:#fdecea;--amber:#9a6400;--amber2:#fff4dc;--good:#2e7d4f;--good2:#e6f4ec;--grid:#eaeff6;--sun:#ffb800}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Nunito,"Nunito Sans",sans-serif;line-height:1.15;margin:0 0 .5em}
+h2{font-size:26px}h3{font-size:19px}p{margin:0 0 .8em;max-width:75ch}a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(3vw,14px);max-width:1300px;margin:0 auto}
+.brand{font:800 18px Nunito,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;gap:8px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:700 15px "Nunito Sans",sans-serif;border:0;background:none;color:var(--mute);padding:10px 12px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue2);color:var(--blue)}
+.tabs button:hover{color:var(--ink)}
+.trust{background:#1b2a4a;color:#fff;font-size:13.5px;font-weight:600}
+.trust .in{display:flex;flex-wrap:wrap;gap:4px 22px;padding:6px max(3vw,14px);max-width:1300px;margin:0 auto}
+.trust span::before{content:"✓ ";color:var(--sun)}
+main{max-width:1300px;margin:0 auto;padding:22px max(3vw,14px) 60px}
+section[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
+input,select{font:16px "Nunito Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input[type=number]{width:110px}
+.btn{font:700 15px "Nunito Sans",sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.red{background:var(--red);border-color:var(--red)}
+.btn.good{background:var(--good);border-color:var(--good)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.small{font-size:13.5px;color:var(--mute)}
+.chip{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid currentColor}
+.c-ok{color:var(--good);background:var(--good2)}.c-obs{color:var(--mute);background:#f2f4f7}.c-ext{color:var(--amber);background:var(--amber2)}.c-flag{color:var(--red);background:var(--red2)}
+.note{border-left:4px solid var(--sun);background:#fffaf0;padding:10px 14px;border-radius:8px;margin:10px 0;font-size:14.5px}
+.warn{border-left:4px solid var(--red);background:var(--red2);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:14.5px}
+.sample{background:var(--amber2);color:var(--amber);border:1px solid #f0d9a8;padding:8px 14px;border-radius:10px;font-weight:700;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+/* seating plan */
+.board{background:#2f4f3f;color:#e8f3ea;text-align:center;font:800 14px Nunito,sans-serif;letter-spacing:.2em;padding:8px;border-radius:8px;margin:0 auto 14px;max-width:520px}
+.plan{display:grid;gap:8px;justify-content:center}
+.plan .rowlab{font-size:12px;color:var(--mute);font-weight:700;align-self:center;text-align:right;padding-right:4px}
+.seat{width:70px;height:50px;border:2px solid var(--line);border-radius:10px;background:#fff;font:800 14px Nunito,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.seat.empty{color:#aab3c2;font-weight:600;border-style:dashed}
+.seat.sel{border-color:var(--sun);box-shadow:0 0 0 3px #ffe199}
+.seat.focus{box-shadow:0 0 0 3px #8e6bff;position:relative}.seat.focus::after{content:"🔍";position:absolute;top:-10px;right:-8px;font-size:14px}
+.pm{font-weight:700;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.fcard canvas{width:100%;height:auto;background:#111;border-radius:10px;display:block}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pool button{font:800 13px Nunito,sans-serif;border:1px solid var(--blue);color:var(--blue);background:var(--blue2);border-radius:8px;padding:5px 9px;cursor:pointer}
+/* camera */
+.cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.vwrap{position:relative;background:#111;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+.vwrap video{width:100%;height:100%;object-fit:contain;display:block}
+.vwrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.live{display:inline-flex;gap:8px;align-items:center;font-weight:800;color:var(--red)}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+/* task */
+#taskStage{position:fixed;inset:0;background:#fffdf7;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#taskStage[hidden]{display:none}
+.tprompt{font:900 clamp(40px,8vw,96px) Nunito,sans-serif;color:var(--ink);text-align:center;margin-bottom:28px;letter-spacing:.02em}
+.tq{font:800 clamp(20px,3vw,30px) Nunito,sans-serif;color:var(--mute);margin-bottom:14px;text-align:center}
+.topts{display:flex;gap:clamp(14px,3vw,34px);flex-wrap:wrap;justify-content:center}
+.topts button{min-width:clamp(120px,18vw,220px);min-height:clamp(100px,16vw,170px);font:900 clamp(34px,6vw,70px) Nunito,sans-serif;border:4px solid var(--blue);background:#fff;color:var(--ink);border-radius:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:10px}
+.topts button:active{background:var(--blue2)}
+.tprog{position:absolute;top:18px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.tprog i{width:12px;height:12px;border-radius:50%;background:#e1e6ee}.tprog i.d{background:var(--blue)}
+.texit{position:absolute;top:12px;right:14px;font-size:13px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.codes{display:flex;flex-wrap:wrap;gap:8px}
+.codes button{font:800 16px Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;min-width:84px}
+.codes button.on{border-color:var(--blue);background:var(--blue2);color:var(--blue)}
+/* charts */
+.sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sm figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.sm figcaption{font:800 15px Nunito,sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sm svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#tip{position:fixed;z-index:60;pointer-events:none;background:#1b2a4a;color:#fff;font-size:13px;padding:6px 9px;border-radius:7px;max-width:240px;display:none}
+.printonly{display:none}
+@media print{
+ .top,.trust,.noprint,.tabs,#tip{display:none!important}
+ body{background:#fff}main{padding:0}
+ section{display:none!important}section.printing{display:block!important}
+ .card{border:0;padding:0}.printonly{display:block}
+ .sm figure{break-inside:avoid}
+}
+body.pcodes #t-sinif .card{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="8" fill="#ffcf3a"/><g stroke="#ffb800" stroke-width="2.6" stroke-linecap="round"><path d="M15 2v3M15 25v3M2 15h3M25 15h3M5.8 5.8l2.1 2.1M22.1 22.1l2.1 2.1M5.8 24.2l2.1-2.1M22.1 7.9l2.1-2.1"/></g><circle cx="12.3" cy="13.6" r="1.2" fill="#1b2a4a"/><circle cx="17.7" cy="13.6" r="1.2" fill="#1b2a4a"/><path d="M11.8 17q3.2 2.6 6.4 0" fill="none" stroke="#1b2a4a" stroke-width="1.5" stroke-linecap="round"/></svg>Her Çocuk Fark Edilsin · Uygulama</a>
+<nav class="tabs" role="tablist">
+<button data-tab="sinif" aria-selected="true">1 · Sınıf</button>
+<button data-tab="plan">2 · Oturma planı</button>
+<button data-tab="kamera">3 · Kamera</button>
+<button data-tab="gorev">4 · Tablet görevi</button>
+<button data-tab="rapor">5 · Raporlar</button>
+<button data-tab="veri">6 · Veri</button>
+</nav></div></header>
+<div class="trust"><div class="in"><span>Görüntü kaydedilmez</span><span>İsim yok, yalnızca kod</span><span>Tanı koymaz</span><span>Veriler yalnızca bu bilgisayarda kalır</span></div></div>
+
+<main>
+<div id="sampleBar" class="sample" hidden>Örnek (sahte) veri gösteriliyor. Gerçek bir çocuğa ait değildir. <button class="btn ghost noprint" id="btnClearSample">Örnek veriyi sil</button></div>
+
+<!-- 1 SINIF -->
+<section id="t-sinif">
+<div class="card">
+<h2>Sınıf</h2>
+<p>Çocukların adları sisteme hiç girilmez. Her çocuğa bir kod verilir (örneğin 4A-07). Hangi kodun hangi çocuğa ait olduğunu yalnızca öğretmen, kâğıt üzerinde bilir.</p>
+<div class="row">
+<label class="f">Sınıf kodu<input id="inCls" maxlength="4" placeholder="4A" style="width:110px;text-transform:uppercase"></label>
+<label class="f">Sınıf düzeyi<select id="inGrade"><option value="1">1. sınıf</option><option value="2">2. sınıf</option><option value="3">3. sınıf</option><option value="4" selected>4. sınıf</option></select></label>
+<label class="f">Öğrenci sayısı<input id="inN" type="number" min="1" max="60" value="36"></label>
+<label class="f">Dizi sayısı (soldan sağa)<input id="inDesks" type="number" min="1" max="5" value="3"></label>
+<label class="f">Bir dizideki sıra sayısı<input id="inRows" type="number" min="1" max="10" value="6"></label>
+<label class="f">Bir sırada oturan<select id="inPer"><option value="1">1 öğrenci</option><option value="2" selected>2 öğrenci</option><option value="3">3 öğrenci</option></select></label>
+<button class="btn" id="btnCreate">Sınıfı oluştur</button>
+</div>
+<p class="small" style="margin-top:10px">Örnek: 3 dizi, her dizide 6 sıra, her sırada 2 öğrenci = 18 sıra, 36 öğrenci. "Dizi", tahtaya bakarken soldan sağa yan yana duran sıra sütunlarıdır.</p>
+</div>
+<div class="card" id="clsInfo" hidden>
+<div class="row" style="justify-content:space-between;align-items:center"><h3 id="clsTitle" style="margin:0"></h3>
+<div class="row"><button class="btn ghost" id="btnAddPupil">+ Öğrenci ekle</button><button class="btn ghost" id="btnPrintCodes">Kod listesini yazdır</button></div></div>
+<div class="codes" id="codeList" style="margin-top:12px"></div>
+<p class="small" style="margin-top:10px">Kod listesini yazdırıp çocukların adlarını <b>kâğıda elle</b> yazın. Bu kâğıt sınıfta, sizde kalır; sisteme girmez.</p>
+</div>
+<div class="card" id="demoCard">
+<h3>Göstermek için örnek veri</h3>
+<p>Yetkililere uygulamayı göstermek için hazır, sahte bir sınıf yükleyebilirsiniz. Raporlar ve grafikler dolu görünür. Örnek veri gerçek çocuklara ait değildir; istediğiniz an silinir.</p>
+<button class="btn ghost" id="btnSample">Örnek veriyi yükle</button>
+</div>
+<div class="printonly" id="codeSheet"></div>
+</section>
+
+<!-- 2 PLAN -->
+<section id="t-plan" hidden>
+<div class="card">
+<h2>Bugünkü oturma planı</h2>
+<p>Veri sıraya değil, o sırada oturan çocuğun <b>koduna</b> yazılır. Bu yüzden her ders başında planı kontrol edin. Yer değiştiren çocuk varsa önce bir sıraya, sonra diğerine dokunun: iki sıradaki kodlar yer değiştirir. Bir öğrenciyi ayrıca yakından izlemek için "🔍 Yakın izlemeye al"ı seçip onun sırasına dokunun.</p>
+<div class="row" style="justify-content:center;gap:10px 24px;margin:4px 0 12px"><label class="pm"><input type="radio" name="pm" value="swap" checked> Yer değiştir</label><label class="pm"><input type="radio" name="pm" value="focus"> 🔍 Yakın izlemeye al</label></div>
+<div class="board">T A H T A</div>
+<div class="plan" id="planGrid"></div>
+<div class="row" style="margin-top:14px;justify-content:center">
+<button class="btn ghost" id="btnEmptySeat" disabled>Seçili sırayı boşalt</button>
+<button class="btn good" id="btnPlanOk">Plan doğru – bugünkü dersi onayla</button>
+</div>
+<p class="small" id="planStatus" style="text-align:center;margin-top:8px"></p>
+<p id="focusList" style="text-align:center;margin:6px 0 0"></p>
+<h3 style="margin-top:18px">Sırası olmayanlar (bugün gelmeyenler)</h3>
+<p class="small">Seçili boş bir sıraya yerleştirmek için koda dokunun.</p>
+<div class="pool" id="pool"></div>
+</div>
+</section>
+
+<!-- 3 KAMERA -->
+<section id="t-kamera" hidden>
+<div class="card">
+<h2>Kamera gözlemi</h2>
+<p>Kamera görüntüsü <b>kaydedilmez</b>. Görüntü yalnızca ekranda görünür; uygulama her sıra için "yüz görünüyor mu?" sorusunun cevabını sayıya çevirir ve görüntüyü hemen bırakır. Yüz tanıma yapılmaz; kimin nerede oturduğunu oturma planından alır.</p>
+<div class="row">
+<button class="btn" id="btnCamPerm">Kameralara izin ver</button>
+<label class="f">Kamera A (tahtanın üstü)<select id="selCamA"><option value="">— seçin —</option></select></label>
+<label class="f">Gördüğü sıralar<span><input id="aFrom" type="number" min="1" value="1" style="width:70px"> – <input id="aTo" type="number" min="1" value="3" style="width:70px"></span></label>
+<label class="f">Kamera B (tavan)<select id="selCamB"><option value="">— kullanma —</option></select></label>
+<label class="f">Gördüğü sıralar<span><input id="bFrom" type="number" min="1" value="4" style="width:70px"> – <input id="bTo" type="number" min="1" value="6" style="width:70px"></span></label>
+<button class="btn ghost" id="btnCamOpen">Kameraları aç</button>
+</div>
+<p class="small" id="camMsg" style="margin-top:8px"></p>
+</div>
+<div class="cams" id="camPanels"></div>
+<div id="focusPanel" style="margin-top:16px"></div>
+<div class="card noprint" id="camCtl" hidden>
+<div class="row" style="align-items:center">
+<button class="btn ghost" id="btnCalib">Izgarayı ayarla</button>
+<button class="btn" id="btnLessonStart">Dersi başlat</button>
+<button class="btn red" id="btnLessonStop" hidden>Dersi bitir</button>
+<span id="lessonInfo" class="small"></span>
+</div>
+<p class="small" style="margin-top:8px"><b>Izgarayı ayarla:</b> Görüntüdeki dört sarı köşeyi, o kameranın gördüğü ilk ve son sıraların köşelerine sürükleyin. Her köşenin yanında hangi sıra ve koltuk olduğu yazar. Bunu bir kez yapmanız yeterli; kamera yerinden oynarsa tekrarlayın.</p>
+</div>
+<div id="lessonSummary"></div>
+</section>
+
+<!-- 4 GOREV -->
+<section id="t-gorev" hidden>
+<div class="card">
+<h2>Tablet görevi</h2>
+<p>Yaklaşık 2 dakikalık 20 soru: 4 görev türünden 5'er soru. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca "kaydedildi" işareti görünür.</p>
+<h3>Kodu seçin</h3>
+<div class="codes" id="taskCodes"></div>
+<div class="row" style="margin-top:14px;align-items:center"><button class="btn good" id="btnTaskStart" disabled>Görevi başlat</button><span class="small" id="taskPlanTxt"></span></div>
+</div>
+</section>
+
+<!-- 5 RAPOR -->
+<section id="t-rapor" hidden>
+<div class="card noprint">
+<h2>Raporlar</h2>
+<div class="row"><label class="f">Görünüm<select id="selReport"><option value="sinif">Sınıf özeti</option></select></label>
+<button class="btn ghost" id="btnPrint">Yazdır / PDF</button></div>
+</div>
+<div id="reportBody"></div>
+</section>
+
+<!-- 6 VERI -->
+<section id="t-veri" hidden>
+<div class="card">
+<h2>Veriler</h2>
+<p>Bütün veriler bu bilgisayarda, bu tarayıcının içinde saklanır; internete gönderilmez. Tarayıcı geçmişi ve site verileri silinirse veriler de silinir. Bu yüzden düzenli olarak yedek alın.</p>
+<div class="row">
+<button class="btn" id="btnExport">Yedek al (dosya indir)</button>
+<label class="btn ghost" style="display:inline-block">Yedeği geri yükle<input type="file" id="inImport" accept=".json" hidden></label>
+<button class="btn ghost" id="btnCsv">Görev cevaplarını CSV olarak indir</button>
+<button class="btn red" id="btnWipe">Bütün verileri sil</button>
+</div>
+<p class="small" id="dataStat" style="margin-top:10px"></p>
+</div>
+<div class="card">
+<h3>Bu uygulama ne yapar, ne yapmaz</h3>
+<p><b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır. Birkaç oturum boyunca süren belirgin bir değişiklik görürse öğretmene "daha yakından incele" der.</p>
+<p><b>Yapmaz:</b> Tanı koymaz, duygu okumaz, yüz tanımaz, görüntü ya da ses kaydetmez, isim saklamaz. Son kararı her zaman öğretmen verir; gerekirse rehber öğretmene ya da uzmana yönlendirir.</p>
+<p class="small">Bu bir prototiptir. Eşik değerleri henüz çocuklarla yapılmış bir pilot çalışmayla doğrulanmamıştır.</p>
+</div>
+</section>
+</main>
+
+<div id="taskStage" hidden>
+<button class="texit" id="btnTaskExit">Öğretmen: çık</button>
+<div class="tprog" id="tProg"></div>
+<div id="tBody"></div>
+</div>
+<div id="tip"></div>
+<script>
+"use strict";
+/* ---------- durum ve yardımcılar ---------- */
+const LS='hcfe_uygulama_v1';
+const FA_VER='1.7.15';
+const FA_BASE='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@'+FA_VER;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pad2=n=>String(n).padStart(2,'0');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtD=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'})};
+const fmtDT=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
+const fmtS=x=>x==null?'–':x.toFixed(1).replace('.',',')+' sn';
+const pct=x=>x==null?'–':'%'+Math.round(x*100);
+
+function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],sample:false}}
+let S;
+let memOnly=false;
+function load(){try{const t=localStorage.getItem(LS);S=t?Object.assign(blank(),JSON.parse(t)):blank()}catch(e){memOnly=true;S=blank()}}
+function save(){if(memOnly)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){memOnly=true}}
+load();
+
+/* ---------- sekmeler ---------- */
+function showTab(id){
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
+  $$('main>section').forEach(s=>s.hidden=s.id!=='t-'+id);
+  if(id==='plan')renderPlan();
+  if(id==='gorev')renderTaskCodes();
+  if(id==='rapor')renderReportSelect();
+  if(id==='veri')renderDataStat();
+  if(id==='sinif')renderClass();
+  if(id==='kamera')renderFocusPanel();
+  window.scrollTo(0,0);
+}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function refreshSampleBar(){$('#sampleBar').hidden=!S.sample}
+$('#btnClearSample').onclick=()=>{if(confirm('Örnek veri silinsin mi?')){S=blank();save();refreshSampleBar();showTab('sinif')}};
+
+/* ---------- 1 sınıf ---------- */
+function per(){return S.cls&&S.cls.per||1}
+function dz(){return S.cls&&S.cls.desks||(S.cls?S.cls.cols:1)}
+function seatKeys(){const k=[];if(!S.cls)return k;for(let r=1;r<=S.cls.rows;r++)for(let c=1;c<=S.cls.cols;c++)k.push('r'+r+'c'+c);return k}
+function createClass(code,grade,n,rows,desks,per){
+  S.cls={code,grade,rows,desks,per,cols:desks*per};
+  S.pupils=[];for(let i=1;i<=n;i++)S.pupils.push(code+'-'+pad2(i));
+  S.plan={};const keys=seatKeys();S.pupils.forEach((p,i)=>{if(keys[i])S.plan[keys[i]]=p});
+  S.planOk=null;
+}
+$('#btnCreate').onclick=()=>{
+  const code=($('#inCls').value||'').toUpperCase().replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
+  const g=+$('#inGrade').value,n=+$('#inN').value,r=+$('#inRows').value,dz=+$('#inDesks').value,per=+$('#inPer').value,c=dz*per;
+  if(!code){alert('Sınıf kodunu yazın, örneğin 4A.');return}
+  if(!(n>=1&&n<=60&&r>=1&&r<=10&&dz>=1&&dz<=5)){alert('Sayıları kontrol edin.');return}
+  if(n>r*c&&!confirm('Öğrenci sayısı sıra sayısından fazla. Bazı kodlar sırasız kalacak. Devam edilsin mi?'))return;
+  if((S.cls||S.taskSessions.length)&&!confirm('Mevcut sınıf ve bütün veriler silinip yeni sınıf oluşturulacak. Emin misiniz?'))return;
+  S=blank();createClass(code,g,n,r,dz,per);save();refreshSampleBar();renderClass();
+};
+$('#btnAddPupil').onclick=()=>{if(!S.cls)return;let i=S.pupils.length+1;let code;do{code=S.cls.code+'-'+pad2(i++)}while(S.pupils.includes(code));S.pupils.push(code);save();renderClass()};
+$('#btnPrintCodes').onclick=()=>{
+  $('#codeSheet').innerHTML='<h2>'+esc(S.cls.code)+' · kod listesi</h2><p class="small">Bu kâğıt öğretmende kalır. Adlar sisteme girilmez.</p><table><tr><th>Kod</th><th>Ad Soyad (elle yazın)</th></tr>'+S.pupils.map(p=>'<tr><td style="width:110px;font-weight:800">'+p+'</td><td style="height:30px"></td></tr>').join('')+'</table>';
+  document.body.classList.add('pcodes');$('#t-sinif').classList.add('printing');window.print();$('#t-sinif').classList.remove('printing');document.body.classList.remove('pcodes');
+};
+function renderClass(){
+  refreshSampleBar();
+  const has=!!S.cls;$('#clsInfo').hidden=!has;
+  if(!has)return;
+  $('#inCls').value=S.cls.code;$('#inGrade').value=S.cls.grade;$('#inN').value=S.pupils.length;$('#inRows').value=S.cls.rows;$('#inDesks').value=dz();$('#inPer').value=per();
+  $('#clsTitle').textContent=S.cls.code+' · '+S.cls.grade+'. sınıf · '+S.pupils.length+' öğrenci · '+dz()+' dizi × '+S.cls.rows+' sıra, her sırada '+per()+' öğrenci';
+  $('#codeList').innerHTML=S.pupils.map(p=>'<button disabled>'+p+'</button>').join('');
+}
+
+/* ---------- 2 oturma planı ---------- */
+let selSeat=null;
+function renderPlan(){
+  const g=$('#planGrid');
+  if(!S.cls){g.innerHTML='<p>Önce "Sınıf" sekmesinde sınıfı oluşturun.</p>';$('#pool').innerHTML='';return}
+  const P=per(),D=dz();
+  g.style.gridTemplateColumns='60px '+Array.from({length:D},()=>'repeat('+P+',70px)').join(' 26px ');
+  let h='<div></div>';for(let d=1;d<=D;d++){h+='<div class="rowlab" style="grid-column:span '+P+';text-align:center;padding:0">'+d+'. dizi</div>'+(d<D?'<div></div>':'')}
+  for(let r=1;r<=S.cls.rows;r++){h+='<div class="rowlab">'+r+'. sıra</div>';for(let c=1;c<=S.cls.cols;c++){if(c>1&&(c-1)%P===0)h+='<div></div>';const k='r'+r+'c'+c,p=S.plan[k];h+='<button class="seat'+(p?'':' empty')+(selSeat===k?' sel':'')+(p&&S.focus.includes(p)?' focus':'')+'" data-k="'+k+'" title="'+esc(seatName(k))+'">'+(p||'boş')+'</button>'}}
+  g.innerHTML=h;
+  $$('#planGrid .seat').forEach(b=>b.onclick=()=>seatClick(b.dataset.k));
+  const placed=new Set(Object.values(S.plan));
+  const free=S.pupils.filter(p=>!placed.has(p));
+  $('#pool').innerHTML=free.length?free.map(p=>'<button data-p="'+p+'">'+p+'</button>').join(''):'<span class="small">Bütün kodlar bir sırada.</span>';
+  $$('#pool button').forEach(b=>b.onclick=()=>{if(!selSeat){alert('Önce bir sıraya dokunun.');return}const old=S.plan[selSeat];S.plan[selSeat]=b.dataset.p;S.planOk=null;save();renderPlan()});
+  $('#btnEmptySeat').disabled=!selSeat||!S.plan[selSeat];
+  const ok=S.planOk&&S.planOk.slice(0,10)===today();
+  const fl=S.focus.filter(c=>S.pupils.includes(c));
+  $('#focusList').innerHTML=fl.length?'🔍 Yakın izlenenler: <b>'+fl.join(', ')+'</b> <span class="small">(kaldırmak için "Yakın izlemeye al" seçiliyken koda tekrar dokunun)</span>':'<span class="small">Yakın izlenen öğrenci yok.</span>';
+  $('#planStatus').innerHTML=ok?'<span class="chip c-ok">✓ Bugünkü plan onaylandı ('+fmtDT(S.planOk)+')</span>':'<span class="chip c-ext">Bugünkü plan henüz onaylanmadı</span>';
+}
+function planMode(){const r=document.querySelector('input[name=pm]:checked');return r?r.value:'swap'}
+const FOCUS_MAX=4;
+function seatClick(k){
+  if(planMode()==='focus'){const p=S.plan[k];if(!p)return;const i=S.focus.indexOf(p);if(i>=0)S.focus.splice(i,1);else{if(S.focus.length>=FOCUS_MAX){alert('Aynı anda en fazla '+FOCUS_MAX+' öğrenci yakın izlenebilir.');return}S.focus.push(p)}save();renderPlan();return}
+  if(selSeat&&selSeat!==k){const a=S.plan[selSeat],b=S.plan[k];if(b)S.plan[selSeat]=b;else delete S.plan[selSeat];if(a)S.plan[k]=a;else delete S.plan[k];selSeat=null;S.planOk=null;save()}
+  else selSeat=selSeat===k?null:k;
+  renderPlan();
+}
+$('#btnEmptySeat').onclick=()=>{if(selSeat){delete S.plan[selSeat];S.planOk=null;save();renderPlan()}};
+$('#btnPlanOk').onclick=()=>{if(!S.cls)return;S.planOk=new Date().toISOString();selSeat=null;save();renderPlan()};
+
+/* ---------- 4 görevler ---------- */
+const TYPES={
+  ritmik:{ad:'Ritmik sayma',alan:'matematik',soru:'Sıradaki sayı hangisi?'},
+  toplama:{ad:'Toplama',alan:'matematik',soru:'Sonuç hangisi?'},
+  cikarma:{ad:'Çıkarma',alan:'matematik',soru:'Sonuç hangisi?'},
+  carpma:{ad:'Çarpma',alan:'matematik',soru:'Sonuç hangisi?'},
+  sayi:{ad:'Sayı karşılaştırma',alan:'matematik',soru:'Hangisi daha büyük?'},
+  kelime:{ad:'Kelime ayırt etme',alan:'okuma',soru:'İki kelime aynı mı?'},
+  buyukluk:{ad:'Büyüklük (kontrol)',alan:null,soru:'Hangisi daha büyük?'}
+};
+const TYPE_ORDER=['ritmik','toplama','cikarma','carpma','sayi','kelime','buyukluk'];
+function rotating(g){return g>=2?['ritmik','toplama','cikarma','carpma','sayi','kelime']:['ritmik','toplama','cikarma','sayi','kelime']}
+function sessionTypes(code,g){
+  const k=S.taskSessions.filter(s=>s.code===code).length,rot=rotating(g),n=rot.length;
+  const t=[0,1,2].map(i=>rot[(3*k+i)%n]);t.splice(k%4,0,'buyukluk');return t;
+}
+const WORDS_DIFF=[['bal','dal'],['bul','dul'],['pas','bas'],['kim','kin'],['kuş','kus'],['süt','sut'],['göl','gol'],['bir','dir'],['top','tob'],['ders','dres'],['masa','maşa'],['kalem','kelam'],['nar','mar'],['ayı','aya'],['oda','ode'],['baba','dada'],['para','bara'],['sınıf','sinif'],['kitap','kiapt'],['çiçek','ciçek']];
+const WORDS_SAME=['bal','dal','kuş','süt','göl','top','ders','masa','kalem','nar','oda','baba','para','okul','kitap','çiçek','ağaç','kedi','sıra','tahta'];
+function opts3(ans,alts){const s=new Set([ans]);for(const a of alts){if(a>=0&&!s.has(a))s.add(a);if(s.size===3)break}let d=2;while(s.size<3){s.add(ans+d);d++}return shuffle([...s]).map(v=>({label:String(v),val:v}))}
+function circle(r){return '<svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="'+r.toFixed(1)+'" fill="#2f5d9e"/></svg>'}
+function gen(type,g,i){
+  const alt2=i%2===0;
+  if(type==='ritmik'){
+    const steps=g===1?[1,2,5,10]:g===2?[2,3,5,10]:[3,4,6,25];
+    const s=steps[i%steps.length],a=s*rnd(1,g===1?4:8),ans=a+3*s;
+    return {prompt:a+' · '+(a+s)+' · '+(a+2*s)+' · ?',options:opts3(ans,[ans+1,ans-1,ans+s]),answer:ans,operand:s,alt:''};
+  }
+  if(type==='toplama'||type==='cikarma'){
+    let a,b;
+    if(g===1){ if(alt2){a=rnd(2,9);b=rnd(11-a,9)} else {a=rnd(1,8);b=rnd(1,9-a)} }
+    else if(g===2){a=rnd(2,8)*10+rnd(1,8);const u=a%10;b=alt2?rnd(10-u,9):rnd(1,9-u)}
+    else {a=rnd(2,7)*10+rnd(1,8);const u=a%10;b=rnd(1,3)*10+(alt2?rnd(10-u,9):rnd(0,9-u))}
+    if(type==='toplama'){const ans=a+b;return {prompt:a+' + '+b+' = ?',options:opts3(ans,[ans+1,ans-1,ans+10]),answer:ans,operand:b,alt:alt2?'eldeli':'eldesiz'}}
+    const c=a+b;const ans=a;return {prompt:c+' − '+b+' = ?',options:opts3(ans,[ans+1,ans-1,ans+10]),answer:ans,operand:b,alt:alt2?'onluk_bozan':'bozmayan'};
+  }
+  if(type==='carpma'){
+    const A=g===2?[2,5,10][i%3]:rnd(2,9),B=g===2?rnd(1,10):rnd(2,9),ans=A*B;
+    return {prompt:A+' × '+B+' = ?',options:opts3(ans,[ans+A,ans-A,ans+1]),answer:ans,operand:A,alt:''};
+  }
+  if(type==='sayi'){
+    const d=[1,3,5,7][i%4];let lo=g===1?rnd(1,20-d):rnd(10,99-d);const hi=lo+d;
+    const o=shuffle([lo,hi]);return {prompt:'',options:o.map(v=>({label:String(v),val:v})),answer:hi,operand:d,alt:''};
+  }
+  if(type==='buyukluk'){
+    const r=[1.15,1.3,1.6,2.2][i%4],r1=rnd(28,40),r2=r1*r;
+    const o=shuffle([{label:circle(r1),val:0},{label:circle(r2),val:1}]);return {prompt:'',options:o,answer:1,operand:r,alt:''};
+  }
+  if(type==='kelime'){
+    let w1,w2;if(alt2){const p=WORDS_DIFF[rnd(0,WORDS_DIFF.length-1)];[w1,w2]=Math.random()<.5?p:[p[1],p[0]]}else{w1=w2=WORDS_SAME[rnd(0,WORDS_SAME.length-1)]}
+    return {prompt:w1+'&nbsp;&nbsp;&nbsp;&nbsp;'+w2,options:[{label:'Aynı',val:1},{label:'Farklı',val:0}],answer:w1===w2?1:0,operand:alt2?'farkli':'ayni',alt:''};
+  }
+}
+let selCode=null,RUN=null;
+function renderTaskCodes(){
+  if(!S.cls){$('#taskCodes').innerHTML='<p>Önce sınıfı oluşturun.</p>';return}
+  $('#taskCodes').innerHTML=S.pupils.map(p=>'<button data-p="'+p+'" class="'+(p===selCode?'on':'')+'">'+p+'<br><span class="small">'+S.taskSessions.filter(s=>s.code===p).length+' oturum</span></button>').join('');
+  $$('#taskCodes button').forEach(b=>b.onclick=()=>{selCode=b.dataset.p;renderTaskCodes()});
+  $('#btnTaskStart').disabled=!selCode;
+  $('#taskPlanTxt').textContent=selCode?'Bu oturumdaki görevler: '+sessionTypes(selCode,S.cls.grade).map(t=>TYPES[t].ad).join(', '):'';
+}
+$('#btnTaskStart').onclick=()=>{
+  if(!selCode)return;const g=S.cls.grade;const types=sessionTypes(selCode,g);
+  const blocks=types.map(t=>({type:t,qs:[0,1,2,3,4].map(i=>gen(t,g,i))}));
+  blocks.forEach(b=>shuffle(b.qs));
+  RUN={code:selCode,grade:g,start:new Date().toISOString(),blocks,bi:0,qi:0,items:[],t0:0,timer:null,busy:false};
+  $('#taskStage').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  blockIntro();
+};
+function progDots(){const n=20,d=RUN.items.length;$('#tProg').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<d?'d':'')+'"></i>').join('')}
+function blockIntro(){
+  progDots();const t=RUN.blocks[RUN.bi].type;
+  $('#tBody').innerHTML='<div class="tq">Şimdiki görev</div><div class="tprompt" style="font-size:clamp(34px,6vw,64px)">'+esc(TYPES[t].soru)+'</div><div class="topts"><button id="tReady" style="font-size:clamp(26px,4vw,40px);min-width:260px;border-color:var(--good)">Hazırım</button></div>';
+  $('#tReady').onclick=()=>showQ();
+}
+function showQ(){
+  const b=RUN.blocks[RUN.bi],q=b.qs[RUN.qi];progDots();
+  $('#tBody').innerHTML='<div class="tq">'+esc(TYPES[b.type].soru)+'</div>'+(q.prompt?'<div class="tprompt">'+q.prompt+'</div>':'')+'<div class="topts">'+q.options.map((o,i)=>'<button data-i="'+i+'">'+o.label+'</button>').join('')+'</div>';
+  RUN.busy=false;
+  requestAnimationFrame(()=>{RUN.t0=performance.now()});
+  $$('#tBody .topts button').forEach(btn=>btn.onclick=()=>answer(q.options[+btn.dataset.i].val));
+  clearTimeout(RUN.timer);RUN.timer=setTimeout(()=>answer(null),20000);
+}
+function answer(val){
+  if(!RUN||RUN.busy)return;RUN.busy=true;clearTimeout(RUN.timer);
+  const rt=Math.round(performance.now()-RUN.t0),b=RUN.blocks[RUN.bi],q=b.qs[RUN.qi];
+  RUN.items.push({type:b.type,operand:q.operand,alt:q.alt,correct:val===q.answer,rt:val===null?20000:rt,missed:val===null});
+  $('#tBody').innerHTML='<div class="tprompt" style="color:var(--good)">✓</div><div class="tq">kaydedildi</div>';
+  setTimeout(()=>{
+    RUN.qi++;if(RUN.qi>=b.qs.length){RUN.qi=0;RUN.bi++}
+    if(RUN.bi>=RUN.blocks.length)finishTask();else if(RUN.qi===0)blockIntro();else showQ();
+  },350);
+}
+function finishTask(){
+  S.taskSessions.push({id:'g'+Date.now(),code:RUN.code,grade:RUN.grade,start:RUN.start,items:RUN.items});save();
+  progDots();$('#tBody').innerHTML='<div class="tprompt">Bitti, teşekkürler!</div><div class="topts"><button id="tDone" style="font-size:28px;min-width:280px">Öğretmene dön</button></div>';
+  $('#tDone').onclick=closeTask;RUN=null;
+}
+function closeTask(){$('#taskStage').hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderTaskCodes()}
+$('#btnTaskExit').onclick=()=>{if(RUN&&!confirm('Görev yarıda kesilsin mi? Bu oturum kaydedilmez.'))return;if(RUN)clearTimeout(RUN.timer);RUN=null;closeTask()};
+
+/* ---------- analiz ---------- */
+const Z_ESIK=2.5,ERR_ESIK=0.4,KURUCU=3;
+function analyze(code){
+  const sess=S.taskSessions.filter(s=>s.code===code).sort((a,b)=>a.start<b.start?-1:1);
+  const byType={};
+  sess.forEach((s,si)=>{const g={};s.items.forEach(it=>{(g[it.type]=g[it.type]||[]).push(it)});for(const t in g)(byType[t]=byType[t]||[]).push({s,si,items:g[t]})});
+  let pn=0,pd=0;
+  for(const t in byType){const logs=byType[t].slice(0,KURUCU).flatMap(x=>x.items.filter(i=>i.correct).map(i=>Math.log(i.rt/1000)));if(logs.length>=6){const m=mean(logs);pn+=logs.reduce((s,l)=>s+(l-m)**2,0);pd+=logs.length-1}}
+  const pooled=pd>0?Math.sqrt(pn/pd):0.35;
+  const types={};
+  for(const t of TYPE_ORDER){
+    const L=byType[t];if(!L)continue;
+    const fl=L.slice(0,KURUCU).flatMap(x=>x.items.filter(i=>i.correct).map(i=>Math.log(i.rt/1000)));
+    const ready=L.length>=KURUCU&&fl.length>=6;
+    let base=null;
+    if(ready){const m=mean(fl),n=fl.length,v=fl.reduce((s,l)=>s+(l-m)**2,0)/(n-1);const sd=Math.max(0.08,Math.sqrt((n*v+25*pooled*pooled)/(n+25)));const w=Z_ESIK*1.2533*sd/Math.sqrt(5);base={m,sd,geo:Math.exp(m),lo:Math.exp(m-w),hi:Math.exp(m+w)}}
+    const entries=L.map((x,j)=>{
+      const ok=x.items.filter(i=>i.correct),err=1-ok.length/x.items.length;
+      const med=ok.length?median(ok.map(i=>i.rt/1000)):null;
+      let z=null;if(base&&ok.length)z=(median(ok.map(i=>Math.log(i.rt/1000)))-base.m)/(1.2533*base.sd/Math.sqrt(ok.length));
+      const founding=j<KURUCU;
+      const flag=!founding&&!!base&&(err>=ERR_ESIK||(z!=null&&z>=Z_ESIK));
+      const why=flag?[err>=ERR_ESIK?'hata':null,(z!=null&&z>=Z_ESIK)?'süre':null].filter(Boolean).join('+'):'';
+      return {date:x.s.start,si:x.si,n:x.items.length,nok:ok.length,err,med,z,founding,flag,why};
+    });
+    const nf=entries.filter(e=>e.flag).length;
+    const last5=entries.filter(e=>!e.founding).slice(-5),rf=last5.filter(e=>e.flag).length;
+    types[t]={entries,base,ready,nFlag:nf,recent:rf,dev:rf>=3,watch:rf===2,nEval:entries.filter(e=>!e.founding).length};
+  }
+  const dev=Object.keys(types).filter(t=>types[t].dev);
+  const anyFlag=Object.values(types).some(x=>x.watch);
+  const anyReady=Object.values(types).some(x=>x.ready);
+  let st,cls,note='';
+  if(!sess.length){st='Görev yapılmadı';cls='c-obs'}
+  else if(!anyReady){st='Temel ölçüm sürüyor ('+Math.min(sess.length,KURUCU)+'/'+KURUCU+')';cls='c-obs'}
+  else if(dev.length){st='Daha yakından incele';cls='c-flag'}
+  else if(anyFlag){st='Gözlem uzatıldı';cls='c-ext'}
+  else {st='Kendi düzeyinde';cls='c-ok'}
+  if(dev.length){
+    const ctrl=dev.includes('buyukluk'),al=new Set(dev.filter(t=>t!=='buyukluk').map(t=>TYPES[t].alan));
+    if(ctrl)note='Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.';
+    else if(al.size===1&&al.has('matematik'))note='Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.';
+    else if(al.size===1&&al.has('okuma'))note='Sapma okuma (kelime ayırt etme) görevinde; kontrol görevi kendi düzeyinde.';
+    else note='Sapma birden fazla alanda; kontrol görevi kendi düzeyinde.';
+  }else if(anyFlag)note='Son oturumlarda iki olağandışı sonuç var. Henüz kalıcı değil; gözleme devam.';
+  else if(sess.length&&Object.values(types).some(x=>x.nFlag>0))note='Tek tük olağandışı oturum olağandır; kalıcı bir değişiklik yok.';
+  return {sess,types,status:st,cls,note,dev};
+}
+
+/* ---------- grafik ---------- */
+const tip=$('#tip');
+function tipOn(e){const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.innerHTML=t.dataset.tip;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-250);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+document.addEventListener('pointermove',tipOn);
+function niceMax(v){const s=[2,3,4,5,6,8,10,12,15,20,25,30];for(const x of s)if(v<=x)return x;return Math.ceil(v/10)*10}
+function chartType(t,info){
+  const W=300,H=150,L=34,R=8,T=10,B=24,E=info.entries,n=E.length;
+  const vals=E.map(e=>e.med).filter(v=>v!=null);if(info.base)vals.push(info.base.hi);
+  const ymax=niceMax(Math.max(2,...vals)*1.1);
+  const x=i=>L+(n<=1?(W-L-R)/2:i*(W-L-R)/(n-1)),y=v=>T+(H-T-B)*(1-v/ymax);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(TYPES[t].ad)+' cevap süresi">';
+  const step=ymax<=4?1:ymax<=10?2:ymax<=20?5:10;
+  for(let v=0;v<=ymax+1e-9;v+=step){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6ebf2" stroke-width="1"/><text x="'+(L-5)+'" y="'+(y(v)+4)+'" font-size="10" fill="#5a6678" text-anchor="end">'+v+'</text>'}
+  if(info.base&&n>KURUCU){const x0=x(KURUCU-1),x1=x(n-1);s+='<rect x="'+x0+'" y="'+y(info.base.hi)+'" width="'+(x1-x0)+'" height="'+(y(info.base.lo)-y(info.base.hi))+'" fill="#2f5d9e" opacity=".09"/><line x1="'+x0+'" x2="'+x1+'" y1="'+y(info.base.geo)+'" y2="'+y(info.base.geo)+'" stroke="#2f5d9e" stroke-dasharray="3 3" opacity=".5"/>'}
+  const pts=E.map((e,i)=>e.med==null?null:[x(i),y(e.med)]);
+  let d='';pts.forEach(p=>{if(p)d+=(d?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)});
+  s+='<path d="'+d+'" fill="none" stroke="#2f5d9e" stroke-width="2" stroke-linejoin="round"/>';
+  E.forEach((e,i)=>{
+    const tt=fmtD(e.date)+'<br>Orta süre: '+fmtS(e.med)+'<br>Doğru: '+e.nok+'/'+e.n+(e.founding?'<br><i>temel ölçüm</i>':'')+(e.flag?'<br><b>Olağandışı ('+e.why+')</b>':'');
+    const cx=x(i),cy=e.med==null?y(0)-6:y(e.med);
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="transparent" data-tip="'+esc(tt+(e.med==null?'<br>Doğru cevap yok':''))+'"/>';
+    if(e.med==null){s+='<path d="M'+(cx-5)+' '+(cy-5)+'l10 10M'+(cx+5)+' '+(cy-5)+'l-10 10" stroke="#c8362b" stroke-width="2.5" pointer-events="none"/>';return}
+    if(e.founding)s+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#fff" stroke="#8a96a8" stroke-width="2" pointer-events="none"/>';
+    else if(e.flag)s+='<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#c8362b" stroke="#fff" stroke-width="2" pointer-events="none"/>';
+    else s+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#2f5d9e" stroke="#fff" stroke-width="2" pointer-events="none"/>';
+  });
+  s+='<text x="'+L+'" y="'+(H-6)+'" font-size="10" fill="#5a6678">1. oturum</text><text x="'+(W-R)+'" y="'+(H-6)+'" font-size="10" fill="#5a6678" text-anchor="end">'+n+'. oturum</text>';
+  return s+'</svg>';
+}
+
+/* ---------- 5 raporlar ---------- */
+function renderReportSelect(){
+  const sel=$('#selReport'),cur=sel.value;
+  sel.innerHTML='<option value="sinif">Sınıf özeti</option>'+(S.pupils||[]).map(p=>'<option value="'+p+'">'+p+'</option>').join('');
+  sel.value=[...sel.options].some(o=>o.value===cur)?cur:'sinif';
+  renderReport();
+}
+$('#selReport').onchange=renderReport;
+function camStatsFor(code){
+  const rows=[];S.camSessions.forEach(cs=>{for(const k in cs.seats){const x=cs.seats[k];if(x.code===code)rows.push({date:cs.start,seat:k,...x})}});
+  return rows.sort((a,b)=>a.date<b.date?-1:1);
+}
+function seatLab(r,c){const P=per(),d=Math.ceil(c/P),i=(c-1)%P;const side=P===1?'':P===2?(i===0?' sol':' sağ'):[' sol',' orta',' sağ'][i];return d+'. dizi '+r+'. sıra'+side}
+function seatName(k){const m=/r(\d+)c(\d+)/.exec(k);return m?seatLab(+m[1],+m[2]):k}
+function renderReport(){
+  const v=$('#selReport').value,el=$('#reportBody');
+  if(!S.cls){el.innerHTML='<div class="card"><p>Önce sınıfı oluşturun ya da örnek veriyi yükleyin.</p></div>';return}
+  const head='<div class="printonly"><h2>Her Çocuk Fark Edilsin · rapor</h2><p class="small">'+esc(S.cls.code)+' · '+S.cls.grade+'. sınıf · rapor tarihi '+fmtD(new Date().toISOString())+'</p></div>';
+  const foot='<p class="small" style="margin-top:14px">Bu rapor tanı değildir. Her çocuk yalnızca kendi önceki sonuçlarıyla karşılaştırılır. Sonuçlar öğretmenin gözlemiyle birlikte değerlendirilmeli; gerekirse rehber öğretmene yönlendirme yapılır.</p>';
+  if(v==='sinif'){
+    const rows=S.pupils.map(p=>{const a=analyze(p),cam=camStatsFor(p),cv=cam.length?mean(cam.map(c=>c.visPct)):null;return {p,a,cam,cv}});
+    const order={'c-flag':0,'c-ext':1,'c-ok':2,'c-obs':3};rows.sort((x,y)=>order[x.a.cls]-order[y.a.cls]||(x.p<y.p?-1:1));
+    const cnt=k=>rows.filter(r=>r.a.cls===k).length;
+    el.innerHTML=head+'<div class="card"><h3>'+esc(S.cls.code)+' · sınıf özeti</h3><div class="row" style="gap:10px;margin-bottom:10px"><span class="chip c-flag">Daha yakından incele: '+cnt('c-flag')+'</span><span class="chip c-ext">Gözlem uzatıldı: '+cnt('c-ext')+'</span><span class="chip c-ok">Kendi düzeyinde: '+cnt('c-ok')+'</span><span class="chip c-obs">Temel ölçüm / görev yok: '+cnt('c-obs')+'</span></div>'+
+    '<div style="overflow-x:auto"><table><tr><th>Kod</th><th class="num">Görev oturumu</th><th>Son görev</th><th>Durum</th><th>Not</th><th class="num">Kamera: yüz görünür (ort.)</th><th class="noprint"></th></tr>'+
+    rows.map(r=>'<tr><td><b>'+r.p+'</b></td><td class="num">'+r.a.sess.length+'</td><td>'+(r.a.sess.length?fmtD(r.a.sess[r.a.sess.length-1].start):'–')+'</td><td><span class="chip '+r.a.cls+'">'+r.a.status+'</span></td><td class="small">'+esc(r.a.note)+'</td><td class="num">'+pct(r.cv)+'</td><td class="noprint"><button class="btn ghost" style="padding:5px 10px" data-open="'+r.p+'">Aç</button></td></tr>').join('')+'</table></div>'+foot+'</div>';
+    $$('[data-open]').forEach(b=>b.onclick=()=>{$('#selReport').value=b.dataset.open;renderReport()});
+    return;
+  }
+  const a=analyze(v),cam=camStatsFor(v);
+  let h=head+'<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Kod '+esc(v)+'</h3><span class="chip '+a.cls+'">'+a.status+'</span></div>';
+  if(a.note)h+='<div class="'+(a.cls==='c-flag'?'warn':'note')+'">'+esc(a.note)+'</div>';
+  h+='<h3 style="margin-top:14px">Tablet görevleri: cevaplama süresi</h3>';
+  if(!a.sess.length)h+='<p>Bu kodla henüz görev yapılmadı.</p>';
+  else{
+    h+='<div class="legend"><span><i style="background:#fff;border:2px solid #8a96a8"></i>Temel ölçüm (ilk 3 oturum)</span><span><i style="background:#2f5d9e"></i>Kendi düzeyinde</span><span><i style="background:#c8362b"></i>Olağandışı oturum</span><span style="color:#c8362b;font-weight:800">×</span><span style="margin-left:-12px">Doğru cevap yok</span><span><i style="background:rgba(47,93,158,.15);border-radius:2px"></i>Bu çocuk için beklenen aralık</span></div><div class="sm">';
+    for(const t of TYPE_ORDER){const info=a.types[t];if(!info)continue;
+      const badge=info.dev?'<span class="chip c-flag" title="Son 5 oturumun '+info.recent+' tanesi olağandışı">5 oturumda '+info.recent+'</span>':info.watch?'<span class="chip c-ext" title="Son 5 oturumun 2 tanesi olağandışı">5 oturumda 2</span>':info.ready?'<span class="chip c-ok">düzeyinde</span>':'<span class="chip c-obs">temel ölçüm</span>';
+      h+='<figure><figcaption>'+esc(TYPES[t].ad)+badge+'</figcaption>'+chartType(t,info)+'<div class="small">saniye · doğru cevapların orta değeri</div></figure>'}
+    h+='</div>';
+    h+='<details style="margin-top:12px"><summary class="small">Tablo olarak göster</summary><table><tr><th>Tarih</th><th>Görev</th><th class="num">Doğru</th><th class="num">Orta süre</th><th>Durum</th></tr>'+
+      TYPE_ORDER.flatMap(t=>a.types[t]?a.types[t].entries.map(e=>({t,e})):[]).sort((x,y)=>x.e.date<y.e.date?-1:1).map(({t,e})=>'<tr><td>'+fmtD(e.date)+'</td><td>'+TYPES[t].ad+'</td><td class="num">'+e.nok+'/'+e.n+'</td><td class="num">'+fmtS(e.med)+'</td><td>'+(e.founding?'temel ölçüm':e.flag?'<b style="color:var(--red)">olağandışı</b>':'düzeyinde')+'</td></tr>').join('')+'</table></details>';
+  }
+  h+='<h3 style="margin-top:18px">Kamera gözlemi (deneme ölçümü)</h3>';
+  if(!cam.length)h+='<p>Bu kod için kamera gözlemi yok.</p>';
+  else{
+    h+='<table><tr><th>Ders</th><th>Sıra</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+cam.map(c=>'<tr><td>'+fmtDT(c.date)+'</td><td>'+seatName(c.seat)+(c.focus?' · <b style="color:#6b4fd8">🔍 yakın izlendi</b>':'')+'</td><td><span style="display:inline-block;width:'+Math.round(c.visPct*120)+'px;height:9px;background:#2f5d9e;border-radius:0 4px 4px 0;vertical-align:middle;margin-right:6px"></span>'+pct(c.visPct)+'</td><td class="num">'+c.awayCount+'</td><td class="num">'+fmtS(c.medReturn)+'</td></tr>').join('')+'</table>';
+    h+='<p class="small">Yazı yazarken ya da kitaba bakarken baş eğildiği için yüz görünmeyebilir. Bu sayılar tek başına dikkat ölçüsü değildir; yalnızca aynı çocuğun dersler arasındaki değişimine bakın.</p>';
+  }
+  el.innerHTML=h+foot+'</div>';
+}
+$('#btnPrint').onclick=()=>{$('#t-rapor').classList.add('printing');window.print();$('#t-rapor').classList.remove('printing')};
+
+/* ---------- 6 veri ---------- */
+function download(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+$('#btnExport').onclick=()=>download('hcfe_yedek_'+today()+'.json',JSON.stringify(S),'application/json');
+$('#inImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.taskSessions))throw 0;if(!confirm('Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?'))return;S=Object.assign(blank(),d);save();refreshSampleBar();renderDataStat();alert('Yedek yüklendi.')}catch(x){alert('Bu dosya bir yedek dosyası değil.')}};r.readAsText(f);e.target.value=''};
+$('#btnCsv').onclick=()=>{const L=['kod,tarih,gorev,operand,alt,dogru,sure_ms,cevapsiz'];S.taskSessions.forEach(s=>s.items.forEach(i=>L.push([s.code,s.start,i.type,i.operand,i.alt,i.correct?1:0,i.rt,i.missed?1:0].join(','))));download('hcfe_gorevler_'+today()+'.csv',L.join('\n'),'text/csv')};
+$('#btnWipe').onclick=()=>{if(confirm('Bütün veriler bu bilgisayardan silinecek. Önce yedek aldınız mı? Silinsin mi?')){S=blank();save();refreshSampleBar();renderDataStat()}};
+function renderDataStat(){$('#dataStat').textContent=(memOnly?'Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir. ':'')+'Kayıtlı: '+(S.cls?S.cls.code+' sınıfı, '+S.pupils.length+' kod, ':'')+S.taskSessions.length+' görev oturumu, '+S.camSessions.length+' kamera dersi.'}
+
+/* ---------- örnek veri ---------- */
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+$('#btnSample').onclick=()=>{
+  if((S.cls||S.taskSessions.length)&&!confirm('Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?'))return;
+  S=blank();createClass('4A',4,36,6,3,2);S.sample=true;S.planOk=new Date().toISOString();
+  const BASE={ritmik:2.6,toplama:3.3,cikarma:3.7,carpma:3.0,sayi:1.9,kelime:2.2,buyukluk:1.6};
+  const d0=new Date();d0.setDate(d0.getDate()-46);
+  const kids=S.pupils.slice(0,12);
+  kids.forEach((code,ci)=>{
+    const f=0.82+0.4*((ci*37)%10)/10;
+    for(let k=0;k<16;k++){
+      const date=new Date(d0);date.setDate(d0.getDate()+Math.floor(k*2.8));date.setHours(9+(k%3),10+ci*2);
+      const types=sessionTypes(code,4);const items=[];
+      types.forEach(t=>{for(let i=0;i<5;i++){const q=gen(t,4,i);let m=BASE[t]*f,acc=.94;
+        if(code==='4A-07'&&k>=7&&TYPES[t].alan==='matematik'){m*=1.5;acc=.68}
+        if(code==='4A-04'&&k>=7&&t==='kelime'){m*=1.55;acc=.7}
+        if(code==='4A-11'&&(k===9||k===10)){m*=1.45}
+        const ok=Math.random()<acc;items.push({type:t,operand:q.operand,alt:q.alt,correct:ok,rt:Math.round(1000*m*Math.exp(0.26*gauss())*(ok?1:1.2)),missed:false})}});
+      S.taskSessions.push({id:'g'+code+k,code,grade:4,start:date.toISOString(),items});
+    }
+  });
+  for(let L=0;L<6;L++){
+    const date=new Date(d0);date.setDate(d0.getDate()+8+L*6);date.setHours(10,0);
+    const seats={};for(const k in S.plan){const c=S.plan[k];const n=+c.slice(-2);let vp=.72+.2*((n*13+L*7)%10)/10;if(c==='4A-07'&&L>=3)vp-=.18;seats[k]={code:c,visPct:Math.min(.97,vp),awayCount:4+((n*3+L)%9),medReturn:1.6+((n*7+L*3)%30)/10}}
+    S.camSessions.push({id:'k'+L,start:date.toISOString(),end:date.toISOString(),seats});
+  }
+  save();refreshSampleBar();renderClass();alert('Örnek veri yüklendi. "Raporlar" sekmesine bakabilirsiniz.');
+};
+
+/* ---------- 3 kamera ---------- */
+let FA=null,faLoading=null;
+const CAM={A:null,B:null};   // {stream,video,canvas,ctx,rows:[from,to],q:[[x,y]x4],present:{},key}
+let calib=false,LESSON=null,loopOn=false;
+async function loadFA(){
+  if(FA)return FA;if(faLoading)return faLoading;
+  faLoading=(async()=>{const m=await import(FA_BASE+'/dist/face-api.esm.js');try{await m.tf.setBackend('webgl')}catch(e){}await m.tf.ready();await m.nets.tinyFaceDetector.loadFromUri(FA_BASE+'/model');FA=m;return m})();
+  return faLoading;
+}
+function camMsg(t){$('#camMsg').innerHTML=t}
+$('#btnCamPerm').onclick=async()=>{
+  try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop())}catch(e){camMsg('<span style="color:var(--red)">Kamera izni verilmedi ya da kamera bulunamadı.</span>');return}
+  await fillDevices();camMsg('Kameralar listelendi. Kamera A ve isterseniz Kamera B seçip "Kameraları aç"a basın.');
+};
+async function fillDevices(){
+  const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
+  const o=devs.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||('Kamera '+(i+1)))+'</option>').join('');
+  $('#selCamA').innerHTML='<option value="">— seçin —</option>'+o;$('#selCamB').innerHTML='<option value="">— kullanma —</option>'+o;
+  if(S.cams.A.dev&&devs.some(d=>d.deviceId===S.cams.A.dev))$('#selCamA').value=S.cams.A.dev;else if(devs[0])$('#selCamA').value=devs[0].deviceId;
+  if(S.cams.B.dev&&devs.some(d=>d.deviceId===S.cams.B.dev))$('#selCamB').value=S.cams.B.dev;
+}
+function readCamForm(){
+  S.cams.A.dev=$('#selCamA').value;S.cams.B.dev=$('#selCamB').value;
+  S.cams.A.from=+$('#aFrom').value;S.cams.A.to=+$('#aTo').value;S.cams.B.from=+$('#bFrom').value;S.cams.B.to=+$('#bTo').value;save();
+}
+['#aFrom','#aTo','#bFrom','#bTo'].forEach(s=>{$(s).onchange=()=>{readCamForm();for(const k of ['A','B'])if(CAM[k]){CAM[k].from=S.cams[k].from;CAM[k].to=S.cams[k].to;const t=document.getElementById('ct'+k);if(t)t.textContent='Kamera '+k+' · '+CAM[k].from+'.–'+CAM[k].to+'. sıralar'}}});
+function defaultQ(){return [[.85,.85],[.15,.85],[.25,.2],[.75,.2]]}
+$('#btnCamOpen').onclick=async()=>{
+  if(!S.cls){camMsg('<span style="color:var(--red)">Önce "Sınıf" sekmesinde sınıfı oluşturun.</span>');return}
+  readCamForm();stopCams();
+  if(!S.cams.A.dev&&!S.cams.B.dev){camMsg('Önce "Kameralara izin ver"e basıp bir kamera seçin.');return}
+  if(S.cams.A.dev&&S.cams.A.dev===S.cams.B.dev){camMsg('<span style="color:var(--red)">Kamera A ve B aynı kamera olamaz.</span>');return}
+  $('#camPanels').innerHTML='';
+  for(const k of ['A','B']){
+    const c=S.cams[k];if(!c.dev)continue;
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:c.dev},width:{ideal:1280},height:{ideal:720}},audio:false});
+      const card=document.createElement('div');card.className='card';card.style.margin='0';
+      card.innerHTML='<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0" id="ct'+k+'">Kamera '+k+' · '+c.from+'.–'+c.to+'. sıralar</h3><span class="small" id="fc'+k+'"></span></div><div class="vwrap"><video playsinline muted></video><canvas></canvas></div>';
+      $('#camPanels').appendChild(card);
+      const video=card.querySelector('video'),canvas=card.querySelector('canvas');video.srcObject=stream;await video.play();
+      await new Promise(r=>{if(video.videoWidth)r();else video.onloadedmetadata=r});
+      card.querySelector('.vwrap').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
+      CAM[k]={key:k,stream,video,canvas,ctx:canvas.getContext('2d'),from:c.from,to:c.to,q:c.q||defaultQ(),present:{},faces:[]};
+      bindDrag(CAM[k]);
+    }catch(e){camMsg('<span style="color:var(--red)">Kamera '+k+' açılamadı: '+esc(e.message||e.name)+'</span>');}
+  }
+  $('#camCtl').hidden=!(CAM.A||CAM.B);
+  renderFocusPanel();
+  camMsg('Yüz algılama yükleniyor… (ilk açılışta internet gerekir)');
+  try{await loadFA();camMsg('Kameralar açık. Görüntü kaydedilmiyor.')}catch(e){camMsg('<span style="color:var(--red)">Yüz algılama yüklenemedi. İnternet bağlantısını kontrol edin. Kamera görüntüsü yine de açık.</span>')}
+  if(!loopOn){loopOn=true;loop()}
+};
+function stopCams(){for(const k of ['A','B'])if(CAM[k]){CAM[k].stream.getTracks().forEach(t=>t.stop());CAM[k]=null}}
+function lerp(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+function bil(q,u,v){return lerp(lerp(q[0],q[1],u),lerp(q[3],q[2],u),v)}
+function cells(cam){
+  const nR=cam.to-cam.from+1,C=S.cls.cols,out=[];
+  for(let i=0;i<nR;i++)for(let c=0;c<C;c++){
+    const p=[bil(cam.q,c/C,i/nR),bil(cam.q,(c+1)/C,i/nR),bil(cam.q,(c+1)/C,(i+1)/nR),bil(cam.q,c/C,(i+1)/nR)];
+    out.push({key:'r'+(cam.from+i)+'c'+(c+1),p});
+  }
+  return out;
+}
+function inPoly(pt,p){let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){if(((p[i][1]>pt[1])!==(p[j][1]>pt[1]))&&(pt[0]<(p[j][0]-p[i][0])*(pt[1]-p[i][1])/(p[j][1]-p[i][1])+p[i][0]))ins=!ins}return ins}
+function bindDrag(cam){
+  let drag=-1;const cv=cam.canvas;
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+  cv.onpointerdown=e=>{if(!calib)return;const p=pos(e),r=cv.getBoundingClientRect();let best=-1,bd=1e9;cam.q.forEach((q,i)=>{const d=Math.hypot((q[0]-p[0])*r.width,(q[1]-p[1])*r.height);if(d<bd){bd=d;best=i}});if(bd<40){drag=best;cv.setPointerCapture(e.pointerId)}};
+  cv.onpointermove=e=>{if(drag<0)return;const p=pos(e);cam.q[drag]=[Math.min(1,Math.max(0,p[0])),Math.min(1,Math.max(0,p[1]))]};
+  cv.onpointerup=()=>{if(drag>=0){drag=-1;S.cams[cam.key].q=cam.q.map(x=>[+x[0].toFixed(4),+x[1].toFixed(4)]);save()}};
+}
+$('#btnCalib').onclick=()=>{calib=!calib;$('#btnCalib').textContent=calib?'Izgara tamam':'Izgarayı ayarla';$('#btnCalib').classList.toggle('good',calib);$('#btnCalib').classList.toggle('ghost',!calib)};
+function draw(cam){
+  const cv=cam.canvas,r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+  const W=cv.width,H=cv.height,g=cam.ctx;g.clearRect(0,0,W,H);
+  const plan=LESSON?LESSON.plan:S.plan;
+  for(const c of cells(cam)){
+    const vis=cam.present[c.key];g.beginPath();c.p.forEach((pt,i)=>i?g.lineTo(pt[0]*W,pt[1]*H):g.moveTo(pt[0]*W,pt[1]*H));g.closePath();
+    g.fillStyle=vis?'rgba(46,160,90,.28)':'rgba(0,0,0,0)';g.fill();g.lineWidth=1.5*dpr;g.strokeStyle='rgba(255,255,255,.75)';g.stroke();
+    const cx=mean(c.p.map(p=>p[0]))*W,cy=mean(c.p.map(p=>p[1]))*H,code=plan[c.key]||'—';
+    g.font='800 '+(12*dpr)+'px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';
+    const tw=g.measureText(code).width+10*dpr;g.fillStyle='rgba(27,42,74,.78)';g.fillRect(cx-tw/2,cy-9*dpr,tw,18*dpr);g.fillStyle='#fff';g.fillText(code,cx,cy);
+  }
+  const fset=new Set(S.focus);
+  for(const c of cells(cam)){if(!fset.has(plan[c.key]))continue;g.beginPath();c.p.forEach((pt,i)=>i?g.lineTo(pt[0]*W,pt[1]*H):g.moveTo(pt[0]*W,pt[1]*H));g.closePath();g.lineWidth=3.5*dpr;g.strokeStyle='#8e6bff';g.stroke()}
+  g.fillStyle='#ffcf3a';
+  for(const f of cam.faces){g.beginPath();g.arc(f[0]*W,f[1]*H,4*dpr,0,7);g.fill()}
+  if(calib){
+    const lab=[seatLab(cam.from,1),seatLab(cam.from,S.cls.cols),seatLab(cam.to,S.cls.cols),seatLab(cam.to,1)];
+    cam.q.forEach((q,i)=>{g.beginPath();g.arc(q[0]*W,q[1]*H,11*dpr,0,7);g.fillStyle='#ffb800';g.fill();g.lineWidth=2*dpr;g.strokeStyle='#1b2a4a';g.stroke();
+      g.font='800 '+(12*dpr)+'px Nunito,sans-serif';g.textAlign=q[0]>.5?'right':'left';g.textBaseline='middle';const tx=q[0]*W+(q[0]>.5?-16:16)*dpr,tw=g.measureText(lab[i]).width+8*dpr;
+      g.fillStyle='rgba(255,255,255,.92)';g.fillRect(q[0]>.5?tx-tw+4*dpr:tx-4*dpr,q[1]*H-10*dpr,tw,20*dpr);g.fillStyle='#1b2a4a';g.fillText(lab[i],tx,q[1]*H)});
+  }
+}
+let lastT=0;
+async function loop(){
+  const t0=performance.now();
+  for(const k of ['A','B']){
+    const cam=CAM[k];if(!cam)continue;
+    if(FA&&cam.video.readyState>=2){
+      try{
+        const dets=await FA.detectAllFaces(cam.video,new FA.TinyFaceDetectorOptions({inputSize:608,scoreThreshold:.35}));
+        const vw=cam.video.videoWidth,vh=cam.video.videoHeight;
+        cam.faces=dets.map(d=>{const b=d.box;return [(b.x+b.width/2)/vw,(b.y+b.height/2)/vh]});
+        const pres={};const cs=cells(cam);
+        for(const f of cam.faces)for(const c of cs)if(inPoly(f,c.p)){pres[c.key]=true;break}
+        cam.present=pres;
+        const el=$('#fc'+k);if(el)el.textContent=cam.faces.length+' yüz görünüyor';
+      }catch(e){}
+    }
+  }
+  await focusStep();
+  for(const k of ['A','B'])if(CAM[k])draw(CAM[k]);
+  const now=performance.now();
+  if(LESSON&&lastT){const dt=(now-lastT)/1000;updateLesson(dt,now)}
+  lastT=now;
+  if(!CAM.A&&!CAM.B){loopOn=false;return}
+  setTimeout(loop,Math.max(30,220-(performance.now()-t0)));
+}
+function updateLesson(dt,now){
+  for(const k of ['A','B']){const cam=CAM[k];if(!cam)continue;
+    for(const c of cells(cam)){
+      const st=LESSON.st[c.key]||(LESSON.st[c.key]={tTot:0,tVis:0,was:false,away:null,ret:[]});
+      const vis=!!cam.present[c.key];st.tTot+=dt;if(vis)st.tVis+=dt;
+      if(st.was&&!vis)st.away=now;
+      if(!st.was&&vis&&st.away!=null){const d=(now-st.away)/1000;if(d<1.5)st.tVis+=d;else if(d<60)st.ret.push(d);st.away=null}
+      st.was=vis;
+    }}
+  const el=$('#lessonInfo');if(el){const s=Math.round((now-LESSON.t0)/1000);el.innerHTML='<span class="live">Ders sürüyor '+Math.floor(s/60)+':'+pad2(s%60)+'</span> · görüntü kaydedilmiyor'}
+}
+$('#btnLessonStart').onclick=()=>{
+  if(!FA){alert('Yüz algılama henüz yüklenmedi. Biraz bekleyin.');return}
+  const ok=S.planOk&&S.planOk.slice(0,10)===today();
+  if(!ok){if(confirm('Bugünkü oturma planı onaylanmadı. Veri yanlış çocuğa yazılabilir. Önce planı kontrol etmek ister misiniz?')){showTab('plan');return}}
+  calib=false;$('#btnCalib').textContent='Izgarayı ayarla';$('#btnCalib').classList.remove('good');$('#btnCalib').classList.add('ghost');
+  LESSON={t0:performance.now(),start:new Date().toISOString(),plan:{...S.plan},focus:[...S.focus],st:{}};
+  $('#btnLessonStart').hidden=true;$('#btnLessonStop').hidden=false;$('#btnCalib').disabled=true;$('#lessonSummary').innerHTML='';
+};
+$('#btnLessonStop').onclick=()=>{
+  if(!LESSON)return;const L=LESSON;LESSON=null;
+  $('#btnLessonStart').hidden=false;$('#btnLessonStop').hidden=true;$('#btnCalib').disabled=false;$('#lessonInfo').textContent='';
+  const seats={};
+  for(const k in L.st){const s=L.st[k];if(s.tTot<1)continue;seats[k]={code:L.plan[k]||null,focus:!!(L.plan[k]&&L.focus.includes(L.plan[k])),visPct:s.tVis/s.tTot,awayCount:s.ret.length,medReturn:median(s.ret)}}
+  const cs={id:'k'+Date.now(),start:L.start,end:new Date().toISOString(),plan:L.plan,seats};
+  S.camSessions.push(cs);save();renderLessonSummary(cs);
+};
+function renderLessonSummary(cs){
+  const warns=[];
+  const empty=[],extra=[];
+  for(const k in cs.seats){const x=cs.seats[k];if(x.code&&x.visPct<.05)empty.push(x.code);if(!x.code&&x.visPct>.3)extra.push(seatName(k))}
+  if(empty.length)warns.push('Şu kodların sırasında ders boyunca yüz görünmedi: '+empty.join(', ')+'. Çocuk gelmedi mi, yer mi değiştirdi, yoksa ızgara kaydı mı?');
+  if(extra.length)warns.push('Planda boş olan şu sıralarda bir çocuk görünüyor: '+extra.join(', ')+'.');
+  const keys=Object.keys(cs.seats).sort((a,b)=>{const p=s=>{const m=/r(\d+)c(\d+)/.exec(s);return +m[1]*100+ +m[2]};return p(a)-p(b)});
+  const opt=cur=>'<option value="">— boş —</option>'+S.pupils.map(p=>'<option'+(p===cur?' selected':'')+'>'+p+'</option>').join('');
+  $('#lessonSummary').innerHTML='<div class="card"><h3>Ders özeti · '+fmtDT(cs.start)+'</h3>'+(warns.length?warns.map(w=>'<div class="warn">'+esc(w)+'</div>').join(''):'<p class="small">Plan ile görüntü uyumlu görünüyor.</p>')+
+  '<p class="small">Plan yanlışsa aşağıdan o sıranın kodunu düzeltip "Düzeltmeyi kaydet"e basın; veri doğru çocuğa aktarılır.</p><div style="overflow-x:auto"><table><tr><th>Sıra</th><th>Kod</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+
+  keys.map(k=>{const x=cs.seats[k];return '<tr><td>'+seatName(k)+(x.focus?' 🔍':'')+'</td><td><select data-seat="'+k+'">'+opt(x.code)+'</select></td><td>'+pct(x.visPct)+'</td><td class="num">'+x.awayCount+'</td><td class="num">'+fmtS(x.medReturn)+'</td></tr>'}).join('')+'</table></div><button class="btn" id="btnFix" style="margin-top:10px">Düzeltmeyi kaydet</button></div>';
+  $('#btnFix').onclick=()=>{$$('#lessonSummary select').forEach(s=>{cs.seats[s.dataset.seat].code=s.value||null});save();renderLessonSummary(cs)};
+}
+
+/* ---------- birden fazla sekme ---------- */
+window.addEventListener('storage',e=>{if(e.key!==LS)return;load();refreshSampleBar();const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif')});
+/* ---------- başlangıç ---------- */
+renderClass();
+
+/* ---------- yakın izleme ---------- */
+const FOFF=document.createElement('canvas');FOFF.width=FOFF.height=320;const FOFFX=FOFF.getContext('2d');
+function seatOf(code){const plan=LESSON?LESSON.plan:S.plan;for(const k in plan)if(plan[k]===code)return k;return null}
+function rowOf(k){return +(/r(\d+)/.exec(k)||[0,0])[1]}
+function camsFor(k){const r=rowOf(k);return ['A','B'].filter(c=>CAM[c]&&r>=CAM[c].from&&r<=CAM[c].to)}
+function camFor(code,k){const pref=S.focusCam[code]||'auto',c=camsFor(k);return pref!=='auto'&&c.includes(pref)?pref:(c[0]||null)}
+function renderFocusPanel(){
+  const el=$('#focusPanel');if(!el)return;
+  const list=S.focus.filter(c=>S.pupils.includes(c));
+  if(!list.length||(!CAM.A&&!CAM.B)){el.innerHTML=list.length?'<div class="card"><h3>🔍 Yakın izleme</h3><p class="small">Yakın izlenecek öğrenciler: '+list.join(', ')+'. Görüntü için kameraları açın.</p></div>':'';return}
+  el.innerHTML='<div class="card"><h3>🔍 Yakın izleme</h3><p class="small">Seçtiğiniz öğrencilerin sırası büyütülerek ayrıca izlenir. Büyütülmüş görüntüde yüz algılama daha iyi çalışır. Görüntü kaydedilmez.</p><div class="fgrid">'+
+  list.map(code=>{const k=seatOf(code),cs=k?camsFor(k):[];const pref=S.focusCam[code]||'auto';
+    return '<div class="fcard"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b>'+code+'</b><select data-fc="'+code+'" style="padding:4px 6px;font-size:14px"><option value="auto"'+(pref==='auto'?' selected':'')+'>Otomatik</option>'+['A','B'].map(c=>'<option value="'+c+'"'+(pref===c?' selected':'')+(cs.includes(c)?'':' disabled')+'>Kamera '+c+(cs.includes(c)?'':' (bu sırayı görmüyor)')+'</option>').join('')+'</select></div>'+
+    '<canvas id="fcv_'+code+'" width="320" height="320"></canvas><div class="small" id="fst_'+code+'">'+(k?esc(seatName(k)):'Bu kodun bugün sırası yok (oturma planı).')+(k&&!cs.length?' · Hiçbir kamera bu sırayı görmüyor; "Gördüğü sıralar" ayarını kontrol edin.':'')+'</div></div>'}).join('')+'</div></div>';
+  $$('#focusPanel select[data-fc]').forEach(s=>s.onchange=()=>{S.focusCam[s.dataset.fc]=s.value;save()});
+}
+async function focusStep(){
+  for(const code of S.focus){
+    const cv=document.getElementById('fcv_'+code);if(!cv)continue;
+    const k=seatOf(code);if(!k)continue;const ck=camFor(code,k);if(!ck)continue;const cam=CAM[ck];
+    const cell=cells(cam).find(c=>c.key===k);if(!cell||cam.video.readyState<2)continue;
+    const vw=cam.video.videoWidth,vh=cam.video.videoHeight;
+    const xs=cell.p.map(p=>p[0]*vw),ys=cell.p.map(p=>p[1]*vh);
+    const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+    let side=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*1.7;side=Math.min(side,vw,vh);
+    const sx=Math.max(0,Math.min(vw-side,cx-side/2)),sy=Math.max(0,Math.min(vh-side,cy-side/2));
+    FOFFX.drawImage(cam.video,sx,sy,side,side,0,0,320,320);
+    let vis=false,pts=[];
+    if(FA){try{const d=await FA.detectAllFaces(FOFF,new FA.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.35}));
+      pts=d.map(x=>{const b=x.box;return [b.x+b.width/2,b.y+b.height/2]});
+      for(const p of pts){const n=[(sx+p[0]/320*side)/vw,(sy+p[1]/320*side)/vh];if(inPoly(n,cell.p)){vis=true;break}}}catch(e){}}
+    if(vis)cam.present[k]=true;
+    const g=cv.getContext('2d');g.drawImage(FOFF,0,0);
+    const poly=cell.p.map(p=>[(p[0]*vw-sx)/side*320,(p[1]*vh-sy)/side*320]);
+    g.beginPath();poly.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.lineWidth=3;g.strokeStyle='#8e6bff';g.stroke();
+    if(vis){g.fillStyle='rgba(46,160,90,.25)';g.fill()}
+    g.fillStyle='#ffcf3a';for(const p of pts){g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}
+    const st=document.getElementById('fst_'+code);if(st)st.innerHTML=esc(seatName(k))+' · Kamera '+ck+' · '+(vis?'<b style="color:var(--good)">yüz görünüyor</b>':'<b style="color:var(--mute)">yüz görünmüyor</b>');
+  }
+}
+
+</script>
+</body>
+</html>
