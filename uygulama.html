@@ -54,6 +54,9 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .seat{width:70px;height:50px;border:2px solid var(--line);border-radius:10px;background:#fff;font:800 14px Nunito,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .seat.empty{color:#aab3c2;font-weight:600;border-style:dashed}
 .seat.sel{border-color:var(--sun);box-shadow:0 0 0 3px #ffe199}
+.seat.focus{box-shadow:0 0 0 3px #8e6bff;position:relative}.seat.focus::after{content:"🔍";position:absolute;top:-10px;right:-8px;font-size:14px}
+.pm{font-weight:700;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.fcard canvas{width:100%;height:auto;background:#111;border-radius:10px;display:block}
 .pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pool button{font:800 13px Nunito,sans-serif;border:1px solid var(--blue);color:var(--blue);background:var(--blue2);border-radius:8px;padding:5px 9px;cursor:pointer}
 /* camera */
@@ -147,7 +150,8 @@ body.pcodes #t-sinif .card{display:none!important}
 <section id="t-plan" hidden>
 <div class="card">
 <h2>Bugünkü oturma planı</h2>
-<p>Veri sıraya değil, o sırada oturan çocuğun <b>koduna</b> yazılır. Bu yüzden her ders başında planı kontrol edin. Yer değiştiren çocuk varsa önce bir sıraya, sonra diğerine dokunun: iki sıradaki kodlar yer değiştirir.</p>
+<p>Veri sıraya değil, o sırada oturan çocuğun <b>koduna</b> yazılır. Bu yüzden her ders başında planı kontrol edin. Yer değiştiren çocuk varsa önce bir sıraya, sonra diğerine dokunun: iki sıradaki kodlar yer değiştirir. Bir öğrenciyi ayrıca yakından izlemek için "🔍 Yakın izlemeye al"ı seçip onun sırasına dokunun.</p>
+<div class="row" style="justify-content:center;gap:10px 24px;margin:4px 0 12px"><label class="pm"><input type="radio" name="pm" value="swap" checked> Yer değiştir</label><label class="pm"><input type="radio" name="pm" value="focus"> 🔍 Yakın izlemeye al</label></div>
 <div class="board">T A H T A</div>
 <div class="plan" id="planGrid"></div>
 <div class="row" style="margin-top:14px;justify-content:center">
@@ -155,6 +159,7 @@ body.pcodes #t-sinif .card{display:none!important}
 <button class="btn good" id="btnPlanOk">Plan doğru – bugünkü dersi onayla</button>
 </div>
 <p class="small" id="planStatus" style="text-align:center;margin-top:8px"></p>
+<p id="focusList" style="text-align:center;margin:6px 0 0"></p>
 <h3 style="margin-top:18px">Sırası olmayanlar (bugün gelmeyenler)</h3>
 <p class="small">Seçili boş bir sıraya yerleştirmek için koda dokunun.</p>
 <div class="pool" id="pool"></div>
@@ -177,6 +182,7 @@ body.pcodes #t-sinif .card{display:none!important}
 <p class="small" id="camMsg" style="margin-top:8px"></p>
 </div>
 <div class="cams" id="camPanels"></div>
+<div id="focusPanel" style="margin-top:16px"></div>
 <div class="card noprint" id="camCtl" hidden>
 <div class="row" style="align-items:center">
 <button class="btn ghost" id="btnCalib">Izgarayı ayarla</button>
@@ -257,10 +263,10 @@ const fmtDT=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day
 const fmtS=x=>x==null?'–':x.toFixed(1).replace('.',',')+' sn';
 const pct=x=>x==null?'–':'%'+Math.round(x*100);
 
-function blank(){return {cls:null,pupils:[],plan:{},planOk:null,cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],sample:false}}
+function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],sample:false}}
 let S;
 let memOnly=false;
-function load(){try{const t=localStorage.getItem(LS);S=t?JSON.parse(t):blank()}catch(e){memOnly=true;S=blank()}}
+function load(){try{const t=localStorage.getItem(LS);S=t?Object.assign(blank(),JSON.parse(t)):blank()}catch(e){memOnly=true;S=blank()}}
 function save(){if(memOnly)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){memOnly=true}}
 load();
 
@@ -273,6 +279,7 @@ function showTab(id){
   if(id==='rapor')renderReportSelect();
   if(id==='veri')renderDataStat();
   if(id==='sinif')renderClass();
+  if(id==='kamera')renderFocusPanel();
   window.scrollTo(0,0);
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -320,7 +327,7 @@ function renderPlan(){
   const P=per(),D=dz();
   g.style.gridTemplateColumns='60px '+Array.from({length:D},()=>'repeat('+P+',70px)').join(' 26px ');
   let h='<div></div>';for(let d=1;d<=D;d++){h+='<div class="rowlab" style="grid-column:span '+P+';text-align:center;padding:0">'+d+'. dizi</div>'+(d<D?'<div></div>':'')}
-  for(let r=1;r<=S.cls.rows;r++){h+='<div class="rowlab">'+r+'. sıra</div>';for(let c=1;c<=S.cls.cols;c++){if(c>1&&(c-1)%P===0)h+='<div></div>';const k='r'+r+'c'+c,p=S.plan[k];h+='<button class="seat'+(p?'':' empty')+(selSeat===k?' sel':'')+'" data-k="'+k+'" title="'+esc(seatName(k))+'">'+(p||'boş')+'</button>'}}
+  for(let r=1;r<=S.cls.rows;r++){h+='<div class="rowlab">'+r+'. sıra</div>';for(let c=1;c<=S.cls.cols;c++){if(c>1&&(c-1)%P===0)h+='<div></div>';const k='r'+r+'c'+c,p=S.plan[k];h+='<button class="seat'+(p?'':' empty')+(selSeat===k?' sel':'')+(p&&S.focus.includes(p)?' focus':'')+'" data-k="'+k+'" title="'+esc(seatName(k))+'">'+(p||'boş')+'</button>'}}
   g.innerHTML=h;
   $$('#planGrid .seat').forEach(b=>b.onclick=()=>seatClick(b.dataset.k));
   const placed=new Set(Object.values(S.plan));
@@ -329,9 +336,14 @@ function renderPlan(){
   $$('#pool button').forEach(b=>b.onclick=()=>{if(!selSeat){alert('Önce bir sıraya dokunun.');return}const old=S.plan[selSeat];S.plan[selSeat]=b.dataset.p;S.planOk=null;save();renderPlan()});
   $('#btnEmptySeat').disabled=!selSeat||!S.plan[selSeat];
   const ok=S.planOk&&S.planOk.slice(0,10)===today();
+  const fl=S.focus.filter(c=>S.pupils.includes(c));
+  $('#focusList').innerHTML=fl.length?'🔍 Yakın izlenenler: <b>'+fl.join(', ')+'</b> <span class="small">(kaldırmak için "Yakın izlemeye al" seçiliyken koda tekrar dokunun)</span>':'<span class="small">Yakın izlenen öğrenci yok.</span>';
   $('#planStatus').innerHTML=ok?'<span class="chip c-ok">✓ Bugünkü plan onaylandı ('+fmtDT(S.planOk)+')</span>':'<span class="chip c-ext">Bugünkü plan henüz onaylanmadı</span>';
 }
+function planMode(){const r=document.querySelector('input[name=pm]:checked');return r?r.value:'swap'}
+const FOCUS_MAX=4;
 function seatClick(k){
+  if(planMode()==='focus'){const p=S.plan[k];if(!p)return;const i=S.focus.indexOf(p);if(i>=0)S.focus.splice(i,1);else{if(S.focus.length>=FOCUS_MAX){alert('Aynı anda en fazla '+FOCUS_MAX+' öğrenci yakın izlenebilir.');return}S.focus.push(p)}save();renderPlan();return}
   if(selSeat&&selSeat!==k){const a=S.plan[selSeat],b=S.plan[k];if(b)S.plan[selSeat]=b;else delete S.plan[selSeat];if(a)S.plan[k]=a;else delete S.plan[k];selSeat=null;S.planOk=null;save()}
   else selSeat=selSeat===k?null:k;
   renderPlan();
@@ -555,7 +567,7 @@ function renderReport(){
   else{
     h+='<div class="legend"><span><i style="background:#fff;border:2px solid #8a96a8"></i>Temel ölçüm (ilk 3 oturum)</span><span><i style="background:#2f5d9e"></i>Kendi düzeyinde</span><span><i style="background:#c8362b"></i>Olağandışı oturum</span><span style="color:#c8362b;font-weight:800">×</span><span style="margin-left:-12px">Doğru cevap yok</span><span><i style="background:rgba(47,93,158,.15);border-radius:2px"></i>Bu çocuk için beklenen aralık</span></div><div class="sm">';
     for(const t of TYPE_ORDER){const info=a.types[t];if(!info)continue;
-      const badge=info.dev?'<span class="chip c-flag">son 5 oturumda '+info.recent+' olağandışı</span>':info.watch?'<span class="chip c-ext">son 5 oturumda 2 olağandışı</span>':info.ready?'<span class="chip c-ok">düzeyinde</span>':'<span class="chip c-obs">temel ölçüm</span>';
+      const badge=info.dev?'<span class="chip c-flag" title="Son 5 oturumun '+info.recent+' tanesi olağandışı">5 oturumda '+info.recent+'</span>':info.watch?'<span class="chip c-ext" title="Son 5 oturumun 2 tanesi olağandışı">5 oturumda 2</span>':info.ready?'<span class="chip c-ok">düzeyinde</span>':'<span class="chip c-obs">temel ölçüm</span>';
       h+='<figure><figcaption>'+esc(TYPES[t].ad)+badge+'</figcaption>'+chartType(t,info)+'<div class="small">saniye · doğru cevapların orta değeri</div></figure>'}
     h+='</div>';
     h+='<details style="margin-top:12px"><summary class="small">Tablo olarak göster</summary><table><tr><th>Tarih</th><th>Görev</th><th class="num">Doğru</th><th class="num">Orta süre</th><th>Durum</th></tr>'+
@@ -564,7 +576,7 @@ function renderReport(){
   h+='<h3 style="margin-top:18px">Kamera gözlemi (deneme ölçümü)</h3>';
   if(!cam.length)h+='<p>Bu kod için kamera gözlemi yok.</p>';
   else{
-    h+='<table><tr><th>Ders</th><th>Sıra</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+cam.map(c=>'<tr><td>'+fmtDT(c.date)+'</td><td>'+seatName(c.seat)+'</td><td><span style="display:inline-block;width:'+Math.round(c.visPct*120)+'px;height:9px;background:#2f5d9e;border-radius:0 4px 4px 0;vertical-align:middle;margin-right:6px"></span>'+pct(c.visPct)+'</td><td class="num">'+c.awayCount+'</td><td class="num">'+fmtS(c.medReturn)+'</td></tr>').join('')+'</table>';
+    h+='<table><tr><th>Ders</th><th>Sıra</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+cam.map(c=>'<tr><td>'+fmtDT(c.date)+'</td><td>'+seatName(c.seat)+(c.focus?' · <b style="color:#6b4fd8">🔍 yakın izlendi</b>':'')+'</td><td><span style="display:inline-block;width:'+Math.round(c.visPct*120)+'px;height:9px;background:#2f5d9e;border-radius:0 4px 4px 0;vertical-align:middle;margin-right:6px"></span>'+pct(c.visPct)+'</td><td class="num">'+c.awayCount+'</td><td class="num">'+fmtS(c.medReturn)+'</td></tr>').join('')+'</table>';
     h+='<p class="small">Yazı yazarken ya da kitaba bakarken baş eğildiği için yüz görünmeyebilir. Bu sayılar tek başına dikkat ölçüsü değildir; yalnızca aynı çocuğun dersler arasındaki değişimine bakın.</p>';
   }
   el.innerHTML=h+foot+'</div>';
@@ -656,6 +668,7 @@ $('#btnCamOpen').onclick=async()=>{
     }catch(e){camMsg('<span style="color:var(--red)">Kamera '+k+' açılamadı: '+esc(e.message||e.name)+'</span>');}
   }
   $('#camCtl').hidden=!(CAM.A||CAM.B);
+  renderFocusPanel();
   camMsg('Yüz algılama yükleniyor… (ilk açılışta internet gerekir)');
   try{await loadFA();camMsg('Kameralar açık. Görüntü kaydedilmiyor.')}catch(e){camMsg('<span style="color:var(--red)">Yüz algılama yüklenemedi. İnternet bağlantısını kontrol edin. Kamera görüntüsü yine de açık.</span>')}
   if(!loopOn){loopOn=true;loop()}
@@ -692,6 +705,8 @@ function draw(cam){
     g.font='800 '+(12*dpr)+'px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';
     const tw=g.measureText(code).width+10*dpr;g.fillStyle='rgba(27,42,74,.78)';g.fillRect(cx-tw/2,cy-9*dpr,tw,18*dpr);g.fillStyle='#fff';g.fillText(code,cx,cy);
   }
+  const fset=new Set(S.focus);
+  for(const c of cells(cam)){if(!fset.has(plan[c.key]))continue;g.beginPath();c.p.forEach((pt,i)=>i?g.lineTo(pt[0]*W,pt[1]*H):g.moveTo(pt[0]*W,pt[1]*H));g.closePath();g.lineWidth=3.5*dpr;g.strokeStyle='#8e6bff';g.stroke()}
   g.fillStyle='#ffcf3a';
   for(const f of cam.faces){g.beginPath();g.arc(f[0]*W,f[1]*H,4*dpr,0,7);g.fill()}
   if(calib){
@@ -717,8 +732,9 @@ async function loop(){
         const el=$('#fc'+k);if(el)el.textContent=cam.faces.length+' yüz görünüyor';
       }catch(e){}
     }
-    draw(cam);
   }
+  await focusStep();
+  for(const k of ['A','B'])if(CAM[k])draw(CAM[k]);
   const now=performance.now();
   if(LESSON&&lastT){const dt=(now-lastT)/1000;updateLesson(dt,now)}
   lastT=now;
@@ -731,7 +747,7 @@ function updateLesson(dt,now){
       const st=LESSON.st[c.key]||(LESSON.st[c.key]={tTot:0,tVis:0,was:false,away:null,ret:[]});
       const vis=!!cam.present[c.key];st.tTot+=dt;if(vis)st.tVis+=dt;
       if(st.was&&!vis)st.away=now;
-      if(!st.was&&vis&&st.away!=null){const d=(now-st.away)/1000;if(d<60)st.ret.push(d);st.away=null}
+      if(!st.was&&vis&&st.away!=null){const d=(now-st.away)/1000;if(d<1.5)st.tVis+=d;else if(d<60)st.ret.push(d);st.away=null}
       st.was=vis;
     }}
   const el=$('#lessonInfo');if(el){const s=Math.round((now-LESSON.t0)/1000);el.innerHTML='<span class="live">Ders sürüyor '+Math.floor(s/60)+':'+pad2(s%60)+'</span> · görüntü kaydedilmiyor'}
@@ -741,14 +757,14 @@ $('#btnLessonStart').onclick=()=>{
   const ok=S.planOk&&S.planOk.slice(0,10)===today();
   if(!ok){if(confirm('Bugünkü oturma planı onaylanmadı. Veri yanlış çocuğa yazılabilir. Önce planı kontrol etmek ister misiniz?')){showTab('plan');return}}
   calib=false;$('#btnCalib').textContent='Izgarayı ayarla';$('#btnCalib').classList.remove('good');$('#btnCalib').classList.add('ghost');
-  LESSON={t0:performance.now(),start:new Date().toISOString(),plan:{...S.plan},st:{}};
+  LESSON={t0:performance.now(),start:new Date().toISOString(),plan:{...S.plan},focus:[...S.focus],st:{}};
   $('#btnLessonStart').hidden=true;$('#btnLessonStop').hidden=false;$('#btnCalib').disabled=true;$('#lessonSummary').innerHTML='';
 };
 $('#btnLessonStop').onclick=()=>{
   if(!LESSON)return;const L=LESSON;LESSON=null;
   $('#btnLessonStart').hidden=false;$('#btnLessonStop').hidden=true;$('#btnCalib').disabled=false;$('#lessonInfo').textContent='';
   const seats={};
-  for(const k in L.st){const s=L.st[k];if(s.tTot<1)continue;seats[k]={code:L.plan[k]||null,visPct:s.tVis/s.tTot,awayCount:s.ret.length,medReturn:median(s.ret)}}
+  for(const k in L.st){const s=L.st[k];if(s.tTot<1)continue;seats[k]={code:L.plan[k]||null,focus:!!(L.plan[k]&&L.focus.includes(L.plan[k])),visPct:s.tVis/s.tTot,awayCount:s.ret.length,medReturn:median(s.ret)}}
   const cs={id:'k'+Date.now(),start:L.start,end:new Date().toISOString(),plan:L.plan,seats};
   S.camSessions.push(cs);save();renderLessonSummary(cs);
 };
@@ -762,12 +778,55 @@ function renderLessonSummary(cs){
   const opt=cur=>'<option value="">— boş —</option>'+S.pupils.map(p=>'<option'+(p===cur?' selected':'')+'>'+p+'</option>').join('');
   $('#lessonSummary').innerHTML='<div class="card"><h3>Ders özeti · '+fmtDT(cs.start)+'</h3>'+(warns.length?warns.map(w=>'<div class="warn">'+esc(w)+'</div>').join(''):'<p class="small">Plan ile görüntü uyumlu görünüyor.</p>')+
   '<p class="small">Plan yanlışsa aşağıdan o sıranın kodunu düzeltip "Düzeltmeyi kaydet"e basın; veri doğru çocuğa aktarılır.</p><div style="overflow-x:auto"><table><tr><th>Sıra</th><th>Kod</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+
-  keys.map(k=>{const x=cs.seats[k];return '<tr><td>'+seatName(k)+'</td><td><select data-seat="'+k+'">'+opt(x.code)+'</select></td><td>'+pct(x.visPct)+'</td><td class="num">'+x.awayCount+'</td><td class="num">'+fmtS(x.medReturn)+'</td></tr>'}).join('')+'</table></div><button class="btn" id="btnFix" style="margin-top:10px">Düzeltmeyi kaydet</button></div>';
+  keys.map(k=>{const x=cs.seats[k];return '<tr><td>'+seatName(k)+(x.focus?' 🔍':'')+'</td><td><select data-seat="'+k+'">'+opt(x.code)+'</select></td><td>'+pct(x.visPct)+'</td><td class="num">'+x.awayCount+'</td><td class="num">'+fmtS(x.medReturn)+'</td></tr>'}).join('')+'</table></div><button class="btn" id="btnFix" style="margin-top:10px">Düzeltmeyi kaydet</button></div>';
   $('#btnFix').onclick=()=>{$$('#lessonSummary select').forEach(s=>{cs.seats[s.dataset.seat].code=s.value||null});save();renderLessonSummary(cs)};
 }
 
+/* ---------- birden fazla sekme ---------- */
+window.addEventListener('storage',e=>{if(e.key!==LS)return;load();refreshSampleBar();const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif')});
 /* ---------- başlangıç ---------- */
 renderClass();
+
+/* ---------- yakın izleme ---------- */
+const FOFF=document.createElement('canvas');FOFF.width=FOFF.height=320;const FOFFX=FOFF.getContext('2d');
+function seatOf(code){const plan=LESSON?LESSON.plan:S.plan;for(const k in plan)if(plan[k]===code)return k;return null}
+function rowOf(k){return +(/r(\d+)/.exec(k)||[0,0])[1]}
+function camsFor(k){const r=rowOf(k);return ['A','B'].filter(c=>CAM[c]&&r>=CAM[c].from&&r<=CAM[c].to)}
+function camFor(code,k){const pref=S.focusCam[code]||'auto',c=camsFor(k);return pref!=='auto'&&c.includes(pref)?pref:(c[0]||null)}
+function renderFocusPanel(){
+  const el=$('#focusPanel');if(!el)return;
+  const list=S.focus.filter(c=>S.pupils.includes(c));
+  if(!list.length||(!CAM.A&&!CAM.B)){el.innerHTML=list.length?'<div class="card"><h3>🔍 Yakın izleme</h3><p class="small">Yakın izlenecek öğrenciler: '+list.join(', ')+'. Görüntü için kameraları açın.</p></div>':'';return}
+  el.innerHTML='<div class="card"><h3>🔍 Yakın izleme</h3><p class="small">Seçtiğiniz öğrencilerin sırası büyütülerek ayrıca izlenir. Büyütülmüş görüntüde yüz algılama daha iyi çalışır. Görüntü kaydedilmez.</p><div class="fgrid">'+
+  list.map(code=>{const k=seatOf(code),cs=k?camsFor(k):[];const pref=S.focusCam[code]||'auto';
+    return '<div class="fcard"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b>'+code+'</b><select data-fc="'+code+'" style="padding:4px 6px;font-size:14px"><option value="auto"'+(pref==='auto'?' selected':'')+'>Otomatik</option>'+['A','B'].map(c=>'<option value="'+c+'"'+(pref===c?' selected':'')+(cs.includes(c)?'':' disabled')+'>Kamera '+c+(cs.includes(c)?'':' (bu sırayı görmüyor)')+'</option>').join('')+'</select></div>'+
+    '<canvas id="fcv_'+code+'" width="320" height="320"></canvas><div class="small" id="fst_'+code+'">'+(k?esc(seatName(k)):'Bu kodun bugün sırası yok (oturma planı).')+(k&&!cs.length?' · Hiçbir kamera bu sırayı görmüyor; "Gördüğü sıralar" ayarını kontrol edin.':'')+'</div></div>'}).join('')+'</div></div>';
+  $$('#focusPanel select[data-fc]').forEach(s=>s.onchange=()=>{S.focusCam[s.dataset.fc]=s.value;save()});
+}
+async function focusStep(){
+  for(const code of S.focus){
+    const cv=document.getElementById('fcv_'+code);if(!cv)continue;
+    const k=seatOf(code);if(!k)continue;const ck=camFor(code,k);if(!ck)continue;const cam=CAM[ck];
+    const cell=cells(cam).find(c=>c.key===k);if(!cell||cam.video.readyState<2)continue;
+    const vw=cam.video.videoWidth,vh=cam.video.videoHeight;
+    const xs=cell.p.map(p=>p[0]*vw),ys=cell.p.map(p=>p[1]*vh);
+    const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+    let side=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*1.7;side=Math.min(side,vw,vh);
+    const sx=Math.max(0,Math.min(vw-side,cx-side/2)),sy=Math.max(0,Math.min(vh-side,cy-side/2));
+    FOFFX.drawImage(cam.video,sx,sy,side,side,0,0,320,320);
+    let vis=false,pts=[];
+    if(FA){try{const d=await FA.detectAllFaces(FOFF,new FA.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.35}));
+      pts=d.map(x=>{const b=x.box;return [b.x+b.width/2,b.y+b.height/2]});
+      for(const p of pts){const n=[(sx+p[0]/320*side)/vw,(sy+p[1]/320*side)/vh];if(inPoly(n,cell.p)){vis=true;break}}}catch(e){}}
+    if(vis)cam.present[k]=true;
+    const g=cv.getContext('2d');g.drawImage(FOFF,0,0);
+    const poly=cell.p.map(p=>[(p[0]*vw-sx)/side*320,(p[1]*vh-sy)/side*320]);
+    g.beginPath();poly.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.lineWidth=3;g.strokeStyle='#8e6bff';g.stroke();
+    if(vis){g.fillStyle='rgba(46,160,90,.25)';g.fill()}
+    g.fillStyle='#ffcf3a';for(const p of pts){g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}
+    const st=document.getElementById('fst_'+code);if(st)st.innerHTML=esc(seatName(k))+' · Kamera '+ck+' · '+(vis?'<b style="color:var(--good)">yüz görünüyor</b>':'<b style="color:var(--mute)">yüz görünmüyor</b>');
+  }
+}
 
 </script>
 </body>
