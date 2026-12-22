@@ -7,18 +7,18 @@
 <meta name="google" content="notranslate">
 <title>Uygulama – Her Çocuk Fark Edilsin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbfaf6;--card:#fff;--ink:#18243a;--mute:#5a6678;--line:#dbe2ec;--blue:#2f5d9e;--blue2:#e8f0fb;--red:#c8362b;--red2:#fdecea;--amber:#9a6400;--amber2:#fff4dc;--good:#2e7d4f;--good2:#e6f4ec;--grid:#eaeff6;--sun:#ffb800}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:Nunito,"Nunito Sans",sans-serif;line-height:1.15;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans","Open Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Nunito,"Nunito Sans","Open Sans",sans-serif;line-height:1.15;margin:0 0 .5em}
 h2{font-size:26px}h3{font-size:19px}p{margin:0 0 .8em;max-width:75ch}a{color:var(--blue)}
 .top{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .top .in{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px max(3vw,14px);max-width:1300px;margin:0 auto}
-.brand{font:800 18px Nunito,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;gap:8px;align-items:center}
+.brand{font:800 18px Nunito,"Open Sans",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;gap:8px;align-items:center}
 .tabs{display:flex;flex-wrap:wrap;gap:4px}
-.tabs button{font:700 15px "Nunito Sans",sans-serif;border:0;background:none;color:var(--mute);padding:10px 12px;border-radius:10px;cursor:pointer}
+.tabs button{font:700 15px "Nunito Sans","Open Sans",sans-serif;border:0;background:none;color:var(--mute);padding:10px 9px;border-radius:10px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--blue2);color:var(--blue)}
 .tabs button:hover{color:var(--ink)}
 .trust{background:#1b2a4a;color:#fff;font-size:13.5px;font-weight:600}
@@ -29,13 +29,14 @@ section[hidden]{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
 .row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
 label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
-input,select{font:16px "Nunito Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+input,select{font:16px "Nunito Sans","Open Sans",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
 input[type=number]{width:110px}
-.btn{font:700 15px "Nunito Sans",sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn{font:700 15px "Nunito Sans","Open Sans",sans-serif;border:1px solid var(--blue);background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--blue)}
 .btn.red{background:var(--red);border-color:var(--red)}
 .btn.good{background:var(--good);border-color:var(--good)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+td b{white-space:nowrap}
 .small{font-size:13.5px;color:var(--mute)}
 .chip{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;border:1px solid currentColor}
 .c-ok{color:var(--good);background:var(--good2)}.c-obs{color:var(--mute);background:#f2f4f7}.c-ext{color:var(--amber);background:var(--amber2)}.c-flag{color:var(--red);background:var(--red2)}
@@ -47,18 +48,19 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);verti
 th{font-size:13px;color:var(--mute);font-weight:700}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.dil{margin-left:auto;padding:7px 8px;font-weight:700;font-size:15px}
 /* seating plan */
-.board{background:#2f4f3f;color:#e8f3ea;text-align:center;font:800 14px Nunito,sans-serif;letter-spacing:.2em;padding:8px;border-radius:8px;margin:0 auto 14px;max-width:520px}
+.board{background:#2f4f3f;color:#e8f3ea;text-align:center;font:800 14px Nunito,"Open Sans",sans-serif;letter-spacing:.2em;padding:8px;border-radius:8px;margin:0 auto 14px;max-width:520px}
 .plan{display:grid;gap:8px;justify-content:center}
-.plan .rowlab{font-size:12px;color:var(--mute);font-weight:700;align-self:center;text-align:right;padding-right:4px}
-.seat{width:70px;height:50px;border:2px solid var(--line);border-radius:10px;background:#fff;font:800 14px Nunito,sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.plan .rowlab{white-space:nowrap;font-size:12px;color:var(--mute);font-weight:700;align-self:center;text-align:right;padding-right:4px}
+.seat{width:70px;height:50px;border:2px solid var(--line);border-radius:10px;background:#fff;font:800 14px Nunito,"Open Sans",sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .seat.empty{color:#aab3c2;font-weight:600;border-style:dashed}
 .seat.sel{border-color:var(--sun);box-shadow:0 0 0 3px #ffe199}
 .seat.focus{box-shadow:0 0 0 3px #8e6bff;position:relative}.seat.focus::after{content:"🔍";position:absolute;top:-10px;right:-8px;font-size:14px}
 .pm{font-weight:700;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.fcard canvas{width:100%;height:auto;background:#111;border-radius:10px;display:block}
 .pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pool button{font:800 13px Nunito,sans-serif;border:1px solid var(--blue);color:var(--blue);background:var(--blue2);border-radius:8px;padding:5px 9px;cursor:pointer}
+.pool button{font:800 13px Nunito,"Open Sans",sans-serif;border:1px solid var(--blue);color:var(--blue);background:var(--blue2);border-radius:8px;padding:5px 9px;cursor:pointer}
 /* camera */
 .cams{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
 .vwrap{position:relative;background:#111;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
@@ -70,21 +72,21 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 /* task */
 #taskStage{position:fixed;inset:0;background:#fffdf7;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 #taskStage[hidden]{display:none}
-.tprompt{font:900 clamp(40px,8vw,96px) Nunito,sans-serif;color:var(--ink);text-align:center;margin-bottom:28px;letter-spacing:.02em}
-.tq{font:800 clamp(20px,3vw,30px) Nunito,sans-serif;color:var(--mute);margin-bottom:14px;text-align:center}
+.tprompt{font:900 clamp(40px,8vw,96px) Nunito,"Open Sans",sans-serif;color:var(--ink);text-align:center;margin-bottom:28px;letter-spacing:.02em}
+.tq{font:800 clamp(20px,3vw,30px) Nunito,"Open Sans",sans-serif;color:var(--mute);margin-bottom:14px;text-align:center}
 .topts{display:flex;gap:clamp(14px,3vw,34px);flex-wrap:wrap;justify-content:center}
-.topts button{min-width:clamp(120px,18vw,220px);min-height:clamp(100px,16vw,170px);font:900 clamp(34px,6vw,70px) Nunito,sans-serif;border:4px solid var(--blue);background:#fff;color:var(--ink);border-radius:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:10px}
+.topts button{min-width:clamp(120px,18vw,220px);min-height:clamp(100px,16vw,170px);font:900 clamp(34px,6vw,70px) Nunito,"Open Sans",sans-serif;border:4px solid var(--blue);background:#fff;color:var(--ink);border-radius:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:10px 22px}
 .topts button:active{background:var(--blue2)}
 .tprog{position:absolute;top:18px;left:0;right:0;display:flex;gap:6px;justify-content:center}
 .tprog i{width:12px;height:12px;border-radius:50%;background:#e1e6ee}.tprog i.d{background:var(--blue)}
 .texit{position:absolute;top:12px;right:14px;font-size:13px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
 .codes{display:flex;flex-wrap:wrap;gap:8px}
-.codes button{font:800 16px Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;min-width:84px}
+.codes button{font:800 16px Nunito,"Open Sans",sans-serif;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;min-width:84px}
 .codes button.on{border-color:var(--blue);background:var(--blue2);color:var(--blue)}
 /* charts */
 .sm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .sm figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
-.sm figcaption{font:800 15px Nunito,sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sm figcaption{flex-wrap:wrap;font:800 15px Nunito,"Open Sans",sans-serif;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .sm svg{width:100%;height:auto;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:6px 0 10px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
@@ -102,46 +104,47 @@ body.pcodes #t-sinif .card{display:none!important}
 </head>
 <body>
 <header class="top"><div class="in">
-<a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="8" fill="#ffcf3a"/><g stroke="#ffb800" stroke-width="2.6" stroke-linecap="round"><path d="M15 2v3M15 25v3M2 15h3M25 15h3M5.8 5.8l2.1 2.1M22.1 22.1l2.1 2.1M5.8 24.2l2.1-2.1M22.1 7.9l2.1-2.1"/></g><circle cx="12.3" cy="13.6" r="1.2" fill="#1b2a4a"/><circle cx="17.7" cy="13.6" r="1.2" fill="#1b2a4a"/><path d="M11.8 17q3.2 2.6 6.4 0" fill="none" stroke="#1b2a4a" stroke-width="1.5" stroke-linecap="round"/></svg>Her Çocuk Fark Edilsin · Uygulama</a>
+<a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="8" fill="#ffcf3a"/><g stroke="#ffb800" stroke-width="2.6" stroke-linecap="round"><path d="M15 2v3M15 25v3M2 15h3M25 15h3M5.8 5.8l2.1 2.1M22.1 22.1l2.1 2.1M5.8 24.2l2.1-2.1M22.1 7.9l2.1-2.1"/></g><circle cx="12.3" cy="13.6" r="1.2" fill="#1b2a4a"/><circle cx="17.7" cy="13.6" r="1.2" fill="#1b2a4a"/><path d="M11.8 17q3.2 2.6 6.4 0" fill="none" stroke="#1b2a4a" stroke-width="1.5" stroke-linecap="round"/></svg><span data-t>Her Çocuk Fark Edilsin · Uygulama</span></a>
 <nav class="tabs" role="tablist">
-<button data-tab="sinif" aria-selected="true">1 · Sınıf</button>
-<button data-tab="plan">2 · Oturma planı</button>
-<button data-tab="kamera">3 · Kamera</button>
-<button data-tab="gorev">4 · Tablet görevi</button>
-<button data-tab="rapor">5 · Raporlar</button>
-<button data-tab="veri">6 · Veri</button>
-</nav></div></header>
-<div class="trust"><div class="in"><span>Görüntü kaydedilmez</span><span>İsim yok, yalnızca kod</span><span>Tanı koymaz</span><span>Veriler yalnızca bu bilgisayarda kalır</span></div></div>
+<button data-tab="sinif" aria-selected="true">1 · <span data-t>Sınıf</span></button>
+<button data-tab="plan">2 · <span data-t>Oturma planı</span></button>
+<button data-tab="kamera">3 · <span data-t>Kamera</span></button>
+<button data-tab="gorev">4 · <span data-t>Tablet görevi</span></button>
+<button data-tab="rapor">5 · <span data-t>Raporlar</span></button>
+<button data-tab="veri">6 · <span data-t>Veri</span></button>
+</nav>
+<select id="selDil" class="dil" aria-label="Dil / Language"><option value="tr" lang="tr">Türkçe</option><option value="fi" lang="fi">Suomi</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="ru" lang="ru">Русский</option><option value="it" lang="it">Italiano</option><option value="el" lang="el">Ελληνικά</option></select></div></header>
+<div class="trust"><div class="in"><span data-t>Görüntü kaydedilmez</span><span data-t>İsim yok, yalnızca kod</span><span data-t>Tanı koymaz</span><span data-t>Veriler yalnızca bu bilgisayarda kalır</span></div></div>
 
 <main>
-<div id="sampleBar" class="sample" hidden>Örnek (sahte) veri gösteriliyor. Gerçek bir çocuğa ait değildir. <button class="btn ghost noprint" id="btnClearSample">Örnek veriyi sil</button></div>
+<div id="sampleBar" class="sample" hidden><span data-t>Örnek (sahte) veri gösteriliyor. Gerçek bir çocuğa ait değildir.</span> <button class="btn ghost noprint" id="btnClearSample" data-t>Örnek veriyi sil</button></div>
 
 <!-- 1 SINIF -->
 <section id="t-sinif">
 <div class="card">
-<h2>Sınıf</h2>
-<p>Çocukların adları sisteme hiç girilmez. Her çocuğa bir kod verilir (örneğin 4A-07). Hangi kodun hangi çocuğa ait olduğunu yalnızca öğretmen, kâğıt üzerinde bilir.</p>
+<h2 data-t>Sınıf</h2>
+<p data-t>Çocukların adları sisteme hiç girilmez. Her çocuğa bir kod verilir (örneğin 4A-07). Hangi kodun hangi çocuğa ait olduğunu yalnızca öğretmen, kâğıt üzerinde bilir.</p>
 <div class="row">
-<label class="f">Sınıf kodu<input id="inCls" maxlength="4" placeholder="4A" style="width:110px;text-transform:uppercase"></label>
-<label class="f">Sınıf düzeyi<select id="inGrade"><option value="1">1. sınıf</option><option value="2">2. sınıf</option><option value="3">3. sınıf</option><option value="4" selected>4. sınıf</option></select></label>
-<label class="f">Öğrenci sayısı<input id="inN" type="number" min="1" max="60" value="36"></label>
-<label class="f">Dizi sayısı (soldan sağa)<input id="inDesks" type="number" min="1" max="5" value="3"></label>
-<label class="f">Bir dizideki sıra sayısı<input id="inRows" type="number" min="1" max="10" value="6"></label>
-<label class="f">Bir sırada oturan<select id="inPer"><option value="1">1 öğrenci</option><option value="2" selected>2 öğrenci</option><option value="3">3 öğrenci</option></select></label>
-<button class="btn" id="btnCreate">Sınıfı oluştur</button>
+<label class="f"><span data-t>Sınıf kodu</span><input id="inCls" maxlength="4" placeholder="4A" style="width:110px;text-transform:uppercase"></label>
+<label class="f"><span data-t>Sınıf düzeyi</span><select id="inGrade"><option value="1" data-t>1. sınıf</option><option value="2" data-t>2. sınıf</option><option value="3" data-t>3. sınıf</option><option value="4" selected data-t>4. sınıf</option></select></label>
+<label class="f"><span data-t>Öğrenci sayısı</span><input id="inN" type="number" min="1" max="60" value="36"></label>
+<label class="f"><span data-t>Dizi sayısı (soldan sağa)</span><input id="inDesks" type="number" min="1" max="5" value="3"></label>
+<label class="f"><span data-t>Bir dizideki sıra sayısı</span><input id="inRows" type="number" min="1" max="10" value="6"></label>
+<label class="f"><span data-t>Bir sırada oturan</span><select id="inPer"><option value="1" data-t>1 öğrenci</option><option value="2" selected data-t>2 öğrenci</option><option value="3" data-t>3 öğrenci</option></select></label>
+<button class="btn" id="btnCreate" data-t>Sınıfı oluştur</button>
 </div>
-<p class="small" style="margin-top:10px">Örnek: 3 dizi, her dizide 6 sıra, her sırada 2 öğrenci = 18 sıra, 36 öğrenci. "Dizi", tahtaya bakarken soldan sağa yan yana duran sıra sütunlarıdır.</p>
+<p class="small" style="margin-top:10px" data-t>Örnek: 3 dizi, her dizide 6 sıra, her sırada 2 öğrenci = 18 sıra, 36 öğrenci. "Dizi", tahtaya bakarken soldan sağa yan yana duran sıra sütunlarıdır.</p>
 </div>
 <div class="card" id="clsInfo" hidden>
 <div class="row" style="justify-content:space-between;align-items:center"><h3 id="clsTitle" style="margin:0"></h3>
-<div class="row"><button class="btn ghost" id="btnAddPupil">+ Öğrenci ekle</button><button class="btn ghost" id="btnPrintCodes">Kod listesini yazdır</button></div></div>
+<div class="row"><button class="btn ghost" id="btnAddPupil" data-t>+ Öğrenci ekle</button><button class="btn ghost" id="btnPrintCodes" data-t>Kod listesini yazdır</button></div></div>
 <div class="codes" id="codeList" style="margin-top:12px"></div>
-<p class="small" style="margin-top:10px">Kod listesini yazdırıp çocukların adlarını <b>kâğıda elle</b> yazın. Bu kâğıt sınıfta, sizde kalır; sisteme girmez.</p>
+<p class="small" style="margin-top:10px" data-t>Kod listesini yazdırıp çocukların adlarını <b>kâğıda elle</b> yazın. Bu kâğıt sınıfta, sizde kalır; sisteme girmez.</p>
 </div>
 <div class="card" id="demoCard">
-<h3>Göstermek için örnek veri</h3>
-<p>Yetkililere uygulamayı göstermek için hazır, sahte bir sınıf yükleyebilirsiniz. Raporlar ve grafikler dolu görünür. Örnek veri gerçek çocuklara ait değildir; istediğiniz an silinir.</p>
-<button class="btn ghost" id="btnSample">Örnek veriyi yükle</button>
+<h3 data-t>Göstermek için örnek veri</h3>
+<p data-t>Yetkililere uygulamayı göstermek için hazır, sahte bir sınıf yükleyebilirsiniz. Raporlar ve grafikler dolu görünür. Örnek veri gerçek çocuklara ait değildir; istediğiniz an silinir.</p>
+<button class="btn ghost" id="btnSample" data-t>Örnek veriyi yükle</button>
 </div>
 <div class="printonly" id="codeSheet"></div>
 </section>
@@ -149,19 +152,19 @@ body.pcodes #t-sinif .card{display:none!important}
 <!-- 2 PLAN -->
 <section id="t-plan" hidden>
 <div class="card">
-<h2>Bugünkü oturma planı</h2>
-<p>Veri sıraya değil, o sırada oturan çocuğun <b>koduna</b> yazılır. Bu yüzden her ders başında planı kontrol edin. Yer değiştiren çocuk varsa önce bir sıraya, sonra diğerine dokunun: iki sıradaki kodlar yer değiştirir. Bir öğrenciyi ayrıca yakından izlemek için "🔍 Yakın izlemeye al"ı seçip onun sırasına dokunun.</p>
-<div class="row" style="justify-content:center;gap:10px 24px;margin:4px 0 12px"><label class="pm"><input type="radio" name="pm" value="swap" checked> Yer değiştir</label><label class="pm"><input type="radio" name="pm" value="focus"> 🔍 Yakın izlemeye al</label></div>
-<div class="board">T A H T A</div>
+<h2 data-t>Bugünkü oturma planı</h2>
+<p data-t>Veri sıraya değil, o sırada oturan çocuğun <b>koduna</b> yazılır. Bu yüzden her ders başında planı kontrol edin. Yer değiştiren çocuk varsa önce bir sıraya, sonra diğerine dokunun: iki sıradaki kodlar yer değiştirir. Bir öğrenciyi ayrıca yakından izlemek için "🔍 Yakın izlemeye al"ı seçip onun sırasına dokunun.</p>
+<div class="row" style="justify-content:center;gap:10px 24px;margin:4px 0 12px"><label class="pm"><input type="radio" name="pm" value="swap" checked> <span data-t>Yer değiştir</span></label><label class="pm"><input type="radio" name="pm" value="focus"> <span data-t>🔍 Yakın izlemeye al</span></label></div>
+<div class="board" data-t>T A H T A</div>
 <div class="plan" id="planGrid"></div>
 <div class="row" style="margin-top:14px;justify-content:center">
-<button class="btn ghost" id="btnEmptySeat" disabled>Seçili sırayı boşalt</button>
-<button class="btn good" id="btnPlanOk">Plan doğru – bugünkü dersi onayla</button>
+<button class="btn ghost" id="btnEmptySeat" disabled data-t>Seçili sırayı boşalt</button>
+<button class="btn good" id="btnPlanOk" data-t>Plan doğru – bugünkü dersi onayla</button>
 </div>
 <p class="small" id="planStatus" style="text-align:center;margin-top:8px"></p>
 <p id="focusList" style="text-align:center;margin:6px 0 0"></p>
-<h3 style="margin-top:18px">Sırası olmayanlar (bugün gelmeyenler)</h3>
-<p class="small">Seçili boş bir sıraya yerleştirmek için koda dokunun.</p>
+<h3 style="margin-top:18px" data-t>Sırası olmayanlar (bugün gelmeyenler)</h3>
+<p class="small" data-t>Seçili boş bir sıraya yerleştirmek için koda dokunun.</p>
 <div class="pool" id="pool"></div>
 </div>
 </section>
@@ -169,15 +172,15 @@ body.pcodes #t-sinif .card{display:none!important}
 <!-- 3 KAMERA -->
 <section id="t-kamera" hidden>
 <div class="card">
-<h2>Kamera gözlemi</h2>
-<p>Kamera görüntüsü <b>kaydedilmez</b>. Görüntü yalnızca ekranda görünür; uygulama her sıra için "yüz görünüyor mu?" sorusunun cevabını sayıya çevirir ve görüntüyü hemen bırakır. Yüz tanıma yapılmaz; kimin nerede oturduğunu oturma planından alır.</p>
+<h2 data-t>Kamera gözlemi</h2>
+<p data-t>Kamera görüntüsü <b>kaydedilmez</b>. Görüntü yalnızca ekranda görünür; uygulama her sıra için "yüz görünüyor mu?" sorusunun cevabını sayıya çevirir ve görüntüyü hemen bırakır. Yüz tanıma yapılmaz; kimin nerede oturduğunu oturma planından alır.</p>
 <div class="row">
-<button class="btn" id="btnCamPerm">Kameralara izin ver</button>
-<label class="f">Kamera A (tahtanın üstü)<select id="selCamA"><option value="">— seçin —</option></select></label>
-<label class="f">Gördüğü sıralar<span><input id="aFrom" type="number" min="1" value="1" style="width:70px"> – <input id="aTo" type="number" min="1" value="3" style="width:70px"></span></label>
-<label class="f">Kamera B (tavan)<select id="selCamB"><option value="">— kullanma —</option></select></label>
-<label class="f">Gördüğü sıralar<span><input id="bFrom" type="number" min="1" value="4" style="width:70px"> – <input id="bTo" type="number" min="1" value="6" style="width:70px"></span></label>
-<button class="btn ghost" id="btnCamOpen">Kameraları aç</button>
+<button class="btn" id="btnCamPerm" data-t>Kameralara izin ver</button>
+<label class="f"><span data-t>Kamera A (tahtanın üstü)</span><select id="selCamA"><option value="" data-t>— seçin —</option></select></label>
+<label class="f"><span data-t>Gördüğü sıralar</span><span><input id="aFrom" type="number" min="1" value="1" style="width:70px"> – <input id="aTo" type="number" min="1" value="3" style="width:70px"></span></label>
+<label class="f"><span data-t>Kamera B (tavan)</span><select id="selCamB"><option value="" data-t>— kullanma —</option></select></label>
+<label class="f"><span data-t>Gördüğü sıralar</span><span><input id="bFrom" type="number" min="1" value="4" style="width:70px"> – <input id="bTo" type="number" min="1" value="6" style="width:70px"></span></label>
+<button class="btn ghost" id="btnCamOpen" data-t>Kameraları aç</button>
 </div>
 <p class="small" id="camMsg" style="margin-top:8px"></p>
 </div>
@@ -185,12 +188,12 @@ body.pcodes #t-sinif .card{display:none!important}
 <div id="focusPanel" style="margin-top:16px"></div>
 <div class="card noprint" id="camCtl" hidden>
 <div class="row" style="align-items:center">
-<button class="btn ghost" id="btnCalib">Izgarayı ayarla</button>
-<button class="btn" id="btnLessonStart">Dersi başlat</button>
-<button class="btn red" id="btnLessonStop" hidden>Dersi bitir</button>
+<button class="btn ghost" id="btnCalib" data-t>Izgarayı ayarla</button>
+<button class="btn" id="btnLessonStart" data-t>Dersi başlat</button>
+<button class="btn red" id="btnLessonStop" hidden data-t>Dersi bitir</button>
 <span id="lessonInfo" class="small"></span>
 </div>
-<p class="small" style="margin-top:8px"><b>Izgarayı ayarla:</b> Görüntüdeki dört sarı köşeyi, o kameranın gördüğü ilk ve son sıraların köşelerine sürükleyin. Her köşenin yanında hangi sıra ve koltuk olduğu yazar. Bunu bir kez yapmanız yeterli; kamera yerinden oynarsa tekrarlayın.</p>
+<p class="small" style="margin-top:8px" data-t><b>Izgarayı ayarla:</b> Görüntüdeki dört sarı köşeyi, o kameranın gördüğü ilk ve son sıraların köşelerine sürükleyin. Her köşenin yanında hangi sıra ve koltuk olduğu yazar. Bunu bir kez yapmanız yeterli; kamera yerinden oynarsa tekrarlayın.</p>
 </div>
 <div id="lessonSummary"></div>
 </section>
@@ -198,20 +201,20 @@ body.pcodes #t-sinif .card{display:none!important}
 <!-- 4 GOREV -->
 <section id="t-gorev" hidden>
 <div class="card">
-<h2>Tablet görevi</h2>
-<p>Yaklaşık 2 dakikalık 20 soru: 4 görev türünden 5'er soru. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca "kaydedildi" işareti görünür.</p>
-<h3>Kodu seçin</h3>
+<h2 data-t>Tablet görevi</h2>
+<p data-t>Yaklaşık 2 dakikalık 20 soru: 4 görev türünden 5'er soru. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca "kaydedildi" işareti görünür.</p>
+<h3 data-t>Kodu seçin</h3>
 <div class="codes" id="taskCodes"></div>
-<div class="row" style="margin-top:14px;align-items:center"><button class="btn good" id="btnTaskStart" disabled>Görevi başlat</button><span class="small" id="taskPlanTxt"></span></div>
+<div class="row" style="margin-top:14px;align-items:center"><button class="btn good" id="btnTaskStart" disabled data-t>Görevi başlat</button><span class="small" id="taskPlanTxt"></span></div>
 </div>
 </section>
 
 <!-- 5 RAPOR -->
 <section id="t-rapor" hidden>
 <div class="card noprint">
-<h2>Raporlar</h2>
-<div class="row"><label class="f">Görünüm<select id="selReport"><option value="sinif">Sınıf özeti</option></select></label>
-<button class="btn ghost" id="btnPrint">Yazdır / PDF</button></div>
+<h2 data-t>Raporlar</h2>
+<div class="row"><label class="f"><span data-t>Görünüm</span><select id="selReport"><option value="sinif" data-t>Sınıf özeti</option></select></label>
+<button class="btn ghost" id="btnPrint" data-t>Yazdır / PDF</button></div>
 </div>
 <div id="reportBody"></div>
 </section>
@@ -219,27 +222,27 @@ body.pcodes #t-sinif .card{display:none!important}
 <!-- 6 VERI -->
 <section id="t-veri" hidden>
 <div class="card">
-<h2>Veriler</h2>
-<p>Bütün veriler bu bilgisayarda, bu tarayıcının içinde saklanır; internete gönderilmez. Tarayıcı geçmişi ve site verileri silinirse veriler de silinir. Bu yüzden düzenli olarak yedek alın.</p>
+<h2 data-t>Veriler</h2>
+<p data-t>Bütün veriler bu bilgisayarda, bu tarayıcının içinde saklanır; internete gönderilmez. Tarayıcı geçmişi ve site verileri silinirse veriler de silinir. Bu yüzden düzenli olarak yedek alın.</p>
 <div class="row">
-<button class="btn" id="btnExport">Yedek al (dosya indir)</button>
-<label class="btn ghost" style="display:inline-block">Yedeği geri yükle<input type="file" id="inImport" accept=".json" hidden></label>
-<button class="btn ghost" id="btnCsv">Görev cevaplarını CSV olarak indir</button>
-<button class="btn red" id="btnWipe">Bütün verileri sil</button>
+<button class="btn" id="btnExport" data-t>Yedek al (dosya indir)</button>
+<label class="btn ghost" style="display:inline-block"><span data-t>Yedeği geri yükle</span><input type="file" id="inImport" accept=".json" hidden></label>
+<button class="btn ghost" id="btnCsv" data-t>Görev cevaplarını CSV olarak indir</button>
+<button class="btn red" id="btnWipe" data-t>Bütün verileri sil</button>
 </div>
 <p class="small" id="dataStat" style="margin-top:10px"></p>
 </div>
 <div class="card">
-<h3>Bu uygulama ne yapar, ne yapmaz</h3>
-<p><b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır. Birkaç oturum boyunca süren belirgin bir değişiklik görürse öğretmene "daha yakından incele" der.</p>
-<p><b>Yapmaz:</b> Tanı koymaz, duygu okumaz, yüz tanımaz, görüntü ya da ses kaydetmez, isim saklamaz. Son kararı her zaman öğretmen verir; gerekirse rehber öğretmene ya da uzmana yönlendirir.</p>
-<p class="small">Bu bir prototiptir. Eşik değerleri henüz çocuklarla yapılmış bir pilot çalışmayla doğrulanmamıştır.</p>
+<h3 data-t>Bu uygulama ne yapar, ne yapmaz</h3>
+<p data-t><b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır. Birkaç oturum boyunca süren belirgin bir değişiklik görürse öğretmene "daha yakından incele" der.</p>
+<p data-t><b>Yapmaz:</b> Tanı koymaz, duygu okumaz, yüz tanımaz, görüntü ya da ses kaydetmez, isim saklamaz. Son kararı her zaman öğretmen verir; gerekirse rehber öğretmene ya da uzmana yönlendirir.</p>
+<p class="small" data-t>Bu bir prototiptir. Eşik değerleri henüz çocuklarla yapılmış bir pilot çalışmayla doğrulanmamıştır.</p>
 </div>
 </section>
 </main>
 
 <div id="taskStage" hidden>
-<button class="texit" id="btnTaskExit">Öğretmen: çık</button>
+<button class="texit" id="btnTaskExit" data-t>Öğretmen: çık</button>
 <div class="tprog" id="tProg"></div>
 <div id="tBody"></div>
 </div>
@@ -258,10 +261,249 @@ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10);
-const fmtD=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'})};
-const fmtDT=iso=>{const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
-const fmtS=x=>x==null?'–':x.toFixed(1).replace('.',',')+' sn';
-const pct=x=>x==null?'–':'%'+Math.round(x*100);
+const fmtD=iso=>{const d=new Date(iso);return d.toLocaleDateString(DILLER[DIL],{day:'2-digit',month:'2-digit',year:'numeric'})};
+const fmtDT=iso=>{const d=new Date(iso);return d.toLocaleDateString(DILLER[DIL],{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(DILLER[DIL],{hour:'2-digit',minute:'2-digit'})};
+const fmtS=x=>x==null?'–':(+x.toFixed(1)).toLocaleString(DILLER[DIL],{minimumFractionDigits:1,maximumFractionDigits:1})+' '+T('sn');
+const pct=x=>x==null?'–':x.toLocaleString(DILLER[DIL],{style:'percent',maximumFractionDigits:0});
+
+/* ---------- diller ----------
+   Yeni metin eklerken: kodda T('Türkçe metin') yazın, SOZLUK'e aynı Türkçe metinle bir satır ekleyin.
+   Sıra: Fince, İngilizce, Almanca, Fransızca, İspanyolca, Rusça, İtalyanca, Yunanca. Çevirisi olmayan metin Türkçe görünür. */
+const DILLER={"tr": "tr-TR", "fi": "fi-FI", "en": "en-GB", "de": "de-DE", "fr": "fr-FR", "es": "es-ES", "ru": "ru-RU", "it": "it-IT", "el": "el-GR"};
+const DIL_SIRA=Object.keys(DILLER);
+const SOZLUK={
+"Uygulama – Her Çocuk Fark Edilsin":["Sovellus – Every Child Noticed","App – Every Child Noticed","App – Every Child Noticed","Application – Every Child Noticed","Aplicación – Every Child Noticed","Приложение – Every Child Noticed","Applicazione – Every Child Noticed","Εφαρμογή – Every Child Noticed"],
+"Her Çocuk Fark Edilsin · Uygulama":["Every Child Noticed · Sovellus","Every Child Noticed · App","Every Child Noticed · App","Every Child Noticed · Application","Every Child Noticed · Aplicación","Every Child Noticed · Приложение","Every Child Noticed · Applicazione","Every Child Noticed · Εφαρμογή"],
+"Dil":["Kieli","Language","Sprache","Langue","Idioma","Язык","Lingua","Γλώσσα"],
+"Sınıf":["Luokka","Class","Klasse","Classe","Clase","Класс","Classe","Τάξη"],
+"Oturma planı":["Istumajärjestys","Seating plan","Sitzplan","Plan de classe","Plano de asientos","План рассадки","Disposizione dei posti","Πλάνο θέσεων"],
+"Kamera":["Kamera","Camera","Kamera","Caméra","Cámara","Камера","Telecamera","Κάμερα"],
+"Tablet görevi":["Tablettitehtävä","Tablet task","Tablet-Aufgabe","Tâche sur tablette","Tarea en tableta","Задание на планшете","Attività su tablet","Δραστηριότητα σε τάμπλετ"],
+"Raporlar":["Raportit","Reports","Berichte","Rapports","Informes","Отчёты","Rapporti","Αναφορές"],
+"Veri":["Tiedot","Data","Daten","Données","Datos","Данные","Dati","Δεδομένα"],
+"Görüntü kaydedilmez":["Kuvaa ei tallenneta","No images are stored","Keine Bildaufzeichnung","Aucune image enregistrée","No se graban imágenes","Изображение не сохраняется","Nessuna immagine viene registrata","Δεν αποθηκεύεται εικόνα"],
+"İsim yok, yalnızca kod":["Ei nimiä, vain koodit","No names, only codes","Keine Namen, nur Codes","Pas de noms, seulement des codes","Sin nombres, solo códigos","Без имён, только коды","Nessun nome, solo codici","Χωρίς ονόματα, μόνο κωδικοί"],
+"Tanı koymaz":["Ei tee diagnooseja","Makes no diagnosis","Stellt keine Diagnose","Ne pose aucun diagnostic","No hace diagnósticos","Не ставит диагноз","Non fa diagnosi","Δεν κάνει διάγνωση"],
+"Veriler yalnızca bu bilgisayarda kalır":["Tiedot pysyvät vain tällä tietokoneella","Data stays on this computer only","Daten bleiben nur auf diesem Computer","Les données restent sur cet ordinateur","Los datos se quedan solo en este ordenador","Данные остаются только на этом компьютере","I dati restano solo su questo computer","Τα δεδομένα μένουν μόνο σε αυτόν τον υπολογιστή"],
+"Örnek (sahte) veri gösteriliyor. Gerçek bir çocuğa ait değildir.":["Näytetään esimerkkitietoja (keksittyjä). Ne eivät kuulu kenellekään oikealle lapselle.","Showing sample (made-up) data. It does not belong to any real child.","Es werden Beispieldaten (erfunden) angezeigt. Sie gehören zu keinem echten Kind.","Données d'exemple (fictives) affichées. Elles ne concernent aucun enfant réel.","Se muestran datos de ejemplo (ficticios). No pertenecen a ningún niño real.","Показаны примерные (вымышленные) данные. Они не относятся ни к одному реальному ребёнку.","Sono visualizzati dati di esempio (inventati). Non appartengono a nessun bambino reale.","Εμφανίζονται δεδομένα παραδείγματος (πλασματικά). Δεν ανήκουν σε κανένα πραγματικό παιδί."],
+"Örnek veriyi sil":["Poista esimerkkitiedot","Delete sample data","Beispieldaten löschen","Supprimer les données d'exemple","Borrar los datos de ejemplo","Удалить примерные данные","Elimina i dati di esempio","Διαγραφή δεδομένων παραδείγματος"],
+"Örnek veri silinsin mi?":["Poistetaanko esimerkkitiedot?","Delete the sample data?","Beispieldaten löschen?","Supprimer les données d'exemple ?","¿Borrar los datos de ejemplo?","Удалить примерные данные?","Eliminare i dati di esempio?","Να διαγραφούν τα δεδομένα παραδείγματος;"],
+"Çocukların adları sisteme hiç girilmez. Her çocuğa bir kod verilir (örneğin 4A-07). Hangi kodun hangi çocuğa ait olduğunu yalnızca öğretmen, kâğıt üzerinde bilir.":["Lasten nimiä ei koskaan syötetä järjestelmään. Jokainen lapsi saa koodin (esimerkiksi 4A-07). Vain opettaja tietää paperilistasta, mikä koodi kuuluu kenellekin.","Children's names are never entered into the system. Each child gets a code (for example 4A-07). Only the teacher knows, on paper, which code belongs to which child.","Die Namen der Kinder werden nie in das System eingegeben. Jedes Kind bekommt einen Code (zum Beispiel 4A-07). Nur die Lehrkraft weiß anhand einer Papierliste, welcher Code zu welchem Kind gehört.","Les noms des enfants ne sont jamais saisis dans le système. Chaque enfant reçoit un code (par exemple 4A-07). Seul l'enseignant sait, sur papier, à quel enfant correspond chaque code.","Los nombres de los niños nunca se introducen en el sistema. Cada niño recibe un código (por ejemplo, 4A-07). Solo el docente sabe, en papel, qué código corresponde a cada niño.","Имена детей никогда не вводятся в систему. Каждый ребёнок получает код (например, 4A-07). Только учитель знает по бумажному списку, какому ребёнку принадлежит код.","I nomi dei bambini non vengono mai inseriti nel sistema. Ogni bambino riceve un codice (per esempio 4A-07). Solo l'insegnante sa, su carta, a quale bambino corrisponde ogni codice.","Τα ονόματα των παιδιών δεν εισάγονται ποτέ στο σύστημα. Κάθε παιδί παίρνει έναν κωδικό (για παράδειγμα 4A-07). Μόνο ο εκπαιδευτικός γνωρίζει, σε χαρτί, ποιος κωδικός αντιστοιχεί σε ποιο παιδί."],
+"Sınıf kodu":["Luokan koodi","Class code","Klassencode","Code de la classe","Código de la clase","Код класса","Codice della classe","Κωδικός τάξης"],
+"Sınıf düzeyi":["Luokka-aste","Grade","Klassenstufe","Niveau de classe","Curso","Год обучения","Anno di corso","Βαθμίδα"],
+"1. sınıf":["1. luokka","Grade 1","1. Klasse","CP","1.º de primaria","1 класс","1ª primaria","Α' Δημοτικού"],
+"2. sınıf":["2. luokka","Grade 2","2. Klasse","CE1","2.º de primaria","2 класс","2ª primaria","Β' Δημοτικού"],
+"3. sınıf":["3. luokka","Grade 3","3. Klasse","CE2","3.º de primaria","3 класс","3ª primaria","Γ' Δημοτικού"],
+"4. sınıf":["4. luokka","Grade 4","4. Klasse","CM1","4.º de primaria","4 класс","4ª primaria","Δ' Δημοτικού"],
+"Öğrenci sayısı":["Oppilaiden määrä","Number of pupils","Anzahl der Kinder","Nombre d'élèves","Número de alumnos","Количество учеников","Numero di alunni","Αριθμός μαθητών"],
+"Dizi sayısı (soldan sağa)":["Pulpettijonoja (vasemmalta oikealle)","Columns of desks (left to right)","Tischspalten (von links nach rechts)","Colonnes de tables (de gauche à droite)","Columnas de mesas (de izquierda a derecha)","Количество рядов (слева направо)","Colonne di banchi (da sinistra a destra)","Στήλες θρανίων (από αριστερά προς τα δεξιά)"],
+"Bir dizideki sıra sayısı":["Pulpetteja yhdessä jonossa","Desks in each column","Tische pro Spalte","Tables par colonne","Mesas por columna","Парт в каждом ряду","Banchi per colonna","Θρανία σε κάθε στήλη"],
+"Bir sırada oturan":["Oppilaita pulpettia kohti","Pupils per desk","Kinder pro Tisch","Élèves par table","Alumnos por mesa","Учеников за партой","Alunni per banco","Μαθητές ανά θρανίο"],
+"1 öğrenci":["1 oppilas","1 pupil","1 Kind","1 élève","1 alumno","1 ученик","1 alunno","1 μαθητής"],
+"2 öğrenci":["2 oppilasta","2 pupils","2 Kinder","2 élèves","2 alumnos","2 ученика","2 alunni","2 μαθητές"],
+"3 öğrenci":["3 oppilasta","3 pupils","3 Kinder","3 élèves","3 alumnos","3 ученика","3 alunni","3 μαθητές"],
+"Sınıfı oluştur":["Luo luokka","Create class","Klasse anlegen","Créer la classe","Crear la clase","Создать класс","Crea la classe","Δημιουργία τάξης"],
+"Örnek: 3 dizi, her dizide 6 sıra, her sırada 2 öğrenci = 18 sıra, 36 öğrenci. \"Dizi\", tahtaya bakarken soldan sağa yan yana duran sıra sütunlarıdır.":["Esimerkki: 3 jonoa, 6 pulpettia jonossa, 2 oppilasta pulpettia kohti = 18 pulpettia, 36 oppilasta. Jonot ovat taululle päin katsottaessa vierekkäin vasemmalta oikealle.","Example: 3 columns, 6 desks in each column, 2 pupils per desk = 18 desks, 36 pupils. Columns stand side by side from left to right when you face the board.","Beispiel: 3 Spalten, 6 Tische pro Spalte, 2 Kinder pro Tisch = 18 Tische, 36 Kinder. Die Spalten stehen mit Blick zur Tafel von links nach rechts nebeneinander.","Exemple : 3 colonnes, 6 tables par colonne, 2 élèves par table = 18 tables, 36 élèves. Les colonnes sont côte à côte, de gauche à droite, face au tableau.","Ejemplo: 3 columnas, 6 mesas por columna, 2 alumnos por mesa = 18 mesas, 36 alumnos. Las columnas están una al lado de otra, de izquierda a derecha, mirando a la pizarra.","Пример: 3 ряда, в каждом ряду 6 парт, за каждой партой 2 ученика = 18 парт, 36 учеников. Ряды стоят рядом друг с другом слева направо, если смотреть на доску.","Esempio: 3 colonne, 6 banchi per colonna, 2 alunni per banco = 18 banchi, 36 alunni. Le colonne sono affiancate da sinistra a destra guardando la lavagna.","Παράδειγμα: 3 στήλες, 6 θρανία σε κάθε στήλη, 2 μαθητές ανά θρανίο = 18 θρανία, 36 μαθητές. Οι στήλες είναι η μία δίπλα στην άλλη, από αριστερά προς τα δεξιά, κοιτώντας τον πίνακα."],
+"+ Öğrenci ekle":["+ Lisää oppilas","+ Add pupil","+ Kind hinzufügen","+ Ajouter un élève","+ Añadir alumno","+ Добавить ученика","+ Aggiungi alunno","+ Προσθήκη μαθητή"],
+"Kod listesini yazdır":["Tulosta koodiluettelo","Print code list","Codeliste drucken","Imprimer la liste des codes","Imprimir la lista de códigos","Напечатать список кодов","Stampa l'elenco dei codici","Εκτύπωση λίστας κωδικών"],
+"Kod listesini yazdırıp çocukların adlarını <b>kâğıda elle</b> yazın. Bu kâğıt sınıfta, sizde kalır; sisteme girmez.":["Tulosta koodiluettelo ja kirjoita lasten nimet <b>käsin paperille</b>. Paperi jää luokkaan sinulle; sitä ei syötetä järjestelmään.","Print the code list and write the children's names <b>by hand on the paper</b>. The paper stays with you in the classroom; it is never entered into the system.","Drucken Sie die Codeliste aus und schreiben Sie die Namen der Kinder <b>von Hand auf das Papier</b>. Das Blatt bleibt bei Ihnen im Klassenzimmer und kommt nicht in das System.","Imprimez la liste des codes et écrivez les noms des enfants <b>à la main sur le papier</b>. Cette feuille reste avec vous en classe ; elle n'entre pas dans le système.","Imprima la lista de códigos y escriba los nombres de los niños <b>a mano en el papel</b>. Esa hoja se queda con usted en el aula; no se introduce en el sistema.","Напечатайте список кодов и впишите имена детей <b>от руки на бумаге</b>. Этот лист остаётся у вас в классе и не вводится в систему.","Stampi l'elenco dei codici e scriva i nomi dei bambini <b>a mano sul foglio</b>. Il foglio resta a Lei in classe; non viene inserito nel sistema.","Εκτυπώστε τη λίστα κωδικών και γράψτε τα ονόματα των παιδιών <b>με το χέρι στο χαρτί</b>. Το χαρτί μένει σε εσάς, μέσα στην τάξη· δεν εισάγεται στο σύστημα."],
+"Göstermek için örnek veri":["Esimerkkitiedot esittelyä varten","Sample data for demonstration","Beispieldaten zum Vorführen","Données d'exemple pour la démonstration","Datos de ejemplo para la demostración","Примерные данные для показа","Dati di esempio per la dimostrazione","Δεδομένα παραδείγματος για παρουσίαση"],
+"Yetkililere uygulamayı göstermek için hazır, sahte bir sınıf yükleyebilirsiniz. Raporlar ve grafikler dolu görünür. Örnek veri gerçek çocuklara ait değildir; istediğiniz an silinir.":["Voit ladata valmiin, keksityn luokan sovelluksen esittelyä varten. Raportit ja kaaviot näkyvät täytettyinä. Esimerkkitiedot eivät kuulu oikeille lapsille, ja ne voi poistaa milloin tahansa.","You can load a ready-made, fictional class to demonstrate the app. Reports and charts will be filled in. The sample data does not belong to real children and can be deleted at any time.","Zum Vorführen der App können Sie eine fertige, erfundene Klasse laden. Berichte und Diagramme sind dann gefüllt. Die Beispieldaten gehören nicht zu echten Kindern und lassen sich jederzeit löschen.","Pour présenter l'application, vous pouvez charger une classe fictive déjà prête. Les rapports et les graphiques seront remplis. Ces données ne concernent pas de vrais enfants et peuvent être supprimées à tout moment.","Para mostrar la aplicación puede cargar una clase ficticia ya preparada. Los informes y gráficos aparecerán completos. Los datos de ejemplo no son de niños reales y se pueden borrar en cualquier momento.","Чтобы показать приложение, можно загрузить готовый вымышленный класс. Отчёты и графики будут заполнены. Эти данные не относятся к реальным детям, их можно удалить в любой момент.","Per mostrare l'applicazione può caricare una classe fittizia già pronta. Rapporti e grafici appariranno compilati. I dati di esempio non appartengono a bambini reali e si possono eliminare in qualsiasi momento.","Για να παρουσιάσετε την εφαρμογή, μπορείτε να φορτώσετε μια έτοιμη, φανταστική τάξη. Οι αναφορές και τα γραφήματα θα είναι συμπληρωμένα. Τα δεδομένα δεν ανήκουν σε πραγματικά παιδιά και διαγράφονται όποτε θέλετε."],
+"Örnek veriyi yükle":["Lataa esimerkkitiedot","Load sample data","Beispieldaten laden","Charger les données d'exemple","Cargar datos de ejemplo","Загрузить примерные данные","Carica i dati di esempio","Φόρτωση δεδομένων παραδείγματος"],
+"Sınıf kodunu yazın, örneğin 4A.":["Kirjoita luokan koodi, esimerkiksi 4A.","Enter the class code, for example 4A.","Geben Sie den Klassencode ein, zum Beispiel 4A.","Saisissez le code de la classe, par exemple 4A.","Escriba el código de la clase, por ejemplo 4A.","Введите код класса, например 4A.","Inserisca il codice della classe, per esempio 4A.","Γράψτε τον κωδικό της τάξης, για παράδειγμα 4A."],
+"Sayıları kontrol edin.":["Tarkista luvut.","Please check the numbers.","Bitte prüfen Sie die Zahlen.","Vérifiez les nombres.","Compruebe los números.","Проверьте числа.","Controlli i numeri.","Ελέγξτε τους αριθμούς."],
+"Öğrenci sayısı sıra sayısından fazla. Bazı kodlar sırasız kalacak. Devam edilsin mi?":["Oppilaita on enemmän kuin paikkoja. Osa koodeista jää ilman paikkaa. Jatketaanko?","There are more pupils than seats. Some codes will have no seat. Continue?","Es gibt mehr Kinder als Plätze. Einige Codes bleiben ohne Platz. Fortfahren?","Il y a plus d'élèves que de places. Certains codes n'auront pas de place. Continuer ?","Hay más alumnos que asientos. Algunos códigos quedarán sin asiento. ¿Continuar?","Учеников больше, чем мест. Некоторые коды останутся без места. Продолжить?","Ci sono più alunni che posti. Alcuni codici resteranno senza posto. Continuare?","Οι μαθητές είναι περισσότεροι από τις θέσεις. Μερικοί κωδικοί θα μείνουν χωρίς θέση. Να συνεχίσουμε;"],
+"Mevcut sınıf ve bütün veriler silinip yeni sınıf oluşturulacak. Emin misiniz?":["Nykyinen luokka ja kaikki tiedot poistetaan ja luodaan uusi luokka. Oletko varma?","The current class and all data will be deleted and a new class created. Are you sure?","Die aktuelle Klasse und alle Daten werden gelöscht und eine neue Klasse wird angelegt. Sind Sie sicher?","La classe actuelle et toutes les données seront supprimées et une nouvelle classe sera créée. Êtes-vous sûr ?","Se borrarán la clase actual y todos los datos, y se creará una clase nueva. ¿Está seguro?","Текущий класс и все данные будут удалены, и будет создан новый класс. Вы уверены?","La classe attuale e tutti i dati verranno eliminati e sarà creata una nuova classe. È sicuro?","Η τρέχουσα τάξη και όλα τα δεδομένα θα διαγραφούν και θα δημιουργηθεί νέα τάξη. Είστε σίγουροι;"],
+"{c} · kod listesi":["{c} · koodiluettelo","{c} · code list","{c} · Codeliste","{c} · liste des codes","{c} · lista de códigos","{c} · список кодов","{c} · elenco dei codici","{c} · λίστα κωδικών"],
+"Bu kâğıt öğretmende kalır. Adlar sisteme girilmez.":["Tämä paperi jää opettajalle. Nimiä ei syötetä järjestelmään.","This sheet stays with the teacher. Names are not entered into the system.","Dieses Blatt bleibt bei der Lehrkraft. Namen werden nicht in das System eingegeben.","Cette feuille reste chez l'enseignant. Les noms ne sont pas saisis dans le système.","Esta hoja se queda con el docente. Los nombres no se introducen en el sistema.","Этот лист остаётся у учителя. Имена в систему не вводятся.","Questo foglio resta all'insegnante. I nomi non vengono inseriti nel sistema.","Αυτό το φύλλο μένει στον εκπαιδευτικό. Τα ονόματα δεν εισάγονται στο σύστημα."],
+"Kod":["Koodi","Code","Code","Code","Código","Код","Codice","Κωδικός"],
+"Ad Soyad (elle yazın)":["Nimi (kirjoita käsin)","Full name (write by hand)","Name (von Hand eintragen)","Nom et prénom (à écrire à la main)","Nombre y apellidos (a mano)","Имя и фамилия (вписать от руки)","Nome e cognome (a mano)","Ονοματεπώνυμο (με το χέρι)"],
+"{c} · {s} · {n} öğrenci · {d} dizi × {r} sıra, her sırada {p} öğrenci":["{c} · {s} · oppilaita {n} · jonoja {d} × pulpetteja {r}, oppilaita pulpettia kohti {p}","{c} · {s} · pupils: {n} · columns: {d} × desks: {r}, pupils per desk: {p}","{c} · {s} · Kinder: {n} · Spalten: {d} × Tische: {r}, Kinder pro Tisch: {p}","{c} · {s} · élèves : {n} · colonnes : {d} × tables : {r}, élèves par table : {p}","{c} · {s} · alumnos: {n} · columnas: {d} × mesas: {r}, alumnos por mesa: {p}","{c} · {s} · учеников: {n} · рядов: {d} × парт: {r}, учеников за партой: {p}","{c} · {s} · alunni: {n} · colonne: {d} × banchi: {r}, alunni per banco: {p}","{c} · {s} · μαθητές: {n} · στήλες: {d} × θρανία: {r}, μαθητές ανά θρανίο: {p}"],
+"Bugünkü oturma planı":["Tämän päivän istumajärjestys","Today's seating plan","Sitzplan für heute","Plan de classe du jour","Plano de asientos de hoy","План рассадки на сегодня","Disposizione dei posti di oggi","Το σημερινό πλάνο θέσεων"],
+"Veri sıraya değil, o sırada oturan çocuğun <b>koduna</b> yazılır. Bu yüzden her ders başında planı kontrol edin. Yer değiştiren çocuk varsa önce bir sıraya, sonra diğerine dokunun: iki sıradaki kodlar yer değiştirir. Bir öğrenciyi ayrıca yakından izlemek için \"🔍 Yakın izlemeye al\"ı seçip onun sırasına dokunun.":["Tiedot tallentuvat paikalla istuvan lapsen <b>koodille</b>, eivät paikalle. Tarkista siksi järjestys jokaisen tunnin alussa. Jos joku on vaihtanut paikkaa, napauta ensin yhtä paikkaa ja sitten toista: koodit vaihtavat paikkaa. Jos haluat seurata jotakuta oppilasta tarkemmin, valitse ”🔍 Lisää tarkkaan seurantaan” ja napauta hänen paikkaansa.","Data is recorded under the <b>code</b> of the child sitting there, not under the seat. So check the plan at the start of every lesson. If children have swapped places, tap one seat and then the other: the two codes change places. To watch one pupil more closely, choose “🔍 Add to close observation” and tap that pupil's seat.","Die Daten werden unter dem <b>Code</b> des Kindes gespeichert, das dort sitzt, nicht unter dem Platz. Prüfen Sie den Plan deshalb zu Beginn jeder Stunde. Haben Kinder die Plätze getauscht, tippen Sie erst auf den einen, dann auf den anderen Platz: Die beiden Codes werden getauscht. Um ein Kind genauer zu beobachten, wählen Sie „🔍 Genauer beobachten“ und tippen auf seinen Platz.","Les données sont enregistrées sous le <b>code</b> de l'enfant assis à cette place, et non sous la place. Vérifiez donc le plan au début de chaque cours. Si des enfants ont changé de place, touchez une place puis l'autre : les deux codes sont échangés. Pour suivre un élève de plus près, choisissez « 🔍 Suivre de près » puis touchez sa place.","Los datos se guardan en el <b>código</b> del niño que ocupa el asiento, no en el asiento. Por eso, revise el plano al empezar cada clase. Si algún niño ha cambiado de sitio, toque un asiento y después el otro: los dos códigos se intercambian. Para observar a un alumno más de cerca, elija «🔍 Observar de cerca» y toque su asiento.","Данные записываются не на место, а на <b>код</b> ребёнка, который там сидит. Поэтому проверяйте план в начале каждого урока. Если дети пересели, нажмите сначала на одно место, затем на другое: коды поменяются местами. Чтобы отдельно наблюдать за учеником, выберите «🔍 Наблюдать внимательнее» и нажмите на его место.","I dati vengono registrati sul <b>codice</b> del bambino seduto in quel posto, non sul posto. Controlli quindi la disposizione all'inizio di ogni lezione. Se dei bambini si sono scambiati di posto, tocchi prima un posto e poi l'altro: i due codici si scambiano. Per seguire un alunno più da vicino, scelga «🔍 Osserva da vicino» e tocchi il suo posto.","Τα δεδομένα καταγράφονται στον <b>κωδικό</b> του παιδιού που κάθεται εκεί, όχι στη θέση. Γι' αυτό ελέγχετε το πλάνο στην αρχή κάθε μαθήματος. Αν κάποια παιδιά άλλαξαν θέση, αγγίξτε πρώτα τη μία θέση και μετά την άλλη: οι δύο κωδικοί αλλάζουν θέση. Για να παρακολουθήσετε έναν μαθητή από πιο κοντά, επιλέξτε «🔍 Στενή παρακολούθηση» και αγγίξτε τη θέση του."],
+"Yer değiştir":["Vaihda paikkaa","Swap seats","Plätze tauschen","Échanger les places","Cambiar de sitio","Поменять местами","Scambia i posti","Αλλαγή θέσης"],
+"🔍 Yakın izlemeye al":["🔍 Lisää tarkkaan seurantaan","🔍 Add to close observation","🔍 Genauer beobachten","🔍 Suivre de près","🔍 Observar de cerca","🔍 Наблюдать внимательнее","🔍 Osserva da vicino","🔍 Στενή παρακολούθηση"],
+"T A H T A":["T A U L U","B O A R D","T A F E L","T A B L E A U","P I Z A R R A","Д О С К А","L A V A G N A","Π Ι Ν Α Κ Α Σ"],
+"Seçili sırayı boşalt":["Tyhjennä valittu paikka","Clear selected seat","Gewählten Platz leeren","Libérer la place choisie","Vaciar el asiento elegido","Освободить выбранное место","Libera il posto selezionato","Άδειασμα επιλεγμένης θέσης"],
+"Plan doğru – bugünkü dersi onayla":["Järjestys on oikein – vahvista tälle päivälle","Plan is correct – confirm for today","Plan stimmt – für heute bestätigen","Plan correct – confirmer pour aujourd'hui","Plano correcto: confirmar para hoy","План верный – подтвердить на сегодня","Disposizione corretta – conferma per oggi","Σωστό πλάνο – επιβεβαίωση για σήμερα"],
+"Sırası olmayanlar (bugün gelmeyenler)":["Ilman paikkaa (tänään poissa)","Without a seat (absent today)","Ohne Platz (heute abwesend)","Sans place (absents aujourd'hui)","Sin asiento (ausentes hoy)","Без места (сегодня отсутствуют)","Senza posto (assenti oggi)","Χωρίς θέση (απόντες σήμερα)"],
+"Seçili boş bir sıraya yerleştirmek için koda dokunun.":["Valitse tyhjä paikka ja sijoita siihen oppilas napauttamalla koodia.","Select an empty seat, then tap a code to place it there.","Wählen Sie einen leeren Platz und tippen Sie dann auf einen Code, um ihn dort einzusetzen.","Choisissez une place vide, puis touchez un code pour l'y mettre.","Elija un asiento vacío y toque un código para colocarlo allí.","Выберите свободное место, затем нажмите на код, чтобы поставить его туда.","Selezioni un posto vuoto, poi tocchi un codice per assegnarlo.","Επιλέξτε μια κενή θέση και αγγίξτε έναν κωδικό για να τον τοποθετήσετε εκεί."],
+"Önce \"Sınıf\" sekmesinde sınıfı oluşturun.":["Luo ensin luokka välilehdellä ”Luokka”.","First create the class in the “Class” tab.","Legen Sie zuerst im Reiter „Klasse“ die Klasse an.","Créez d'abord la classe dans l'onglet « Classe ».","Primero cree la clase en la pestaña «Clase».","Сначала создайте класс на вкладке «Класс».","Prima crei la classe nella scheda «Classe».","Δημιουργήστε πρώτα την τάξη στην καρτέλα «Τάξη»."],
+"{d}. dizi":["Jono {d}","Column {d}","Spalte {d}","Colonne {d}","Columna {d}","{d}-й ряд","Colonna {d}","Στήλη {d}"],
+"{r}. sıra":["Rivi {r}","Row {r}","Reihe {r}","Rang {r}","Fila {r}","Парта {r}","Fila {r}","Σειρά {r}"],
+"{d}. dizi {r}. sıra":["jono {d}, rivi {r}","column {d}, row {r}","Spalte {d}, Reihe {r}","colonne {d}, rang {r}","columna {d}, fila {r}","{d}-й ряд, парта {r}","colonna {d}, fila {r}","στήλη {d}, σειρά {r}"],
+"{y} {s}":["{y}, {s}","{y}, {s}","{y}, {s}","{y}, {s}","{y}, {s}","{y}, {s}","{y}, {s}","{y}, {s}"],
+"sol":["vasen","left","links","gauche","izquierda","слева","sinistra","αριστερά"],
+"orta":["keskellä","middle","Mitte","milieu","centro","посередине","centro","μέση"],
+"sağ":["oikea","right","rechts","droite","derecha","справа","destra","δεξιά"],
+"boş":["tyhjä","empty","leer","vide","vacío","пусто","vuoto","κενή"],
+"Bütün kodlar bir sırada.":["Kaikilla koodeilla on paikka.","Every code has a seat.","Alle Codes haben einen Platz.","Tous les codes ont une place.","Todos los códigos tienen asiento.","У всех кодов есть место.","Tutti i codici hanno un posto.","Όλοι οι κωδικοί έχουν θέση."],
+"Önce bir sıraya dokunun.":["Napauta ensin paikkaa.","First tap a seat.","Tippen Sie zuerst auf einen Platz.","Touchez d'abord une place.","Primero toque un asiento.","Сначала нажмите на место.","Prima tocchi un posto.","Αγγίξτε πρώτα μια θέση."],
+"🔍 Yakın izlenenler:":["🔍 Tarkassa seurannassa:","🔍 Under close observation:","🔍 Genauer beobachtet:","🔍 Suivis de près :","🔍 Observados de cerca:","🔍 Под внимательным наблюдением:","🔍 Osservati da vicino:","🔍 Σε στενή παρακολούθηση:"],
+"(kaldırmak için \"Yakın izlemeye al\" seçiliyken koda tekrar dokunun)":["(poista napauttamalla paikkaa uudelleen, kun ”🔍 Lisää tarkkaan seurantaan” on valittuna)","(to remove, tap the seat again while “🔍 Add to close observation” is selected)","(zum Entfernen erneut auf den Platz tippen, während „🔍 Genauer beobachten“ gewählt ist)","(pour retirer, touchez à nouveau la place lorsque « 🔍 Suivre de près » est sélectionné)","(para quitarlo, toque de nuevo el asiento con «🔍 Observar de cerca» seleccionado)","(чтобы убрать, снова нажмите на место, когда выбрано «🔍 Наблюдать внимательнее»)","(per rimuovere, tocchi di nuovo il posto con «🔍 Osserva da vicino» selezionato)","(για αφαίρεση, αγγίξτε ξανά τη θέση ενώ είναι επιλεγμένο το «🔍 Στενή παρακολούθηση»)"],
+"Yakın izlenen öğrenci yok.":["Ketään ei seurata tarkemmin.","No pupil is under close observation.","Kein Kind wird genauer beobachtet.","Aucun élève n'est suivi de près.","No hay ningún alumno observado de cerca.","Нет учеников под внимательным наблюдением.","Nessun alunno è osservato da vicino.","Κανένας μαθητής σε στενή παρακολούθηση."],
+"✓ Bugünkü plan onaylandı ({t})":["✓ Tämän päivän järjestys vahvistettu ({t})","✓ Today's plan confirmed ({t})","✓ Plan für heute bestätigt ({t})","✓ Plan du jour confirmé ({t})","✓ Plano de hoy confirmado ({t})","✓ План на сегодня подтверждён ({t})","✓ Disposizione di oggi confermata ({t})","✓ Το σημερινό πλάνο επιβεβαιώθηκε ({t})"],
+"Bugünkü plan henüz onaylanmadı":["Tämän päivän järjestystä ei ole vielä vahvistettu","Today's plan is not confirmed yet","Plan für heute noch nicht bestätigt","Plan du jour pas encore confirmé","El plano de hoy aún no está confirmado","План на сегодня ещё не подтверждён","Disposizione di oggi non ancora confermata","Το σημερινό πλάνο δεν έχει επιβεβαιωθεί ακόμη"],
+"Aynı anda en fazla {n} öğrenci yakın izlenebilir.":["Enintään {n} oppilasta voi olla tarkassa seurannassa samaan aikaan.","At most {n} pupils can be under close observation at the same time.","Höchstens {n} Kinder können gleichzeitig genauer beobachtet werden.","On peut suivre de près {n} élèves au maximum en même temps.","Se puede observar de cerca a un máximo de {n} alumnos a la vez.","Одновременно можно внимательно наблюдать не более чем за {n} учениками.","Si possono osservare da vicino al massimo {n} alunni alla volta.","Μπορούν να παρακολουθούνται στενά έως {n} μαθητές ταυτόχρονα."],
+"Ritmik sayma":["Lukujonot","Skip counting","Zählen in Schritten","Compter par bonds","Contar a saltos","Счёт с равным шагом","Contare a salti","Αρίθμηση με βήμα"],
+"Toplama":["Yhteenlasku","Addition","Addition","Addition","Suma","Сложение","Addizione","Πρόσθεση"],
+"Çıkarma":["Vähennyslasku","Subtraction","Subtraktion","Soustraction","Resta","Вычитание","Sottrazione","Αφαίρεση"],
+"Çarpma":["Kertolasku","Multiplication","Multiplikation","Multiplication","Multiplicación","Умножение","Moltiplicazione","Πολλαπλασιασμός"],
+"Sayı karşılaştırma":["Lukujen vertailu","Comparing numbers","Zahlen vergleichen","Comparer des nombres","Comparar números","Сравнение чисел","Confronto di numeri","Σύγκριση αριθμών"],
+"Kelime ayırt etme":["Sanojen erottelu","Telling words apart","Wörter unterscheiden","Distinguer les mots","Distinguir palabras","Различение слов","Distinguere le parole","Διάκριση λέξεων"],
+"Büyüklük (kontrol)":["Koko (kontrolli)","Size (control)","Größe (Kontrolle)","Taille (contrôle)","Tamaño (control)","Размер (контроль)","Grandezza (controllo)","Μέγεθος (έλεγχος)"],
+"Sıradaki sayı hangisi?":["Mikä luku tulee seuraavaksi?","Which number comes next?","Welche Zahl kommt als Nächstes?","Quel nombre vient ensuite ?","¿Qué número sigue?","Какое число следующее?","Quale numero viene dopo?","Ποιος αριθμός ακολουθεί;"],
+"Sonuç hangisi?":["Mikä on vastaus?","What is the answer?","Was ist das Ergebnis?","Quel est le résultat ?","¿Cuál es el resultado?","Какой ответ?","Qual è il risultato?","Ποιο είναι το αποτέλεσμα;"],
+"Hangisi daha büyük?":["Kumpi on suurempi?","Which one is bigger?","Was ist größer?","Lequel est le plus grand ?","¿Cuál es más grande?","Что больше?","Qual è più grande?","Ποιο είναι μεγαλύτερο;"],
+"İki kelime aynı mı?":["Ovatko sanat samat?","Are the two words the same?","Sind die zwei Wörter gleich?","Les deux mots sont-ils pareils ?","¿Son iguales las dos palabras?","Эти два слова одинаковые?","Le due parole sono uguali?","Είναι ίδιες οι δύο λέξεις;"],
+"Aynı":["Samat","Same","Gleich","Pareils","Iguales","Да","Uguali","Ίδιες"],
+"Farklı":["Eri sanat","Different","Anders","Différents","Distintas","Нет","Diverse","Διαφορετικές"],
+"Yaklaşık 2 dakikalık 20 soru: 4 görev türünden 5'er soru. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca \"kaydedildi\" işareti görünür.":["20 kysymystä, noin 2 minuuttia: 5 kysymystä neljästä tehtävätyypistä. Jokaisesta kysymyksestä tallennetaan vastauksen oikeellisuus ja vastausaika. Lapselle ei kerrota, menikö vastaus oikein vai väärin; näkyviin tulee vain merkki ”tallennettu”.","20 questions, about 2 minutes: 5 questions from each of 4 task types. For each question the app records whether the answer is correct and how long it took. The child is not told right or wrong; only the “saved” sign appears.","20 Fragen, etwa 2 Minuten: je 5 Fragen aus 4 Aufgabentypen. Bei jeder Frage wird gespeichert, ob die Antwort richtig ist und wie lange sie gedauert hat. Dem Kind wird nicht gesagt, ob es richtig oder falsch war; es erscheint nur das Zeichen „gespeichert“.","20 questions en 2 minutes environ : 5 questions pour chacun des 4 types de tâche. Pour chaque question, l'application enregistre si la réponse est juste et le temps de réponse. On ne dit pas à l'enfant si c'est juste ou faux ; seul le signe « enregistré » apparaît.","20 preguntas en unos 2 minutos: 5 preguntas de cada uno de los 4 tipos de tarea. En cada pregunta se guarda si la respuesta es correcta y el tiempo de respuesta. Al niño no se le dice si ha acertado o no; solo aparece la señal «guardado».","20 вопросов примерно на 2 минуты: по 5 вопросов из 4 видов заданий. Для каждого вопроса сохраняются правильность ответа и время ответа. Ребёнку не сообщают, верно или неверно он ответил; появляется только знак «сохранено».","20 domande in circa 2 minuti: 5 domande per ciascuno dei 4 tipi di attività. Per ogni domanda si registrano la correttezza della risposta e il tempo impiegato. Al bambino non si dice se è giusto o sbagliato; appare solo il segno «registrato».","20 ερωτήσεις, περίπου 2 λεπτά: 5 ερωτήσεις από καθένα από τα 4 είδη δραστηριότητας. Σε κάθε ερώτηση καταγράφεται αν η απάντηση είναι σωστή και ο χρόνος απάντησης. Στο παιδί δεν λέμε αν απάντησε σωστά ή λάθος· εμφανίζεται μόνο η ένδειξη «καταγράφηκε»."],
+"Kodu seçin":["Valitse koodi","Choose the code","Code wählen","Choisissez le code","Elija el código","Выберите код","Scelga il codice","Επιλέξτε κωδικό"],
+"Görevi başlat":["Aloita tehtävä","Start task","Aufgabe starten","Commencer la tâche","Empezar la tarea","Начать задание","Avvia l'attività","Έναρξη δραστηριότητας"],
+"Önce sınıfı oluşturun.":["Luo ensin luokka.","Create the class first.","Legen Sie zuerst die Klasse an.","Créez d'abord la classe.","Primero cree la clase.","Сначала создайте класс.","Prima crei la classe.","Δημιουργήστε πρώτα την τάξη."],
+"{n} oturum":["kertoja: {n}","sessions: {n}","Sitzungen: {n}","séances : {n}","sesiones: {n}","сеансов: {n}","sessioni: {n}","συνεδρίες: {n}"],
+"Bu oturumdaki görevler: {l}":["Tämän kerran tehtävät: {l}","Tasks in this session: {l}","Aufgaben in dieser Sitzung: {l}","Tâches de cette séance : {l}","Tareas de esta sesión: {l}","Задания в этом сеансе: {l}","Attività di questa sessione: {l}","Δραστηριότητες αυτής της συνεδρίας: {l}"],
+"Şimdiki görev":["Seuraava tehtävä","Next task","Nächste Aufgabe","Prochaine tâche","Siguiente tarea","Следующее задание","Prossima attività","Επόμενη δραστηριότητα"],
+"Hazırım":["Olen valmis","I'm ready","Ich bin bereit","Je suis prêt","¡Ya!","Начать","Via!","Ξεκινάω"],
+"kaydedildi":["tallennettu","saved","gespeichert","enregistré","guardado","сохранено","registrato","καταγράφηκε"],
+"Bitti, teşekkürler!":["Valmis, kiitos!","All done, thank you!","Fertig, danke!","C'est fini, merci !","¡Terminado, gracias!","Готово, спасибо!","Finito, grazie!","Τέλος, ευχαριστούμε!"],
+"Öğretmene dön":["Palaa opettajan luo","Back to the teacher","Zurück zur Lehrkraft","Retour à l'enseignant","Volver con el docente","Вернуться к учителю","Torna dall'insegnante","Επιστροφή στον δάσκαλο"],
+"Öğretmen: çık":["Opettaja: poistu","Teacher: exit","Lehrkraft: beenden","Enseignant : quitter","Docente: salir","Учитель: выйти","Insegnante: esci","Εκπαιδευτικός: έξοδος"],
+"Görev yarıda kesilsin mi? Bu oturum kaydedilmez.":["Keskeytetäänkö tehtävä? Tätä kertaa ei tallenneta.","Stop the task halfway? This session will not be saved.","Aufgabe abbrechen? Diese Sitzung wird nicht gespeichert.","Interrompre la tâche ? Cette séance ne sera pas enregistrée.","¿Interrumpir la tarea? Esta sesión no se guardará.","Прервать задание? Этот сеанс не будет сохранён.","Interrompere l'attività? Questa sessione non verrà salvata.","Να διακοπεί η δραστηριότητα; Αυτή η συνεδρία δεν θα αποθηκευτεί."],
+"hata":["virheet","errors","Fehler","erreurs","errores","ошибки","errori","λάθη"],
+"süre":["aika","time","Zeit","temps","tiempo","время","tempo","χρόνος"],
+"Görev yapılmadı":["Ei tehtäviä","No task done","Keine Aufgabe gemacht","Aucune tâche faite","Sin tareas hechas","Задания не выполнялись","Nessuna attività svolta","Δεν έγινε δραστηριότητα"],
+"Temel ölçüm sürüyor ({a}/{b})":["Lähtötasoa mitataan ({a}/{b})","Baseline in progress ({a}/{b})","Ausgangsmessung läuft ({a}/{b})","Mesure de référence en cours ({a}/{b})","Medición inicial en curso ({a}/{b})","Идёт исходное измерение ({a}/{b})","Misura di base in corso ({a}/{b})","Αρχική μέτρηση σε εξέλιξη ({a}/{b})"],
+"Daha yakından incele":["Tarkastele lähemmin","Look more closely","Genauer hinsehen","Observer de plus près","Observar con más atención","Присмотреться внимательнее","Osservare con più attenzione","Παρατηρήστε πιο προσεκτικά"],
+"Gözlem uzatıldı":["Seurantaa jatketaan","Observation extended","Beobachtung verlängert","Observation prolongée","Observación ampliada","Наблюдение продлено","Osservazione prolungata","Η παρατήρηση παρατείνεται"],
+"Kendi düzeyinde":["Omalla tasollaan","At own usual level","Auf dem eigenen Niveau","À son niveau habituel","En su nivel habitual","На своём обычном уровне","Al proprio livello abituale","Στο συνηθισμένο επίπεδό του"],
+"Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.":["Myös kontrollitehtävä hidastui. Syy voi olla yleinen (väsymys, uni, sairaus, pitkä poissaolo). Harkitse ensin näitä syitä.","The control task also became slower. There may be a general reason (tiredness, sleep, illness, long absence). Consider these first.","Auch die Kontrollaufgabe wurde langsamer. Es kann einen allgemeinen Grund geben (Müdigkeit, Schlaf, Krankheit, langes Fehlen). Denken Sie zuerst an diese Gründe.","La tâche de contrôle a ralenti elle aussi. La cause peut être générale (fatigue, sommeil, maladie, longue absence). Pensez d'abord à ces causes.","La tarea de control también se ha vuelto más lenta. Puede haber una causa general (cansancio, sueño, enfermedad, ausencia larga). Piense primero en estas causas.","Контрольное задание тоже выполняется медленнее. Причина может быть общей (усталость, сон, болезнь, долгое отсутствие). Сначала подумайте об этих причинах.","Anche l'attività di controllo è rallentata. Può esserci una causa generale (stanchezza, sonno, malattia, assenza prolungata). Consideri prima queste cause.","Και η δραστηριότητα ελέγχου έγινε πιο αργή. Μπορεί να υπάρχει γενική αιτία (κούραση, ύπνος, ασθένεια, μεγάλη απουσία). Σκεφτείτε πρώτα αυτές τις αιτίες."],
+"Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.":["Poikkeama keskittyy matematiikan tehtäviin; kontrollitehtävä on omalla tasolla.","The change is concentrated in the maths tasks; the control task is at the child's own level.","Die Abweichung zeigt sich vor allem in den Matheaufgaben; die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart se concentre sur les tâches de mathématiques ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio se concentra en las tareas de matemáticas; la tarea de control está en su nivel habitual.","Отклонение сосредоточено в заданиях по математике; контрольное задание на обычном для ребёнка уровне.","Lo scostamento si concentra nelle attività di matematica; l'attività di controllo è al livello abituale del bambino.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες μαθηματικών· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
+"Sapma okuma (kelime ayırt etme) görevinde; kontrol görevi kendi düzeyinde.":["Poikkeama on lukemisen tehtävässä (sanojen erottelu); kontrollitehtävä on omalla tasolla.","The change is in the reading task (telling words apart); the control task is at the child's own level.","Die Abweichung zeigt sich in der Leseaufgabe (Wörter unterscheiden); die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart concerne la tâche de lecture (distinguer les mots) ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio está en la tarea de lectura (distinguir palabras); la tarea de control está en su nivel habitual.","Отклонение наблюдается в задании на чтение (различение слов); контрольное задание на обычном для ребёнка уровне.","Lo scostamento riguarda l'attività di lettura (distinguere le parole); l'attività di controllo è al livello abituale del bambino.","Η απόκλιση είναι στη δραστηριότητα ανάγνωσης (διάκριση λέξεων)· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
+"Sapma birden fazla alanda; kontrol görevi kendi düzeyinde.":["Poikkeamaa on useammalla kuin yhdellä alueella; kontrollitehtävä on omalla tasolla.","The change appears in more than one area; the control task is at the child's own level.","Die Abweichung zeigt sich in mehr als einem Bereich; die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart touche plus d'un domaine ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio aparece en más de un área; la tarea de control está en su nivel habitual.","Отклонение наблюдается более чем в одной области; контрольное задание на обычном для ребёнка уровне.","Lo scostamento riguarda più di un'area; l'attività di controllo è al livello abituale del bambino.","Η απόκλιση εμφανίζεται σε περισσότερους από έναν τομείς· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
+"Son oturumlarda iki olağandışı sonuç var. Henüz kalıcı değil; gözleme devam.":["Viime kerroilla on kaksi poikkeavaa tulosta. Muutos ei ole vielä pysyvä; seurantaa jatketaan.","There are two unusual results in recent sessions. Not persistent yet; keep observing.","In den letzten Sitzungen gab es zwei ungewöhnliche Ergebnisse. Noch nicht dauerhaft; weiter beobachten.","Deux résultats inhabituels lors des dernières séances. Ce n'est pas encore durable ; poursuivre l'observation.","Hay dos resultados inusuales en las últimas sesiones. Aún no es persistente; seguir observando.","В последних сеансах два необычных результата. Пока это не устойчиво; продолжайте наблюдение.","Nelle ultime sessioni ci sono due risultati insoliti. Non è ancora persistente; continuare a osservare.","Υπάρχουν δύο ασυνήθιστα αποτελέσματα στις τελευταίες συνεδρίες. Δεν είναι ακόμη μόνιμο· συνεχίστε την παρατήρηση."],
+"Tek tük olağandışı oturum olağandır; kalıcı bir değişiklik yok.":["Yksittäiset poikkeavat kerrat ovat tavallisia; pysyvää muutosta ei ole.","An occasional unusual session is normal; there is no lasting change.","Einzelne ungewöhnliche Sitzungen sind normal; es gibt keine dauerhafte Veränderung.","Une séance inhabituelle de temps en temps est normale ; pas de changement durable.","Alguna sesión inusual aislada es normal; no hay un cambio persistente.","Отдельные необычные сеансы – это нормально; устойчивых изменений нет.","Qualche sessione insolita ogni tanto è normale; non c'è un cambiamento persistente.","Κάποια μεμονωμένη ασυνήθιστη συνεδρία είναι φυσιολογική· δεν υπάρχει μόνιμη αλλαγή."],
+"{t}: cevap süresi":["{t}: vastausaika","{t}: response time","{t}: Antwortzeit","{t} : temps de réponse","{t}: tiempo de respuesta","{t}: время ответа","{t}: tempo di risposta","{t}: χρόνος απάντησης"],
+"Orta süre":["Mediaaniaika","Median time","Mittlere Zeit (Median)","Temps médian","Tiempo mediano","Медианное время","Tempo mediano","Διάμεσος χρόνος"],
+"Doğru":["Oikein","Correct","Richtig","Justes","Correctas","Верно","Corrette","Σωστές"],
+"temel ölçüm":["lähtötaso","baseline","Ausgangsmessung","référence","medición inicial","исходное измерение","misura di base","αρχική μέτρηση"],
+"Olağandışı":["Poikkeava","Unusual","Ungewöhnlich","Inhabituel","Inusual","Необычно","Insolito","Ασυνήθιστο"],
+"olağandışı":["poikkeava","unusual","ungewöhnlich","inhabituel","inusual","необычно","insolito","ασυνήθιστο"],
+"düzeyinde":["omalla tasolla","at usual level","auf Niveau","niveau habituel","nivel habitual","обычный уровень","livello abituale","συνηθισμένο επίπεδο"],
+"Doğru cevap yok":["Ei oikeita vastauksia","No correct answers","Keine richtige Antwort","Aucune réponse juste","Ninguna respuesta correcta","Нет верных ответов","Nessuna risposta corretta","Καμία σωστή απάντηση"],
+"{n}. oturum":["{n}. kerta","session {n}","{n}. Sitzung","séance {n}","sesión {n}","сеанс {n}","sessione {n}","συνεδρία {n}"],
+"sn":["s","s","s","s","s","с","s","δευτ."],
+"Görünüm":["Näkymä","View","Ansicht","Affichage","Vista","Вид","Vista","Προβολή"],
+"Sınıf özeti":["Luokan yhteenveto","Class summary","Klassenübersicht","Synthèse de la classe","Resumen de la clase","Сводка по классу","Riepilogo della classe","Σύνοψη τάξης"],
+"Yazdır / PDF":["Tulosta / PDF","Print / PDF","Drucken / PDF","Imprimer / PDF","Imprimir / PDF","Печать / PDF","Stampa / PDF","Εκτύπωση / PDF"],
+"Önce sınıfı oluşturun ya da örnek veriyi yükleyin.":["Luo ensin luokka tai lataa esimerkkitiedot.","First create the class or load the sample data.","Legen Sie zuerst die Klasse an oder laden Sie die Beispieldaten.","Créez d'abord la classe ou chargez les données d'exemple.","Primero cree la clase o cargue los datos de ejemplo.","Сначала создайте класс или загрузите примерные данные.","Prima crei la classe o carichi i dati di esempio.","Δημιουργήστε πρώτα την τάξη ή φορτώστε τα δεδομένα παραδείγματος."],
+"Her Çocuk Fark Edilsin · rapor":["Every Child Noticed · raportti","Every Child Noticed · report","Every Child Noticed · Bericht","Every Child Noticed · rapport","Every Child Noticed · informe","Every Child Noticed · отчёт","Every Child Noticed · rapporto","Every Child Noticed · αναφορά"],
+"{c} · {s} · rapor tarihi {d}":["{c} · {s} · raportin päivä {d}","{c} · {s} · report date {d}","{c} · {s} · Berichtsdatum {d}","{c} · {s} · date du rapport : {d}","{c} · {s} · fecha del informe: {d}","{c} · {s} · дата отчёта: {d}","{c} · {s} · data del rapporto: {d}","{c} · {s} · ημερομηνία αναφοράς: {d}"],
+"Bu rapor tanı değildir. Her çocuk yalnızca kendi önceki sonuçlarıyla karşılaştırılır. Sonuçlar öğretmenin gözlemiyle birlikte değerlendirilmeli; gerekirse rehber öğretmene yönlendirme yapılır.":["Tämä raportti ei ole diagnoosi. Jokaista lasta verrataan vain hänen omiin aiempiin tuloksiinsa. Tuloksia tulee arvioida yhdessä opettajan havaintojen kanssa; tarvittaessa lapsi ohjataan koulun oppilashuollon tueksi.","This report is not a diagnosis. Each child is compared only with their own earlier results. Results should be considered together with the teacher's observations; if needed, the child is referred to the school counsellor.","Dieser Bericht ist keine Diagnose. Jedes Kind wird nur mit seinen eigenen früheren Ergebnissen verglichen. Die Ergebnisse sind zusammen mit den Beobachtungen der Lehrkraft zu bewerten; bei Bedarf wird an die schulische Beratung verwiesen.","Ce rapport n'est pas un diagnostic. Chaque enfant est comparé uniquement à ses propres résultats antérieurs. Les résultats doivent être considérés avec les observations de l'enseignant ; si nécessaire, l'enfant est orienté vers le psychologue scolaire.","Este informe no es un diagnóstico. Cada niño se compara solo con sus propios resultados anteriores. Los resultados deben valorarse junto con la observación del docente; si es necesario, se deriva al servicio de orientación escolar.","Этот отчёт не является диагнозом. Каждый ребёнок сравнивается только со своими прежними результатами. Результаты следует оценивать вместе с наблюдениями учителя; при необходимости ребёнка направляют к школьному психологу.","Questo rapporto non è una diagnosi. Ogni bambino è confrontato solo con i propri risultati precedenti. I risultati vanno valutati insieme alle osservazioni dell'insegnante; se necessario, si indirizza il bambino allo psicologo scolastico.","Αυτή η αναφορά δεν αποτελεί διάγνωση. Κάθε παιδί συγκρίνεται μόνο με τα δικά του προηγούμενα αποτελέσματα. Τα αποτελέσματα πρέπει να αξιολογούνται μαζί με την παρατήρηση του εκπαιδευτικού· αν χρειάζεται, γίνεται παραπομπή στον σχολικό ψυχολόγο."],
+"{c} · sınıf özeti":["{c} · luokan yhteenveto","{c} · class summary","{c} · Klassenübersicht","{c} · synthèse de la classe","{c} · resumen de la clase","{c} · сводка по классу","{c} · riepilogo della classe","{c} · σύνοψη τάξης"],
+"Temel ölçüm / görev yok":["Lähtötaso / ei tehtäviä","Baseline / no task","Ausgangsmessung / keine Aufgabe","Référence / aucune tâche","Medición inicial / sin tareas","Исходное измерение / нет заданий","Misura di base / nessuna attività","Αρχική μέτρηση / καμία δραστηριότητα"],
+"Görev oturumu":["Tehtäväkerrat","Task sessions","Aufgabensitzungen","Séances de tâches","Sesiones de tareas","Сеансы заданий","Sessioni svolte","Συνεδρίες"],
+"Son görev":["Viimeisin tehtävä","Last task","Letzte Aufgabe","Dernière tâche","Última tarea","Последнее задание","Ultima attività","Τελευταία δραστηριότητα"],
+"Durum":["Tila","Status","Status","Statut","Estado","Состояние","Stato","Κατάσταση"],
+"Not":["Huomautus","Note","Hinweis","Remarque","Nota","Примечание","Nota","Σημείωση"],
+"Kamera: yüz görünür (ort.)":["Kamera: kasvot näkyvissä (ka.)","Camera: face visible (avg.)","Kamera: Gesicht sichtbar (Ø)","Caméra : visage visible (moy.)","Cámara: cara visible (media)","Камера: лицо видно (в среднем)","Telecamera: volto visibile (media)","Κάμερα: ορατό πρόσωπο (μ.ό.)"],
+"Aç":["Avaa","Open","Öffnen","Ouvrir","Abrir","Открыть","Apri","Άνοιγμα"],
+"Kod {c}":["Koodi {c}","Code {c}","Code {c}","Code {c}","Código {c}","Код {c}","Codice {c}","Κωδικός {c}"],
+"Tablet görevleri: cevaplama süresi":["Tablettitehtävät: vastausaika","Tablet tasks: response time","Tablet-Aufgaben: Antwortzeit","Tâches sur tablette : temps de réponse","Tareas en tableta: tiempo de respuesta","Задания на планшете: время ответа","Attività su tablet: tempo di risposta","Δραστηριότητες σε τάμπλετ: χρόνος απάντησης"],
+"Bu kodla henüz görev yapılmadı.":["Tällä koodilla ei ole vielä tehty tehtäviä.","No task has been done with this code yet.","Mit diesem Code wurde noch keine Aufgabe gemacht.","Aucune tâche n'a encore été faite avec ce code.","Todavía no se ha hecho ninguna tarea con este código.","С этим кодом задания ещё не выполнялись.","Con questo codice non è stata ancora svolta alcuna attività.","Δεν έχει γίνει ακόμη δραστηριότητα με αυτόν τον κωδικό."],
+"Temel ölçüm (ilk 3 oturum)":["Lähtötaso (3 ensimmäistä kertaa)","Baseline (first 3 sessions)","Ausgangsmessung (erste 3 Sitzungen)","Référence (3 premières séances)","Medición inicial (3 primeras sesiones)","Исходное измерение (первые 3 сеанса)","Misura di base (prime 3 sessioni)","Αρχική μέτρηση (3 πρώτες συνεδρίες)"],
+"Olağandışı oturum":["Poikkeava kerta","Unusual session","Ungewöhnliche Sitzung","Séance inhabituelle","Sesión inusual","Необычный сеанс","Sessione insolita","Ασυνήθιστη συνεδρία"],
+"Bu çocuk için beklenen aralık":["Tälle lapselle odotettu vaihteluväli","Expected range for this child","Erwarteter Bereich für dieses Kind","Plage attendue pour cet enfant","Rango esperado para este niño","Ожидаемый диапазон для этого ребёнка","Intervallo atteso per questo bambino","Αναμενόμενο εύρος για αυτό το παιδί"],
+"Son 5 oturumun {n} tanesi olağandışı":["Poikkeavia kertoja viimeisistä viidestä: {n}","Unusual sessions among the last 5: {n}","Ungewöhnliche Sitzungen unter den letzten 5: {n}","Séances inhabituelles parmi les 5 dernières : {n}","Sesiones inusuales entre las últimas 5: {n}","Необычных сеансов из последних 5: {n}","Sessioni insolite tra le ultime 5: {n}","Ασυνήθιστες συνεδρίες στις τελευταίες 5: {n}"],
+"5 oturumda {n}":["{n}/5 kertaa","{n} of last 5","{n} von 5","{n} sur 5","{n} de 5","{n} из 5","{n} su 5","{n} στις 5"],
+"saniye · doğru cevapların orta değeri":["sekuntia · oikeiden vastausten mediaani","seconds · median of correct answers","Sekunden · Median der richtigen Antworten","secondes · médiane des réponses justes","segundos · mediana de las respuestas correctas","секунды · медиана верных ответов","secondi · mediana delle risposte corrette","δευτερόλεπτα · διάμεσος των σωστών απαντήσεων"],
+"Tablo olarak göster":["Näytä taulukkona","Show as table","Als Tabelle anzeigen","Afficher sous forme de tableau","Mostrar como tabla","Показать таблицей","Mostra come tabella","Εμφάνιση ως πίνακα"],
+"Tarih":["Päivä","Date","Datum","Date","Fecha","Дата","Data","Ημερομηνία"],
+"Görev":["Tehtävä","Task","Aufgabe","Tâche","Tarea","Задание","Attività","Δραστηριότητα"],
+"Kamera gözlemi (deneme ölçümü)":["Kamerahavainnointi (koemittaus)","Camera observation (trial measurement)","Kamerabeobachtung (Probemessung)","Observation par caméra (mesure d'essai)","Observación con cámara (medición de prueba)","Наблюдение камерой (пробное измерение)","Osservazione con telecamera (misura di prova)","Παρατήρηση με κάμερα (δοκιμαστική μέτρηση)"],
+"Bu kod için kamera gözlemi yok.":["Tälle koodille ei ole kamerahavaintoja.","There is no camera observation for this code.","Für diesen Code gibt es keine Kamerabeobachtung.","Aucune observation par caméra pour ce code.","No hay observación con cámara para este código.","Для этого кода нет наблюдений камерой.","Nessuna osservazione con telecamera per questo codice.","Δεν υπάρχει παρατήρηση με κάμερα για αυτόν τον κωδικό."],
+"Ders":["Oppitunti","Lesson","Stunde","Cours","Clase","Урок","Lezione","Μάθημα"],
+"Sıra":["Paikka","Seat","Platz","Place","Asiento","Место","Posto","Θέση"],
+"Yüz görünür süre":["Kasvot näkyvissä","Time face visible","Gesicht sichtbar","Temps visage visible","Tiempo con la cara visible","Время, когда лицо видно","Tempo con volto visibile","Χρόνος με ορατό πρόσωπο"],
+"Kısa ayrılma":["Lyhyet poiskääntymiset","Brief breaks","Kurze Unterbrechungen","Brèves interruptions","Interrupciones breves","Короткие перерывы","Brevi interruzioni","Σύντομες διακοπές"],
+"Geri dönüş (orta)":["Paluuaika (mediaani)","Return time (median)","Rückkehrzeit (Median)","Temps de retour (médian)","Tiempo de regreso (mediana)","Время возврата (медиана)","Tempo di ritorno (mediana)","Χρόνος επιστροφής (διάμεσος)"],
+"🔍 yakın izlendi":["🔍 tarkassa seurannassa","🔍 closely observed","🔍 genauer beobachtet","🔍 suivi de près","🔍 observado de cerca","🔍 внимательное наблюдение","🔍 osservato da vicino","🔍 στενή παρακολούθηση"],
+"Yazı yazarken ya da kitaba bakarken baş eğildiği için yüz görünmeyebilir. Bu sayılar tek başına dikkat ölçüsü değildir; yalnızca aynı çocuğun dersler arasındaki değişimine bakın.":["Kasvot eivät välttämättä näy, kun lapsi kirjoittaa tai katsoo kirjaa pää alhaalla. Nämä luvut eivät yksinään mittaa tarkkaavuutta; vertaa vain saman lapsen muutosta tunnista toiseen.","The face may not be visible when the child bends to write or look at a book. These numbers alone do not measure attention; look only at how the same child changes from lesson to lesson.","Beim Schreiben oder beim Blick ins Buch ist der Kopf gesenkt, und das Gesicht ist eventuell nicht sichtbar. Diese Zahlen allein sind kein Maß für Aufmerksamkeit; achten Sie nur auf die Veränderung desselben Kindes von Stunde zu Stunde.","Quand l'enfant écrit ou regarde un livre, il baisse la tête et son visage peut ne pas être visible. Ces chiffres seuls ne mesurent pas l'attention ; regardez uniquement l'évolution du même enfant d'un cours à l'autre.","Cuando el niño escribe o mira el libro, baja la cabeza y puede que la cara no se vea. Estas cifras por sí solas no miden la atención; fíjese solo en el cambio del mismo niño de una clase a otra.","Когда ребёнок пишет или смотрит в книгу, он наклоняет голову, и лицо может быть не видно. Сами по себе эти числа не измеряют внимание; смотрите только на изменения у одного и того же ребёнка от урока к уроку.","Quando il bambino scrive o guarda il libro abbassa la testa e il volto può non essere visibile. Questi numeri da soli non misurano l'attenzione; guardi solo il cambiamento dello stesso bambino da una lezione all'altra.","Όταν το παιδί γράφει ή κοιτάζει το βιβλίο, σκύβει το κεφάλι και το πρόσωπο μπορεί να μη φαίνεται. Οι αριθμοί αυτοί μόνοι τους δεν μετρούν την προσοχή· δείτε μόνο την αλλαγή του ίδιου παιδιού από μάθημα σε μάθημα."],
+"Veriler":["Tiedot","Data","Daten","Données","Datos","Данные","Dati","Δεδομένα"],
+"Bütün veriler bu bilgisayarda, bu tarayıcının içinde saklanır; internete gönderilmez. Tarayıcı geçmişi ve site verileri silinirse veriler de silinir. Bu yüzden düzenli olarak yedek alın.":["Kaikki tiedot säilytetään tällä tietokoneella, tämän selaimen sisällä; niitä ei lähetetä internetiin. Jos selaimen historia ja sivustotiedot poistetaan, myös nämä tiedot poistuvat. Ota siksi varmuuskopio säännöllisesti.","All data is kept on this computer, inside this browser; it is not sent to the internet. If the browser history and site data are cleared, the data is deleted too. So make backups regularly.","Alle Daten werden auf diesem Computer in diesem Browser gespeichert und nicht ins Internet gesendet. Werden Browserverlauf und Websitedaten gelöscht, sind auch diese Daten weg. Sichern Sie sie daher regelmäßig.","Toutes les données sont conservées sur cet ordinateur, dans ce navigateur ; elles ne sont pas envoyées sur Internet. Si l'historique et les données de site sont effacés, elles disparaissent aussi. Faites donc des sauvegardes régulières.","Todos los datos se guardan en este ordenador, dentro de este navegador; no se envían a internet. Si se borran el historial y los datos de sitios, también se borran. Por eso, haga copias de seguridad con regularidad.","Все данные хранятся на этом компьютере, внутри этого браузера, и не отправляются в интернет. Если очистить историю браузера и данные сайтов, они тоже будут удалены. Поэтому регулярно делайте резервную копию.","Tutti i dati sono conservati su questo computer, in questo browser; non vengono inviati a Internet. Se si cancellano la cronologia e i dati dei siti, si perdono anche questi. Faccia quindi regolarmente un backup.","Όλα τα δεδομένα αποθηκεύονται σε αυτόν τον υπολογιστή, μέσα σε αυτό το πρόγραμμα περιήγησης· δεν στέλνονται στο διαδίκτυο. Αν διαγραφούν το ιστορικό και τα δεδομένα ιστότοπων, διαγράφονται και αυτά. Γι' αυτό κρατάτε τακτικά αντίγραφα ασφαλείας."],
+"Yedek al (dosya indir)":["Varmuuskopioi (lataa tiedosto)","Back up (download file)","Sichern (Datei herunterladen)","Sauvegarder (télécharger le fichier)","Hacer copia de seguridad (descargar)","Резервная копия (скачать файл)","Esegui backup (scarica file)","Αντίγραφο ασφαλείας (λήψη αρχείου)"],
+"Yedeği geri yükle":["Palauta varmuuskopio","Restore backup","Sicherung wiederherstellen","Restaurer une sauvegarde","Restaurar copia","Восстановить из копии","Ripristina backup","Επαναφορά αντιγράφου"],
+"Görev cevaplarını CSV olarak indir":["Lataa tehtävävastaukset (CSV)","Download task answers (CSV)","Antworten herunterladen (CSV)","Télécharger les réponses (CSV)","Descargar respuestas (CSV)","Скачать ответы (CSV)","Scarica le risposte (CSV)","Λήψη απαντήσεων (CSV)"],
+"Bütün verileri sil":["Poista kaikki tiedot","Delete all data","Alle Daten löschen","Supprimer toutes les données","Borrar todos los datos","Удалить все данные","Elimina tutti i dati","Διαγραφή όλων των δεδομένων"],
+"Bu uygulama ne yapar, ne yapmaz":["Mitä sovellus tekee ja mitä se ei tee","What this app does and does not do","Was diese App tut und was nicht","Ce que l'application fait et ne fait pas","Qué hace y qué no hace esta aplicación","Что это приложение делает и чего не делает","Che cosa fa e che cosa non fa questa applicazione","Τι κάνει και τι δεν κάνει αυτή η εφαρμογή"],
+"<b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır. Birkaç oturum boyunca süren belirgin bir değişiklik görürse öğretmene \"daha yakından incele\" der.":["<b>Tekee:</b> Vertaa jokaista lasta hänen omiin aiempiin suorituksiinsa. Jos selvä muutos jatkuu usean kerran ajan, sovellus ilmoittaa opettajalle: ”Tarkastele lähemmin”.","<b>Does:</b> Compares each child with their own earlier performance. If it sees a clear change that lasts over several sessions, it tells the teacher: “Look more closely”.","<b>Tut:</b> Vergleicht jedes Kind mit seinen eigenen früheren Leistungen. Zeigt sich über mehrere Sitzungen eine deutliche Veränderung, meldet sie der Lehrkraft: „Genauer hinsehen“.","<b>Fait :</b> Compare chaque enfant à ses propres performances antérieures. Si un changement net dure plusieurs séances, l'application indique à l'enseignant : « Observer de plus près ».","<b>Hace:</b> Compara a cada niño con su propio rendimiento anterior. Si ve un cambio claro que dura varias sesiones, avisa al docente: «Observar con más atención».","<b>Делает:</b> Сравнивает каждого ребёнка с его собственными прежними результатами. Если заметное изменение сохраняется несколько сеансов, сообщает учителю: «Присмотреться внимательнее».","<b>Fa:</b> Confronta ogni bambino con le proprie prestazioni precedenti. Se nota un cambiamento evidente che dura per diverse sessioni, avvisa l'insegnante: «Osservare con più attenzione».","<b>Κάνει:</b> Συγκρίνει κάθε παιδί με τις δικές του προηγούμενες επιδόσεις. Αν δει σαφή αλλαγή που διαρκεί για αρκετές συνεδρίες, λέει στον εκπαιδευτικό: «Παρατηρήστε πιο προσεκτικά»."],
+"<b>Yapmaz:</b> Tanı koymaz, duygu okumaz, yüz tanımaz, görüntü ya da ses kaydetmez, isim saklamaz. Son kararı her zaman öğretmen verir; gerekirse rehber öğretmene ya da uzmana yönlendirir.":["<b>Ei tee:</b> Ei tee diagnooseja, ei tulkitse tunteita, ei tunnista kasvoja, ei tallenna kuvaa tai ääntä eikä säilytä nimiä. Lopullisen päätöksen tekee aina opettaja, joka ohjaa lapsen tarvittaessa oppilashuoltoon tai asiantuntijalle.","<b>Does not:</b> It does not diagnose, read emotions, recognise faces, record images or sound, or store names. The teacher always makes the final decision and, if needed, refers the child to the school counsellor or a specialist.","<b>Tut nicht:</b> Sie stellt keine Diagnose, liest keine Gefühle, erkennt keine Personen am Gesicht, zeichnet weder Bild noch Ton auf und speichert keine Namen. Die letzte Entscheidung trifft immer die Lehrkraft; bei Bedarf verweist sie an die schulische Beratung oder eine Fachperson.","<b>Ne fait pas :</b> Elle ne pose pas de diagnostic, ne lit pas les émotions, ne reconnaît pas les visages, n'enregistre ni image ni son et ne conserve aucun nom. La décision finale revient toujours à l'enseignant, qui oriente si nécessaire vers le psychologue scolaire ou un spécialiste.","<b>No hace:</b> No diagnostica, no interpreta emociones, no reconoce rostros, no graba imagen ni sonido y no guarda nombres. La decisión final es siempre del docente, que si es necesario deriva al servicio de orientación escolar o a un especialista.","<b>Не делает:</b> Не ставит диагноз, не определяет эмоции, не распознаёт личность по лицу, не записывает изображение и звук, не хранит имена. Окончательное решение всегда принимает учитель; при необходимости он направляет ребёнка к школьному психологу или специалисту.","<b>Non fa:</b> Non fa diagnosi, non legge le emozioni, non riconosce i volti, non registra immagini o suoni e non conserva nomi. La decisione finale spetta sempre all'insegnante, che se necessario indirizza allo psicologo scolastico o a uno specialista.","<b>Δεν κάνει:</b> Δεν κάνει διάγνωση, δεν διαβάζει συναισθήματα, δεν αναγνωρίζει πρόσωπα, δεν καταγράφει εικόνα ή ήχο και δεν αποθηκεύει ονόματα. Την τελική απόφαση την παίρνει πάντα ο εκπαιδευτικός· αν χρειάζεται, παραπέμπει στον σχολικό ψυχολόγο ή σε ειδικό."],
+"Bu bir prototiptir. Eşik değerleri henüz çocuklarla yapılmış bir pilot çalışmayla doğrulanmamıştır.":["Tämä on prototyyppi. Raja-arvoja ei ole vielä vahvistettu lasten kanssa tehdyssä pilottitutkimuksessa.","This is a prototype. The threshold values have not yet been validated in a pilot study with children.","Dies ist ein Prototyp. Die Schwellenwerte wurden noch nicht in einer Pilotstudie mit Kindern überprüft.","Ceci est un prototype. Les valeurs seuils n'ont pas encore été validées par une étude pilote avec des enfants.","Esto es un prototipo. Los valores umbral aún no se han validado en un estudio piloto con niños.","Это прототип. Пороговые значения ещё не проверены в пилотном исследовании с детьми.","Questo è un prototipo. I valori soglia non sono ancora stati validati in uno studio pilota con bambini.","Πρόκειται για πρωτότυπο. Οι τιμές κατωφλίου δεν έχουν ακόμη επικυρωθεί με πιλοτική μελέτη με παιδιά."],
+"Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?":["Varmuuskopio ladataan ja nykyiset tiedot korvataan. Jatketaanko?","The backup will be loaded and will replace the current data. Continue?","Die Sicherung wird geladen und ersetzt die aktuellen Daten. Fortfahren?","La sauvegarde sera chargée et remplacera les données actuelles. Continuer ?","Se cargará la copia y sustituirá los datos actuales. ¿Continuar?","Резервная копия будет загружена и заменит текущие данные. Продолжить?","Il backup verrà caricato e sostituirà i dati attuali. Continuare?","Το αντίγραφο θα φορτωθεί και θα αντικαταστήσει τα τρέχοντα δεδομένα. Να συνεχίσουμε;"],
+"Yedek yüklendi.":["Varmuuskopio ladattu.","Backup loaded.","Sicherung geladen.","Sauvegarde chargée.","Copia cargada.","Резервная копия загружена.","Backup caricato.","Το αντίγραφο φορτώθηκε."],
+"Bu dosya bir yedek dosyası değil.":["Tämä tiedosto ei ole varmuuskopio.","This file is not a backup file.","Diese Datei ist keine Sicherungsdatei.","Ce fichier n'est pas une sauvegarde.","Este archivo no es una copia de seguridad.","Этот файл не является резервной копией.","Questo file non è un backup.","Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας."],
+"Bütün veriler bu bilgisayardan silinecek. Önce yedek aldınız mı? Silinsin mi?":["Kaikki tiedot poistetaan tältä tietokoneelta. Oletko ottanut varmuuskopion? Poistetaanko?","All data will be deleted from this computer. Have you made a backup first? Delete?","Alle Daten werden von diesem Computer gelöscht. Haben Sie sie vorher gesichert? Löschen?","Toutes les données seront supprimées de cet ordinateur. Avez-vous fait une sauvegarde ? Supprimer ?","Se borrarán todos los datos de este ordenador. ¿Ha hecho antes una copia? ¿Borrar?","Все данные будут удалены с этого компьютера. Вы сделали резервную копию? Удалить?","Tutti i dati verranno eliminati da questo computer. Ha già fatto un backup? Eliminare?","Όλα τα δεδομένα θα διαγραφούν από αυτόν τον υπολογιστή. Κρατήσατε πρώτα αντίγραφο; Να διαγραφούν;"],
+"Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir.":["Varoitus: tämä selain ei salli tietojen säilyttämistä; tiedot poistuvat, kun sivu suljetaan.","Warning: this browser does not allow data to be stored; the data is lost when the page is closed.","Achtung: Dieser Browser erlaubt keine Datenspeicherung; beim Schließen der Seite gehen die Daten verloren.","Attention : ce navigateur n'autorise pas la conservation des données ; elles seront perdues à la fermeture de la page.","Aviso: este navegador no permite guardar datos; se perderán al cerrar la página.","Внимание: этот браузер не разрешает хранить данные; при закрытии страницы они будут удалены.","Attenzione: questo browser non consente di conservare i dati; andranno persi alla chiusura della pagina.","Προσοχή: αυτό το πρόγραμμα περιήγησης δεν επιτρέπει αποθήκευση· τα δεδομένα χάνονται όταν κλείσει η σελίδα."],
+"Kayıtlı: {c} sınıfı, {n} kod, {t} görev oturumu, {k} kamera dersi.":["Tallennettu: luokka {c}, koodeja {n}, tehtäväkertoja {t}, kameratunteja {k}.","Saved: class {c}, codes: {n}, task sessions: {t}, camera lessons: {k}.","Gespeichert: Klasse {c}, Codes: {n}, Aufgabensitzungen: {t}, Kamerastunden: {k}.","Enregistré : classe {c}, codes : {n}, séances de tâches : {t}, cours avec caméra : {k}.","Guardado: clase {c}, códigos: {n}, sesiones de tareas: {t}, clases con cámara: {k}.","Сохранено: класс {c}, кодов: {n}, сеансов заданий: {t}, уроков с камерой: {k}.","Salvato: classe {c}, codici: {n}, sessioni svolte: {t}, lezioni con telecamera: {k}.","Αποθηκευμένα: τάξη {c}, κωδικοί: {n}, συνεδρίες: {t}, μαθήματα με κάμερα: {k}."],
+"Kayıtlı: {t} görev oturumu, {k} kamera dersi.":["Tallennettu: tehtäväkertoja {t}, kameratunteja {k}.","Saved: task sessions: {t}, camera lessons: {k}.","Gespeichert: Aufgabensitzungen: {t}, Kamerastunden: {k}.","Enregistré : séances de tâches : {t}, cours avec caméra : {k}.","Guardado: sesiones de tareas: {t}, clases con cámara: {k}.","Сохранено: сеансов заданий: {t}, уроков с камерой: {k}.","Salvato: sessioni svolte: {t}, lezioni con telecamera: {k}.","Αποθηκευμένα: συνεδρίες: {t}, μαθήματα με κάμερα: {k}."],
+"Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?":["Nykyiset tiedot poistetaan ja esimerkkitiedot ladataan. Oletko varma?","The current data will be deleted and the sample data loaded. Are you sure?","Die aktuellen Daten werden gelöscht und die Beispieldaten geladen. Sind Sie sicher?","Les données actuelles seront supprimées et les données d'exemple chargées. Êtes-vous sûr ?","Se borrarán los datos actuales y se cargarán los de ejemplo. ¿Está seguro?","Текущие данные будут удалены, и загрузятся примерные. Вы уверены?","I dati attuali verranno eliminati e saranno caricati quelli di esempio. È sicuro?","Τα τρέχοντα δεδομένα θα διαγραφούν και θα φορτωθούν τα δεδομένα παραδείγματος. Είστε σίγουροι;"],
+"Örnek veri yüklendi. \"Raporlar\" sekmesine bakabilirsiniz.":["Esimerkkitiedot ladattu. Katso välilehti ”Raportit”.","Sample data loaded. See the “Reports” tab.","Beispieldaten geladen. Sehen Sie sich den Reiter „Berichte“ an.","Données d'exemple chargées. Consultez l'onglet « Rapports ».","Datos de ejemplo cargados. Vea la pestaña «Informes».","Примерные данные загружены. Откройте вкладку «Отчёты».","Dati di esempio caricati. Veda la scheda «Rapporti».","Τα δεδομένα παραδείγματος φορτώθηκαν. Δείτε την καρτέλα «Αναφορές»."],
+"Kamera gözlemi":["Kamerahavainnointi","Camera observation","Kamerabeobachtung","Observation par caméra","Observación con cámara","Наблюдение камерой","Osservazione con telecamera","Παρατήρηση με κάμερα"],
+"Kamera görüntüsü <b>kaydedilmez</b>. Görüntü yalnızca ekranda görünür; uygulama her sıra için \"yüz görünüyor mu?\" sorusunun cevabını sayıya çevirir ve görüntüyü hemen bırakır. Yüz tanıma yapılmaz; kimin nerede oturduğunu oturma planından alır.":["Kamerakuvaa <b>ei tallenneta</b>. Kuva näkyy vain näytöllä; sovellus muuttaa jokaisen paikan kohdalla vastauksen kysymykseen ”näkyvätkö kasvot?” luvuksi ja hylkää kuvan heti. Kasvontunnistusta ei käytetä; tieto siitä, kuka istuu missäkin, tulee istumajärjestyksestä.","The camera image is <b>not recorded</b>. It is only shown on the screen; for each seat the app turns the answer to “is a face visible?” into a number and discards the image at once. There is no face recognition; who sits where comes from the seating plan.","Das Kamerabild wird <b>nicht aufgezeichnet</b>. Es ist nur auf dem Bildschirm zu sehen; die App wandelt für jeden Platz die Antwort auf „Ist ein Gesicht sichtbar?“ in eine Zahl um und verwirft das Bild sofort. Es findet keine Gesichtserkennung von Personen statt; wer wo sitzt, kommt aus dem Sitzplan.","L'image de la caméra <b>n'est pas enregistrée</b>. Elle s'affiche seulement à l'écran ; pour chaque place, l'application transforme en chiffre la réponse à « un visage est-il visible ? » et abandonne aussitôt l'image. Il n'y a pas de reconnaissance faciale ; le plan de classe indique qui est assis où.","La imagen de la cámara <b>no se graba</b>. Solo se ve en la pantalla; para cada asiento, la aplicación convierte en un número la respuesta a «¿se ve una cara?» y descarta la imagen al instante. No hay reconocimiento facial; quién se sienta en cada sitio se toma del plano de asientos.","Изображение с камеры <b>не сохраняется</b>. Оно видно только на экране; для каждого места приложение превращает ответ на вопрос «видно ли лицо?» в число и сразу отбрасывает изображение. Распознавания личности по лицу нет; кто где сидит, берётся из плана рассадки.","L'immagine della telecamera <b>non viene registrata</b>. Si vede solo sullo schermo; per ogni posto l'applicazione trasforma in un numero la risposta a «si vede un volto?» e scarta subito l'immagine. Non c'è riconoscimento facciale; chi siede dove si ricava dalla disposizione dei posti.","Η εικόνα της κάμερας <b>δεν αποθηκεύεται</b>. Φαίνεται μόνο στην οθόνη· για κάθε θέση η εφαρμογή μετατρέπει σε αριθμό την απάντηση στο «φαίνεται πρόσωπο;» και απορρίπτει αμέσως την εικόνα. Δεν γίνεται αναγνώριση προσώπου· το ποιος κάθεται πού προκύπτει από το πλάνο θέσεων."],
+"Kameralara izin ver":["Salli kamerat","Allow cameras","Kameras erlauben","Autoriser les caméras","Permitir las cámaras","Разрешить камеры","Consenti le telecamere","Άδεια για τις κάμερες"],
+"Kamera A (tahtanın üstü)":["Kamera A (taulun yläpuolella)","Camera A (above the board)","Kamera A (über der Tafel)","Caméra A (au-dessus du tableau)","Cámara A (encima de la pizarra)","Камера A (над доской)","Telecamera A (sopra la lavagna)","Κάμερα A (πάνω από τον πίνακα)"],
+"Kamera B (tavan)":["Kamera B (katossa)","Camera B (ceiling)","Kamera B (Decke)","Caméra B (plafond)","Cámara B (techo)","Камера B (потолок)","Telecamera B (soffitto)","Κάμερα B (οροφή)"],
+"— seçin —":["— valitse —","— choose —","— wählen —","— choisir —","— elija —","— выберите —","— scelga —","— επιλέξτε —"],
+"— kullanma —":["— ei käytössä —","— not used —","— nicht verwenden —","— ne pas utiliser —","— no usar —","— не использовать —","— non usare —","— δεν χρησιμοποιείται —"],
+"Gördüğü sıralar":["Näkyvät rivit","Rows it sees","Sichtbare Reihen","Rangs visibles","Filas que ve","Видимые парты","File visibili","Ορατές σειρές"],
+"Kameraları aç":["Avaa kamerat","Turn on cameras","Kameras einschalten","Allumer les caméras","Encender las cámaras","Включить камеры","Accendi le telecamere","Άνοιγμα καμερών"],
+"Izgarayı ayarla":["Säädä ruudukkoa","Adjust grid","Raster einstellen","Régler la grille","Ajustar la cuadrícula","Настроить сетку","Regola la griglia","Ρύθμιση πλέγματος"],
+"Izgara tamam":["Ruudukko valmis","Grid done","Raster fertig","Grille terminée","Cuadrícula lista","Сетка готова","Griglia pronta","Το πλέγμα είναι έτοιμο"],
+"Dersi başlat":["Aloita tunti","Start lesson","Stunde starten","Commencer le cours","Empezar la clase","Начать урок","Inizia la lezione","Έναρξη μαθήματος"],
+"Dersi bitir":["Lopeta tunti","End lesson","Stunde beenden","Terminer le cours","Terminar la clase","Закончить урок","Termina la lezione","Λήξη μαθήματος"],
+"<b>Izgarayı ayarla:</b> Görüntüdeki dört sarı köşeyi, o kameranın gördüğü ilk ve son sıraların köşelerine sürükleyin. Her köşenin yanında hangi sıra ve koltuk olduğu yazar. Bunu bir kez yapmanız yeterli; kamera yerinden oynarsa tekrarlayın.":["<b>Säädä ruudukkoa:</b> Vedä kuvan neljä keltaista kulmaa kameran näkemien ensimmäisen ja viimeisen rivin kulmiin. Jokaisen kulman vieressä lukee, mikä rivi ja paikka se on. Tämä tarvitsee tehdä vain kerran; toista, jos kamera siirtyy.","<b>Adjust grid:</b> Drag the four yellow corners in the image to the corners of the first and last rows this camera sees. Next to each corner you can read which row and seat it is. You only need to do this once; repeat it if the camera moves.","<b>Raster einstellen:</b> Ziehen Sie die vier gelben Ecken im Bild auf die Ecken der ersten und letzten Reihe, die diese Kamera sieht. Neben jeder Ecke steht, welche Reihe und welcher Platz gemeint ist. Einmal genügt; wiederholen Sie es, wenn die Kamera verrückt wurde.","<b>Régler la grille :</b> Faites glisser les quatre coins jaunes de l'image vers les coins du premier et du dernier rang vus par cette caméra. À côté de chaque coin, le rang et la place sont indiqués. Une seule fois suffit ; recommencez si la caméra bouge.","<b>Ajustar la cuadrícula:</b> Arrastre las cuatro esquinas amarillas de la imagen hasta las esquinas de la primera y la última fila que ve esta cámara. Junto a cada esquina se indica la fila y el asiento. Basta con hacerlo una vez; repítalo si la cámara se mueve.","<b>Настроить сетку:</b> Перетащите четыре жёлтых угла на изображении к углам первых и последних парт, которые видит эта камера. Рядом с каждым углом написано, какая это парта и какое место. Достаточно сделать это один раз; повторите, если камера сдвинется.","<b>Regola la griglia:</b> Trascini i quattro angoli gialli dell'immagine sugli angoli della prima e dell'ultima fila viste da questa telecamera. Accanto a ogni angolo è scritto di quale fila e posto si tratta. Basta farlo una volta; lo ripeta se la telecamera si sposta.","<b>Ρύθμιση πλέγματος:</b> Σύρετε τις τέσσερις κίτρινες γωνίες της εικόνας στις γωνίες της πρώτης και της τελευταίας σειράς που βλέπει αυτή η κάμερα. Δίπλα σε κάθε γωνία γράφει ποια σειρά και θέση είναι. Αρκεί να το κάνετε μία φορά· επαναλάβετε αν μετακινηθεί η κάμερα."],
+"Kamera izni verilmedi ya da kamera bulunamadı.":["Kameran käyttöä ei sallittu tai kameraa ei löytynyt.","Camera permission was not given or no camera was found.","Kamerazugriff nicht erlaubt oder keine Kamera gefunden.","Accès à la caméra refusé ou aucune caméra trouvée.","No se dio permiso para la cámara o no se encontró ninguna.","Доступ к камере не разрешён или камера не найдена.","Permesso non concesso o telecamera non trovata.","Δεν δόθηκε άδεια για την κάμερα ή δεν βρέθηκε κάμερα."],
+"Kameralar listelendi. Kamera A ve isterseniz Kamera B seçip \"Kameraları aç\"a basın.":["Kamerat on luetteloitu. Valitse kamera A ja halutessasi kamera B, ja paina sitten ”Avaa kamerat”.","Cameras are listed. Choose camera A and, if you like, camera B, then press “Turn on cameras”.","Die Kameras sind aufgelistet. Wählen Sie Kamera A und auf Wunsch Kamera B und drücken Sie dann „Kameras einschalten“.","Les caméras sont listées. Choisissez la caméra A et, si vous voulez, la caméra B, puis appuyez sur « Allumer les caméras ».","Las cámaras aparecen en la lista. Elija la cámara A y, si quiere, la B, y pulse «Encender las cámaras».","Камеры показаны в списке. Выберите камеру A и при желании камеру B, затем нажмите «Включить камеры».","Le telecamere sono elencate. Scelga la telecamera A e, se vuole, la B, poi prema «Accendi le telecamere».","Οι κάμερες εμφανίστηκαν στη λίστα. Επιλέξτε κάμερα A και, αν θέλετε, κάμερα B και πατήστε «Άνοιγμα καμερών»."],
+"Kamera {k}":["Kamera {k}","Camera {k}","Kamera {k}","Caméra {k}","Cámara {k}","Камера {k}","Telecamera {k}","Κάμερα {k}"],
+"Kamera {k} · {a}.–{b}. sıralar":["Kamera {k} · rivit {a}–{b}","Camera {k} · rows {a}–{b}","Kamera {k} · Reihen {a}–{b}","Caméra {k} · rangs {a}–{b}","Cámara {k} · filas {a}–{b}","Камера {k} · парты {a}–{b}","Telecamera {k} · file {a}–{b}","Κάμερα {k} · σειρές {a}–{b}"],
+"Önce \"Kameralara izin ver\"e basıp bir kamera seçin.":["Paina ensin ”Salli kamerat” ja valitse kamera.","First press “Allow cameras” and choose a camera.","Drücken Sie zuerst „Kameras erlauben“ und wählen Sie eine Kamera.","Appuyez d'abord sur « Autoriser les caméras » et choisissez une caméra.","Primero pulse «Permitir las cámaras» y elija una cámara.","Сначала нажмите «Разрешить камеры» и выберите камеру.","Prima prema «Consenti le telecamere» e scelga una telecamera.","Πατήστε πρώτα «Άδεια για τις κάμερες» και επιλέξτε κάμερα."],
+"Kamera A ve B aynı kamera olamaz.":["Kamerat A ja B eivät voi olla sama kamera.","Camera A and B cannot be the same camera.","Kamera A und B dürfen nicht dieselbe Kamera sein.","Les caméras A et B ne peuvent pas être la même.","Las cámaras A y B no pueden ser la misma.","Камеры A и B не могут быть одной и той же камерой.","Le telecamere A e B non possono essere la stessa.","Οι κάμερες A και B δεν μπορεί να είναι η ίδια κάμερα."],
+"Kamera {k} açılamadı: {e}":["Kameraa {k} ei voitu avata: {e}","Camera {k} could not be opened: {e}","Kamera {k} konnte nicht geöffnet werden: {e}","Impossible d'ouvrir la caméra {k} : {e}","No se pudo abrir la cámara {k}: {e}","Не удалось включить камеру {k}: {e}","Impossibile aprire la telecamera {k}: {e}","Δεν άνοιξε η κάμερα {k}: {e}"],
+"Yüz algılama yükleniyor… (ilk açılışta internet gerekir)":["Kasvojen havaitsemista ladataan… (ensimmäisellä kerralla tarvitaan internet)","Loading face detection… (internet is needed the first time)","Gesichtsdetektion wird geladen… (beim ersten Mal ist Internet nötig)","Chargement de la détection des visages… (Internet nécessaire la première fois)","Cargando la detección de caras… (la primera vez se necesita internet)","Загружается обнаружение лиц… (в первый раз нужен интернет)","Caricamento del rilevamento dei volti… (la prima volta serve Internet)","Φόρτωση εντοπισμού προσώπων… (την πρώτη φορά χρειάζεται διαδίκτυο)"],
+"Kameralar açık. Görüntü kaydedilmiyor.":["Kamerat ovat päällä. Kuvaa ei tallenneta.","Cameras are on. No images are being recorded.","Kameras sind an. Es wird nichts aufgezeichnet.","Les caméras sont allumées. Aucune image n'est enregistrée.","Las cámaras están encendidas. No se graba ninguna imagen.","Камеры включены. Изображение не сохраняется.","Le telecamere sono accese. Nessuna immagine viene registrata.","Οι κάμερες είναι ανοιχτές. Δεν αποθηκεύεται εικόνα."],
+"Yüz algılama yüklenemedi. İnternet bağlantısını kontrol edin. Kamera görüntüsü yine de açık.":["Kasvojen havaitsemista ei voitu ladata. Tarkista internetyhteys. Kamerakuva on silti päällä.","Face detection could not be loaded. Check the internet connection. The camera image is still on.","Die Gesichtsdetektion konnte nicht geladen werden. Prüfen Sie die Internetverbindung. Das Kamerabild ist trotzdem an.","La détection des visages n'a pas pu être chargée. Vérifiez la connexion Internet. L'image de la caméra reste affichée.","No se pudo cargar la detección de caras. Compruebe la conexión a internet. La imagen de la cámara sigue activa.","Не удалось загрузить обнаружение лиц. Проверьте подключение к интернету. Изображение с камеры всё равно включено.","Impossibile caricare il rilevamento dei volti. Controlli la connessione a Internet. L'immagine della telecamera resta attiva.","Δεν φορτώθηκε ο εντοπισμός προσώπων. Ελέγξτε τη σύνδεση στο διαδίκτυο. Η εικόνα της κάμερας παραμένει ανοιχτή."],
+"{n} yüz görünüyor":["Kasvoja näkyvissä: {n}","Faces visible: {n}","Sichtbare Gesichter: {n}","Visages visibles : {n}","Caras visibles: {n}","Видно лиц: {n}","Volti visibili: {n}","Ορατά πρόσωπα: {n}"],
+"Ders sürüyor":["Tunti käynnissä","Lesson running","Stunde läuft","Cours en cours","Clase en curso","Идёт урок","Lezione in corso","Μάθημα σε εξέλιξη"],
+"görüntü kaydedilmiyor":["kuvaa ei tallenneta","no images are recorded","keine Aufzeichnung","aucune image enregistrée","no se graban imágenes","изображение не сохраняется","nessuna immagine registrata","δεν αποθηκεύεται εικόνα"],
+"Yüz algılama henüz yüklenmedi. Biraz bekleyin.":["Kasvojen havaitseminen ei ole vielä latautunut. Odota hetki.","Face detection has not loaded yet. Please wait a moment.","Die Gesichtsdetektion ist noch nicht geladen. Bitte warten Sie kurz.","La détection des visages n'est pas encore chargée. Patientez un instant.","La detección de caras aún no se ha cargado. Espere un momento.","Обнаружение лиц ещё не загрузилось. Подождите немного.","Il rilevamento dei volti non è ancora caricato. Attenda un momento.","Ο εντοπισμός προσώπων δεν έχει φορτωθεί ακόμη. Περιμένετε λίγο."],
+"Bugünkü oturma planı onaylanmadı. Veri yanlış çocuğa yazılabilir. Önce planı kontrol etmek ister misiniz?":["Tämän päivän istumajärjestystä ei ole vahvistettu. Tiedot voivat tallentua väärälle lapselle. Haluatko tarkistaa järjestyksen ensin?","Today's seating plan is not confirmed. Data may be recorded for the wrong child. Do you want to check the plan first?","Der Sitzplan für heute ist nicht bestätigt. Daten könnten dem falschen Kind zugeordnet werden. Möchten Sie zuerst den Plan prüfen?","Le plan de classe du jour n'est pas confirmé. Les données pourraient être attribuées au mauvais enfant. Voulez-vous d'abord vérifier le plan ?","El plano de hoy no está confirmado. Los datos podrían guardarse en el niño equivocado. ¿Quiere revisar antes el plano?","План рассадки на сегодня не подтверждён. Данные могут быть записаны не на того ребёнка. Хотите сначала проверить план?","La disposizione dei posti di oggi non è confermata. I dati potrebbero essere attribuiti al bambino sbagliato. Vuole prima controllarla?","Το σημερινό πλάνο θέσεων δεν έχει επιβεβαιωθεί. Τα δεδομένα μπορεί να γραφτούν σε λάθος παιδί. Θέλετε να ελέγξετε πρώτα το πλάνο;"],
+"Şu kodların sırasında ders boyunca yüz görünmedi: {l}. Çocuk gelmedi mi, yer mi değiştirdi, yoksa ızgara kaydı mı?":["Näiden koodien paikoilla ei näkynyt kasvoja koko tunnin aikana: {l}. Oliko lapsi poissa, vaihtoiko hän paikkaa vai onko ruudukko siirtynyt?","No face was visible during the lesson at the seats of these codes: {l}. Was the child absent, did they change seats, or did the grid shift?","Auf den Plätzen dieser Codes war während der Stunde kein Gesicht sichtbar: {l}. Hat das Kind gefehlt, den Platz gewechselt oder ist das Raster verrutscht?","Aucun visage n'a été visible pendant le cours aux places de ces codes : {l}. L'enfant était-il absent, a-t-il changé de place ou la grille a-t-elle bougé ?","En los asientos de estos códigos no se vio ninguna cara durante la clase: {l}. ¿Faltó el niño, cambió de sitio o se movió la cuadrícula?","На местах с этими кодами в течение урока лицо не было видно: {l}. Ребёнок отсутствовал, пересел или сместилась сетка?","Nei posti di questi codici non si è visto alcun volto durante la lezione: {l}. Il bambino era assente, ha cambiato posto o si è spostata la griglia?","Στις θέσεις αυτών των κωδικών δεν φάνηκε πρόσωπο σε όλο το μάθημα: {l}. Έλειπε το παιδί, άλλαξε θέση ή μετακινήθηκε το πλέγμα;"],
+"Planda boş olan şu sıralarda bir çocuk görünüyor: {l}.":["Näillä järjestyksessä tyhjillä paikoilla näkyy lapsi: {l}.","A child is visible at these seats, which are empty in the plan: {l}.","Auf diesen laut Plan leeren Plätzen ist ein Kind zu sehen: {l}.","Un enfant est visible à ces places, vides sur le plan : {l}.","Se ve a un niño en estos asientos, que en el plano están vacíos: {l}.","На этих местах, пустых по плану, виден ребёнок: {l}.","Si vede un bambino in questi posti, vuoti nella disposizione: {l}.","Φαίνεται παιδί σε αυτές τις θέσεις, που στο πλάνο είναι κενές: {l}."],
+"— boş —":["— tyhjä —","— empty —","— leer —","— vide —","— vacío —","— пусто —","— vuoto —","— κενή —"],
+"Ders özeti · {t}":["Tunnin yhteenveto · {t}","Lesson summary · {t}","Stundenübersicht · {t}","Synthèse du cours · {t}","Resumen de la clase · {t}","Сводка урока · {t}","Riepilogo della lezione · {t}","Σύνοψη μαθήματος · {t}"],
+"Plan ile görüntü uyumlu görünüyor.":["Järjestys ja kuva näyttävät vastaavan toisiaan.","The plan and the image seem to match.","Plan und Bild scheinen übereinzustimmen.","Le plan et l'image semblent concorder.","El plano y la imagen parecen coincidir.","План и изображение, похоже, совпадают.","La disposizione e l'immagine sembrano coincidere.","Το πλάνο και η εικόνα φαίνεται να συμφωνούν."],
+"Plan yanlışsa aşağıdan o sıranın kodunu düzeltip \"Düzeltmeyi kaydet\"e basın; veri doğru çocuğa aktarılır.":["Jos järjestys on väärin, korjaa paikan koodi alla ja paina ”Tallenna korjaus”; tiedot siirtyvät oikealle lapselle.","If the plan is wrong, correct the code of that seat below and press “Save correction”; the data moves to the right child.","Stimmt der Plan nicht, korrigieren Sie unten den Code des Platzes und drücken Sie „Korrektur speichern“; die Daten werden dem richtigen Kind zugeordnet.","Si le plan est faux, corrigez ci-dessous le code de la place et appuyez sur « Enregistrer la correction » ; les données passent au bon enfant.","Si el plano está mal, corrija abajo el código de ese asiento y pulse «Guardar la corrección»; los datos pasan al niño correcto.","Если план неверен, исправьте ниже код этого места и нажмите «Сохранить исправление»; данные перейдут к нужному ребёнку.","Se la disposizione è sbagliata, corregga qui sotto il codice del posto e prema «Salva la correzione»; i dati passano al bambino giusto.","Αν το πλάνο είναι λάθος, διορθώστε παρακάτω τον κωδικό της θέσης και πατήστε «Αποθήκευση διόρθωσης»· τα δεδομένα περνούν στο σωστό παιδί."],
+"Düzeltmeyi kaydet":["Tallenna korjaus","Save correction","Korrektur speichern","Enregistrer la correction","Guardar la corrección","Сохранить исправление","Salva la correzione","Αποθήκευση διόρθωσης"],
+"🔍 Yakın izleme":["🔍 Tarkka seuranta","🔍 Close observation","🔍 Genauere Beobachtung","🔍 Suivi rapproché","🔍 Observación cercana","🔍 Внимательное наблюдение","🔍 Osservazione ravvicinata","🔍 Στενή παρακολούθηση"],
+"Yakın izlenecek öğrenciler: {l}. Görüntü için kameraları açın.":["Tarkkaan seurattavat oppilaat: {l}. Avaa kamerat nähdäksesi kuvan.","Pupils for close observation: {l}. Turn on the cameras to see the image.","Genauer zu beobachtende Kinder: {l}. Schalten Sie für das Bild die Kameras ein.","Élèves à suivre de près : {l}. Allumez les caméras pour voir l'image.","Alumnos para observar de cerca: {l}. Encienda las cámaras para ver la imagen.","Ученики для внимательного наблюдения: {l}. Чтобы увидеть изображение, включите камеры.","Alunni da osservare da vicino: {l}. Accenda le telecamere per vedere l'immagine.","Μαθητές για στενή παρακολούθηση: {l}. Ανοίξτε τις κάμερες για να δείτε την εικόνα."],
+"Seçtiğiniz öğrencilerin sırası büyütülerek ayrıca izlenir. Büyütülmüş görüntüde yüz algılama daha iyi çalışır. Görüntü kaydedilmez.":["Valitsemiesi oppilaiden paikat näytetään suurennettuina erikseen. Kasvojen havaitseminen toimii paremmin suurennetussa kuvassa. Kuvaa ei tallenneta.","The seats of the pupils you chose are enlarged and followed separately. Face detection works better on the enlarged image. No images are stored.","Die Plätze der gewählten Kinder werden vergrößert und gesondert beobachtet. Im vergrößerten Bild funktioniert die Gesichtsdetektion besser. Es wird nichts aufgezeichnet.","Les places des élèves choisis sont agrandies et suivies à part. La détection des visages fonctionne mieux sur l'image agrandie. Aucune image n'est enregistrée.","Los asientos de los alumnos elegidos se amplían y se siguen aparte. La detección de caras funciona mejor con la imagen ampliada. No se graban imágenes.","Места выбранных учеников увеличиваются и отслеживаются отдельно. На увеличенном изображении лица обнаруживаются лучше. Изображение не сохраняется.","I posti degli alunni scelti vengono ingranditi e seguiti a parte. Sull'immagine ingrandita il rilevamento dei volti funziona meglio. Nessuna immagine viene registrata.","Οι θέσεις των μαθητών που επιλέξατε μεγεθύνονται και παρακολουθούνται ξεχωριστά. Στη μεγεθυμένη εικόνα ο εντοπισμός προσώπων λειτουργεί καλύτερα. Δεν αποθηκεύεται εικόνα."],
+"Otomatik":["Automaattinen","Automatic","Automatisch","Automatique","Automático","Автоматически","Automatico","Αυτόματα"],
+"(bu sırayı görmüyor)":["(ei näe tätä riviä)","(does not see this row)","(sieht diese Reihe nicht)","(ne voit pas ce rang)","(no ve esta fila)","(не видит эту парту)","(non vede questa fila)","(δεν βλέπει αυτή τη σειρά)"],
+"Bu kodun bugün sırası yok (oturma planı).":["Tällä koodilla ei ole tänään paikkaa (istumajärjestys).","This code has no seat today (seating plan).","Dieser Code hat heute keinen Platz (Sitzplan).","Ce code n'a pas de place aujourd'hui (plan de classe).","Este código no tiene asiento hoy (plano de asientos).","У этого кода сегодня нет места (план рассадки).","Questo codice oggi non ha un posto (disposizione dei posti).","Αυτός ο κωδικός δεν έχει θέση σήμερα (πλάνο θέσεων)."],
+"Hiçbir kamera bu sırayı görmüyor; \"Gördüğü sıralar\" ayarını kontrol edin.":["Mikään kamera ei näe tätä riviä; tarkista asetus ”Näkyvät rivit”.","No camera sees this row; check the “Rows it sees” setting.","Keine Kamera sieht diese Reihe; prüfen Sie die Einstellung „Sichtbare Reihen“.","Aucune caméra ne voit ce rang ; vérifiez le réglage « Rangs visibles ».","Ninguna cámara ve esta fila; compruebe el ajuste «Filas que ve».","Ни одна камера не видит эту парту; проверьте настройку «Видимые парты».","Nessuna telecamera vede questa fila; controlli l'impostazione «File visibili».","Καμία κάμερα δεν βλέπει αυτή τη σειρά· ελέγξτε τη ρύθμιση «Ορατές σειρές»."],
+"yüz görünüyor":["kasvot näkyvissä","face visible","Gesicht sichtbar","visage visible","cara visible","лицо видно","volto visibile","φαίνεται πρόσωπο"],
+"yüz görünmüyor":["kasvot eivät näy","face not visible","Gesicht nicht sichtbar","visage non visible","cara no visible","лицо не видно","volto non visibile","δεν φαίνεται πρόσωπο"]
+};
+const LS_DIL='hcfe_dil';
+let DIL='tr';
+(()=>{let d=new URLSearchParams(location.search).get('dil');if(!DILLER[d]){try{d=localStorage.getItem(LS_DIL)}catch(e){d=null}}if(DILLER[d])DIL=d})();
+function T(k,v){const i=DIL_SIRA.indexOf(DIL)-1,c=SOZLUK[k];let s=i>=0&&c&&c[i]?c[i]:k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>x in v?v[x]:m);return s}
+const sinifAd=g=>T(g+'. sınıf');
+function sabitMetin(){
+  document.documentElement.lang=DIL;document.title=T('Uygulama – Her Çocuk Fark Edilsin');$('#selDil').value=DIL;
+  $$('[data-t]').forEach(e=>{if(e._t===undefined)e._t=e.innerHTML;e.innerHTML=T(e._t)});
+}
 
 function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],sample:false}}
 let S;
@@ -284,7 +526,7 @@ function showTab(id){
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function refreshSampleBar(){$('#sampleBar').hidden=!S.sample}
-$('#btnClearSample').onclick=()=>{if(confirm('Örnek veri silinsin mi?')){S=blank();save();refreshSampleBar();showTab('sinif')}};
+$('#btnClearSample').onclick=()=>{if(confirm(T('Örnek veri silinsin mi?'))){S=blank();save();refreshSampleBar();showTab('sinif')}};
 
 /* ---------- 1 sınıf ---------- */
 function per(){return S.cls&&S.cls.per||1}
@@ -297,17 +539,17 @@ function createClass(code,grade,n,rows,desks,per){
   S.planOk=null;
 }
 $('#btnCreate').onclick=()=>{
-  const code=($('#inCls').value||'').toUpperCase().replace(/[^0-9A-ZÇĞİÖŞÜ]/g,'');
+  const code=($('#inCls').value||'').toLocaleUpperCase(DILLER[DIL]).replace(/[^0-9\p{L}]/gu,'');
   const g=+$('#inGrade').value,n=+$('#inN').value,r=+$('#inRows').value,dz=+$('#inDesks').value,per=+$('#inPer').value,c=dz*per;
-  if(!code){alert('Sınıf kodunu yazın, örneğin 4A.');return}
-  if(!(n>=1&&n<=60&&r>=1&&r<=10&&dz>=1&&dz<=5)){alert('Sayıları kontrol edin.');return}
-  if(n>r*c&&!confirm('Öğrenci sayısı sıra sayısından fazla. Bazı kodlar sırasız kalacak. Devam edilsin mi?'))return;
-  if((S.cls||S.taskSessions.length)&&!confirm('Mevcut sınıf ve bütün veriler silinip yeni sınıf oluşturulacak. Emin misiniz?'))return;
+  if(!code){alert(T('Sınıf kodunu yazın, örneğin 4A.'));return}
+  if(!(n>=1&&n<=60&&r>=1&&r<=10&&dz>=1&&dz<=5)){alert(T('Sayıları kontrol edin.'));return}
+  if(n>r*c&&!confirm(T('Öğrenci sayısı sıra sayısından fazla. Bazı kodlar sırasız kalacak. Devam edilsin mi?')))return;
+  if((S.cls||S.taskSessions.length)&&!confirm(T('Mevcut sınıf ve bütün veriler silinip yeni sınıf oluşturulacak. Emin misiniz?')))return;
   S=blank();createClass(code,g,n,r,dz,per);save();refreshSampleBar();renderClass();
 };
 $('#btnAddPupil').onclick=()=>{if(!S.cls)return;let i=S.pupils.length+1;let code;do{code=S.cls.code+'-'+pad2(i++)}while(S.pupils.includes(code));S.pupils.push(code);save();renderClass()};
 $('#btnPrintCodes').onclick=()=>{
-  $('#codeSheet').innerHTML='<h2>'+esc(S.cls.code)+' · kod listesi</h2><p class="small">Bu kâğıt öğretmende kalır. Adlar sisteme girilmez.</p><table><tr><th>Kod</th><th>Ad Soyad (elle yazın)</th></tr>'+S.pupils.map(p=>'<tr><td style="width:110px;font-weight:800">'+p+'</td><td style="height:30px"></td></tr>').join('')+'</table>';
+  $('#codeSheet').innerHTML='<h2>'+T('{c} · kod listesi',{c:esc(S.cls.code)})+'</h2><p class="small">'+T('Bu kâğıt öğretmende kalır. Adlar sisteme girilmez.')+'</p><table><tr><th>'+T('Kod')+'</th><th>'+T('Ad Soyad (elle yazın)')+'</th></tr>'+S.pupils.map(p=>'<tr><td style="width:110px;font-weight:800">'+p+'</td><td style="height:30px"></td></tr>').join('')+'</table>';
   document.body.classList.add('pcodes');$('#t-sinif').classList.add('printing');window.print();$('#t-sinif').classList.remove('printing');document.body.classList.remove('pcodes');
 };
 function renderClass(){
@@ -315,7 +557,7 @@ function renderClass(){
   const has=!!S.cls;$('#clsInfo').hidden=!has;
   if(!has)return;
   $('#inCls').value=S.cls.code;$('#inGrade').value=S.cls.grade;$('#inN').value=S.pupils.length;$('#inRows').value=S.cls.rows;$('#inDesks').value=dz();$('#inPer').value=per();
-  $('#clsTitle').textContent=S.cls.code+' · '+S.cls.grade+'. sınıf · '+S.pupils.length+' öğrenci · '+dz()+' dizi × '+S.cls.rows+' sıra, her sırada '+per()+' öğrenci';
+  $('#clsTitle').textContent=T('{c} · {s} · {n} öğrenci · {d} dizi × {r} sıra, her sırada {p} öğrenci',{c:S.cls.code,s:sinifAd(S.cls.grade),n:S.pupils.length,d:dz(),r:S.cls.rows,p:per()});
   $('#codeList').innerHTML=S.pupils.map(p=>'<button disabled>'+p+'</button>').join('');
 }
 
@@ -323,27 +565,27 @@ function renderClass(){
 let selSeat=null;
 function renderPlan(){
   const g=$('#planGrid');
-  if(!S.cls){g.innerHTML='<p>Önce "Sınıf" sekmesinde sınıfı oluşturun.</p>';$('#pool').innerHTML='';return}
+  if(!S.cls){g.innerHTML='<p>'+T('Önce "Sınıf" sekmesinde sınıfı oluşturun.')+'</p>';$('#pool').innerHTML='';return}
   const P=per(),D=dz();
   g.style.gridTemplateColumns='60px '+Array.from({length:D},()=>'repeat('+P+',70px)').join(' 26px ');
-  let h='<div></div>';for(let d=1;d<=D;d++){h+='<div class="rowlab" style="grid-column:span '+P+';text-align:center;padding:0">'+d+'. dizi</div>'+(d<D?'<div></div>':'')}
-  for(let r=1;r<=S.cls.rows;r++){h+='<div class="rowlab">'+r+'. sıra</div>';for(let c=1;c<=S.cls.cols;c++){if(c>1&&(c-1)%P===0)h+='<div></div>';const k='r'+r+'c'+c,p=S.plan[k];h+='<button class="seat'+(p?'':' empty')+(selSeat===k?' sel':'')+(p&&S.focus.includes(p)?' focus':'')+'" data-k="'+k+'" title="'+esc(seatName(k))+'">'+(p||'boş')+'</button>'}}
+  let h='<div></div>';for(let d=1;d<=D;d++){h+='<div class="rowlab" style="grid-column:span '+P+';text-align:center;padding:0">'+T('{d}. dizi',{d})+'</div>'+(d<D?'<div></div>':'')}
+  for(let r=1;r<=S.cls.rows;r++){h+='<div class="rowlab">'+T('{r}. sıra',{r})+'</div>';for(let c=1;c<=S.cls.cols;c++){if(c>1&&(c-1)%P===0)h+='<div></div>';const k='r'+r+'c'+c,p=S.plan[k];h+='<button class="seat'+(p?'':' empty')+(selSeat===k?' sel':'')+(p&&S.focus.includes(p)?' focus':'')+'" data-k="'+k+'" title="'+esc(seatName(k))+'">'+(p||T('boş'))+'</button>'}}
   g.innerHTML=h;
   $$('#planGrid .seat').forEach(b=>b.onclick=()=>seatClick(b.dataset.k));
   const placed=new Set(Object.values(S.plan));
   const free=S.pupils.filter(p=>!placed.has(p));
-  $('#pool').innerHTML=free.length?free.map(p=>'<button data-p="'+p+'">'+p+'</button>').join(''):'<span class="small">Bütün kodlar bir sırada.</span>';
-  $$('#pool button').forEach(b=>b.onclick=()=>{if(!selSeat){alert('Önce bir sıraya dokunun.');return}const old=S.plan[selSeat];S.plan[selSeat]=b.dataset.p;S.planOk=null;save();renderPlan()});
+  $('#pool').innerHTML=free.length?free.map(p=>'<button data-p="'+p+'">'+p+'</button>').join(''):'<span class="small">'+T('Bütün kodlar bir sırada.')+'</span>';
+  $$('#pool button').forEach(b=>b.onclick=()=>{if(!selSeat){alert(T('Önce bir sıraya dokunun.'));return}const old=S.plan[selSeat];S.plan[selSeat]=b.dataset.p;S.planOk=null;save();renderPlan()});
   $('#btnEmptySeat').disabled=!selSeat||!S.plan[selSeat];
   const ok=S.planOk&&S.planOk.slice(0,10)===today();
   const fl=S.focus.filter(c=>S.pupils.includes(c));
-  $('#focusList').innerHTML=fl.length?'🔍 Yakın izlenenler: <b>'+fl.join(', ')+'</b> <span class="small">(kaldırmak için "Yakın izlemeye al" seçiliyken koda tekrar dokunun)</span>':'<span class="small">Yakın izlenen öğrenci yok.</span>';
-  $('#planStatus').innerHTML=ok?'<span class="chip c-ok">✓ Bugünkü plan onaylandı ('+fmtDT(S.planOk)+')</span>':'<span class="chip c-ext">Bugünkü plan henüz onaylanmadı</span>';
+  $('#focusList').innerHTML=fl.length?T('🔍 Yakın izlenenler:')+' <b>'+fl.join(', ')+'</b> <span class="small">'+T('(kaldırmak için "Yakın izlemeye al" seçiliyken koda tekrar dokunun)')+'</span>':'<span class="small">'+T('Yakın izlenen öğrenci yok.')+'</span>';
+  $('#planStatus').innerHTML=ok?'<span class="chip c-ok">'+T('✓ Bugünkü plan onaylandı ({t})',{t:fmtDT(S.planOk)})+'</span>':'<span class="chip c-ext">'+T('Bugünkü plan henüz onaylanmadı')+'</span>';
 }
 function planMode(){const r=document.querySelector('input[name=pm]:checked');return r?r.value:'swap'}
 const FOCUS_MAX=4;
 function seatClick(k){
-  if(planMode()==='focus'){const p=S.plan[k];if(!p)return;const i=S.focus.indexOf(p);if(i>=0)S.focus.splice(i,1);else{if(S.focus.length>=FOCUS_MAX){alert('Aynı anda en fazla '+FOCUS_MAX+' öğrenci yakın izlenebilir.');return}S.focus.push(p)}save();renderPlan();return}
+  if(planMode()==='focus'){const p=S.plan[k];if(!p)return;const i=S.focus.indexOf(p);if(i>=0)S.focus.splice(i,1);else{if(S.focus.length>=FOCUS_MAX){alert(T('Aynı anda en fazla {n} öğrenci yakın izlenebilir.',{n:FOCUS_MAX}));return}S.focus.push(p)}save();renderPlan();return}
   if(selSeat&&selSeat!==k){const a=S.plan[selSeat],b=S.plan[k];if(b)S.plan[selSeat]=b;else delete S.plan[selSeat];if(a)S.plan[k]=a;else delete S.plan[k];selSeat=null;S.planOk=null;save()}
   else selSeat=selSeat===k?null:k;
   renderPlan();
@@ -369,6 +611,16 @@ function sessionTypes(code,g){
 }
 const WORDS_DIFF=[['bal','dal'],['bul','dul'],['pas','bas'],['kim','kin'],['kuş','kus'],['süt','sut'],['göl','gol'],['bir','dir'],['top','tob'],['ders','dres'],['masa','maşa'],['kalem','kelam'],['nar','mar'],['ayı','aya'],['oda','ode'],['baba','dada'],['para','bara'],['sınıf','sinif'],['kitap','kiapt'],['çiçek','ciçek']];
 const WORDS_SAME=['bal','dal','kuş','süt','göl','top','ders','masa','kalem','nar','oda','baba','para','okul','kitap','çiçek','ağaç','kedi','sıra','tahta'];
+/* Kelime görevi: her dilin kendi kelimeleri (f: farklı çiftler, a: aynı kelimeler) */
+const KELIME={tr:{f:WORDS_DIFF,a:WORDS_SAME},
+fi:{f:[["tuli","tuuli"],["kuka","kukka"],["muta","mutta"],["kisa","kissa"],["mato","matto"],["puro","puuro"],["sika","siika"],["kana","kala"],["palo","pallo"],["sana","sama"],["kelo","kello"],["lika","liika"],["talo","tola"],["koira","kiora"],["käsi","kasi"],["sää","saa"],["lumi","lumo"],["takki","takka"],["kirja","kirjä"],["silmä","slimä"]],a:["talo","koira","kissa","kala","kukka","pallo","kirja","koulu","maito","vesi","omena","puu","lumi","käsi","silmä","tuoli","pöytä","auto","lintu","leipä"]},
+en:{f:[["bad","dad"],["big","dig"],["bog","dog"],["pat","bat"],["pin","bin"],["map","nap"],["man","nan"],["was","saw"],["on","no"],["form","from"],["cat","cot"],["pen","pan"],["ship","shop"],["house","horse"],["bed","bad"],["three","there"],["quiet","quite"],["bear","dear"],["chair","chiar"],["table","tadle"]],a:["bed","dog","cat","sun","book","tree","milk","fish","house","school","apple","water","table","chair","bread","pencil","green","friend","window","bird"]},
+de:{f:[["Haus","Maus"],["Hose","Dose"],["Hand","Hund"],["Tisch","Fisch"],["Nase","Vase"],["Bach","Dach"],["Bett","Brett"],["Wald","Wlad"],["Buch","Bach"],["Kopf","Topf"],["Tasse","Tasche"],["Kanne","Tanne"],["Garten","Karten"],["Schule","Schlue"],["Brot","Boot"],["Rose","Hose"],["Sonne","Tonne"],["schon","schön"],["Bruder","Burder"],["lesen","leben"]],a:["Haus","Hund","Katze","Buch","Schule","Baum","Milch","Brot","Apfel","Fisch","Tisch","Stuhl","Sonne","Wasser","Vogel","Hand","Auge","Ball","Garten","Freund"]},
+fr:{f:[["bon","don"],["bas","pas"],["bain","pain"],["boire","poire"],["balle","dalle"],["main","bain"],["mon","non"],["chat","char"],["poule","boule"],["poisson","boisson"],["lapin","sapin"],["route","toute"],["vache","tache"],["table","tadle"],["maison","raison"],["roue","joue"],["porte","forte"],["livre","libre"],["école","éloce"],["arbre","arber"]],a:["chat","chien","maison","école","livre","table","pain","lait","pomme","arbre","fleur","soleil","poisson","oiseau","porte","main","ballon","eau","lune","ami"]},
+es:{f:[["boca","poca"],["dedo","debo"],["bar","dar"],["beso","peso"],["bata","pata"],["casa","caza"],["gato","pato"],["mesa","misa"],["luna","lana"],["sol","los"],["perro","pero"],["cuna","cuña"],["libro","lirbo"],["árbol","ábrol"],["toro","loro"],["cama","cana"],["tres","ters"],["palo","pelo"],["sopa","ropa"],["mapa","napa"]],a:["casa","gato","perro","libro","mesa","silla","sol","luna","agua","pan","leche","árbol","flor","mano","escuela","amigo","pelota","pez","rojo","puerta"]},
+ru:{f:[["дом","том"],["кот","кит"],["бочка","почка"],["дочка","точка"],["мишка","миска"],["лук","люк"],["мел","мель"],["угол","уголь"],["коза","коса"],["зуб","суп"],["крот","корт"],["сон","нос"],["лист","лифт"],["лак","мак"],["шар","жар"],["день","пень"],["мышка","мошка"],["школа","шокла"],["книга","кинга"],["палка","балка"]],a:["дом","кот","мама","книга","школа","стол","стул","окно","вода","хлеб","рыба","лес","дерево","мяч","рука","солнце","молоко","птица","друг","яблоко"]},
+it:{f:[["dado","dato"],["pane","cane"],["palla","balla"],["bello","dello"],["casa","cassa"],["pala","palla"],["nono","nonno"],["sete","sette"],["mano","vano"],["gatto","gatta"],["mare","male"],["libro","lirbo"],["scuola","scoula"],["tetto","letto"],["pera","sera"],["sole","sale"],["fata","data"],["topo","dopo"],["porta","torta"],["luna","lana"]],a:["casa","cane","gatto","libro","scuola","tavolo","sedia","sole","luna","acqua","pane","latte","mela","albero","fiore","mano","palla","pesce","amico","porta"]},
+el:{f:[["πόδι","ρόδι"],["μήλο","μύλο"],["γάτα","πάτα"],["μάτι","μύτη"],["ψωμί","ψομί"],["σπίτι","σίπτι"],["βάρκα","βάκρα"],["δέμα","θέμα"],["καλά","χαλά"],["πόρτα","πότρα"],["βιβλίο","βιλβίο"],["σχολείο","σχοελίο"],["ήλιος","ήλοις"],["λάθος","βάθος"],["τρένο","τέρνο"],["κότα","νότα"],["μπάλα","μπάρα"],["νερό","ξερό"],["πάνω","κάνω"],["μέρα","πέρα"]],a:["σπίτι","γάτα","σκύλος","βιβλίο","σχολείο","νερό","ψωμί","γάλα","μήλο","δέντρο","ήλιος","μπάλα","πόρτα","χέρι","ψάρι","πουλί","φίλος","θάλασσα","μαμά","τραπέζι"]}};
 function opts3(ans,alts){const s=new Set([ans]);for(const a of alts){if(a>=0&&!s.has(a))s.add(a);if(s.size===3)break}let d=2;while(s.size<3){s.add(ans+d);d++}return shuffle([...s]).map(v=>({label:String(v),val:v}))}
 function circle(r){return '<svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="'+r.toFixed(1)+'" fill="#2f5d9e"/></svg>'}
 function gen(type,g,i){
@@ -399,35 +651,35 @@ function gen(type,g,i){
     const o=shuffle([{label:circle(r1),val:0},{label:circle(r2),val:1}]);return {prompt:'',options:o,answer:1,operand:r,alt:''};
   }
   if(type==='kelime'){
-    let w1,w2;if(alt2){const p=WORDS_DIFF[rnd(0,WORDS_DIFF.length-1)];[w1,w2]=Math.random()<.5?p:[p[1],p[0]]}else{w1=w2=WORDS_SAME[rnd(0,WORDS_SAME.length-1)]}
-    return {prompt:w1+'&nbsp;&nbsp;&nbsp;&nbsp;'+w2,options:[{label:'Aynı',val:1},{label:'Farklı',val:0}],answer:w1===w2?1:0,operand:alt2?'farkli':'ayni',alt:''};
+    let w1,w2;const K=KELIME[DIL];if(alt2){const p=K.f[rnd(0,K.f.length-1)];[w1,w2]=Math.random()<.5?p:[p[1],p[0]]}else{w1=w2=K.a[rnd(0,K.a.length-1)]}
+    return {prompt:w1+'&nbsp;&nbsp;&nbsp;&nbsp;'+w2,options:[{label:T('Aynı'),val:1},{label:T('Farklı'),val:0}],answer:w1===w2?1:0,operand:alt2?'farkli':'ayni',alt:''};
   }
 }
 let selCode=null,RUN=null;
 function renderTaskCodes(){
-  if(!S.cls){$('#taskCodes').innerHTML='<p>Önce sınıfı oluşturun.</p>';return}
-  $('#taskCodes').innerHTML=S.pupils.map(p=>'<button data-p="'+p+'" class="'+(p===selCode?'on':'')+'">'+p+'<br><span class="small">'+S.taskSessions.filter(s=>s.code===p).length+' oturum</span></button>').join('');
+  if(!S.cls){$('#taskCodes').innerHTML='<p>'+T('Önce sınıfı oluşturun.')+'</p>';return}
+  $('#taskCodes').innerHTML=S.pupils.map(p=>'<button data-p="'+p+'" class="'+(p===selCode?'on':'')+'">'+p+'<br><span class="small">'+T('{n} oturum',{n:S.taskSessions.filter(s=>s.code===p).length})+'</span></button>').join('');
   $$('#taskCodes button').forEach(b=>b.onclick=()=>{selCode=b.dataset.p;renderTaskCodes()});
   $('#btnTaskStart').disabled=!selCode;
-  $('#taskPlanTxt').textContent=selCode?'Bu oturumdaki görevler: '+sessionTypes(selCode,S.cls.grade).map(t=>TYPES[t].ad).join(', '):'';
+  $('#taskPlanTxt').textContent=selCode?T('Bu oturumdaki görevler: {l}',{l:sessionTypes(selCode,S.cls.grade).map(t=>T(TYPES[t].ad)).join(', ')}):'';
 }
 $('#btnTaskStart').onclick=()=>{
   if(!selCode)return;const g=S.cls.grade;const types=sessionTypes(selCode,g);
   const blocks=types.map(t=>({type:t,qs:[0,1,2,3,4].map(i=>gen(t,g,i))}));
   blocks.forEach(b=>shuffle(b.qs));
-  RUN={code:selCode,grade:g,start:new Date().toISOString(),blocks,bi:0,qi:0,items:[],t0:0,timer:null,busy:false};
+  RUN={code:selCode,grade:g,dil:DIL,start:new Date().toISOString(),blocks,bi:0,qi:0,items:[],t0:0,timer:null,busy:false};
   $('#taskStage').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   blockIntro();
 };
 function progDots(){const n=20,d=RUN.items.length;$('#tProg').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<d?'d':'')+'"></i>').join('')}
 function blockIntro(){
   progDots();const t=RUN.blocks[RUN.bi].type;
-  $('#tBody').innerHTML='<div class="tq">Şimdiki görev</div><div class="tprompt" style="font-size:clamp(34px,6vw,64px)">'+esc(TYPES[t].soru)+'</div><div class="topts"><button id="tReady" style="font-size:clamp(26px,4vw,40px);min-width:260px;border-color:var(--good)">Hazırım</button></div>';
+  $('#tBody').innerHTML='<div class="tq">'+T('Şimdiki görev')+'</div><div class="tprompt" style="font-size:clamp(34px,6vw,64px)">'+esc(T(TYPES[t].soru))+'</div><div class="topts"><button id="tReady" style="font-size:clamp(26px,4vw,40px);min-width:260px;border-color:var(--good)">'+T('Hazırım')+'</button></div>';
   $('#tReady').onclick=()=>showQ();
 }
 function showQ(){
   const b=RUN.blocks[RUN.bi],q=b.qs[RUN.qi];progDots();
-  $('#tBody').innerHTML='<div class="tq">'+esc(TYPES[b.type].soru)+'</div>'+(q.prompt?'<div class="tprompt">'+q.prompt+'</div>':'')+'<div class="topts">'+q.options.map((o,i)=>'<button data-i="'+i+'">'+o.label+'</button>').join('')+'</div>';
+  $('#tBody').innerHTML='<div class="tq">'+esc(T(TYPES[b.type].soru))+'</div>'+(q.prompt?'<div class="tprompt">'+q.prompt+'</div>':'')+'<div class="topts">'+q.options.map((o,i)=>'<button data-i="'+i+'">'+o.label+'</button>').join('')+'</div>';
   RUN.busy=false;
   requestAnimationFrame(()=>{RUN.t0=performance.now()});
   $$('#tBody .topts button').forEach(btn=>btn.onclick=()=>answer(q.options[+btn.dataset.i].val));
@@ -437,26 +689,27 @@ function answer(val){
   if(!RUN||RUN.busy)return;RUN.busy=true;clearTimeout(RUN.timer);
   const rt=Math.round(performance.now()-RUN.t0),b=RUN.blocks[RUN.bi],q=b.qs[RUN.qi];
   RUN.items.push({type:b.type,operand:q.operand,alt:q.alt,correct:val===q.answer,rt:val===null?20000:rt,missed:val===null});
-  $('#tBody').innerHTML='<div class="tprompt" style="color:var(--good)">✓</div><div class="tq">kaydedildi</div>';
+  $('#tBody').innerHTML='<div class="tprompt" style="color:var(--good)">✓</div><div class="tq">'+T('kaydedildi')+'</div>';
   setTimeout(()=>{
     RUN.qi++;if(RUN.qi>=b.qs.length){RUN.qi=0;RUN.bi++}
     if(RUN.bi>=RUN.blocks.length)finishTask();else if(RUN.qi===0)blockIntro();else showQ();
   },350);
 }
 function finishTask(){
-  S.taskSessions.push({id:'g'+Date.now(),code:RUN.code,grade:RUN.grade,start:RUN.start,items:RUN.items});save();
-  progDots();$('#tBody').innerHTML='<div class="tprompt">Bitti, teşekkürler!</div><div class="topts"><button id="tDone" style="font-size:28px;min-width:280px">Öğretmene dön</button></div>';
+  S.taskSessions.push({id:'g'+Date.now(),code:RUN.code,grade:RUN.grade,dil:RUN.dil,start:RUN.start,items:RUN.items});save();
+  progDots();$('#tBody').innerHTML='<div class="tprompt">'+T('Bitti, teşekkürler!')+'</div><div class="topts"><button id="tDone" style="font-size:28px;min-width:280px">'+T('Öğretmene dön')+'</button></div>';
   $('#tDone').onclick=closeTask;RUN=null;
 }
 function closeTask(){$('#taskStage').hidden=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderTaskCodes()}
-$('#btnTaskExit').onclick=()=>{if(RUN&&!confirm('Görev yarıda kesilsin mi? Bu oturum kaydedilmez.'))return;if(RUN)clearTimeout(RUN.timer);RUN=null;closeTask()};
+$('#btnTaskExit').onclick=()=>{if(RUN&&!confirm(T('Görev yarıda kesilsin mi? Bu oturum kaydedilmez.')))return;if(RUN)clearTimeout(RUN.timer);RUN=null;closeTask()};
 
 /* ---------- analiz ---------- */
 const Z_ESIK=2.5,ERR_ESIK=0.4,KURUCU=3;
 function analyze(code){
   const sess=S.taskSessions.filter(s=>s.code===code).sort((a,b)=>a.start<b.start?-1:1);
   const byType={};
-  sess.forEach((s,si)=>{const g={};s.items.forEach(it=>{(g[it.type]=g[it.type]||[]).push(it)});for(const t in g)(byType[t]=byType[t]||[]).push({s,si,items:g[t]})});
+  const kd=sess.filter(s=>s.items.some(i=>i.type==='kelime')).map(s=>s.dil||'tr').pop(); // kelime görevi: yalnızca son kullanılan dildeki oturumlar karşılaştırılır
+  sess.forEach((s,si)=>{const g={};s.items.forEach(it=>{if(it.type==='kelime'&&(s.dil||'tr')!==kd)return;(g[it.type]=g[it.type]||[]).push(it)});for(const t in g)(byType[t]=byType[t]||[]).push({s,si,items:g[t]})});
   let pn=0,pd=0;
   for(const t in byType){const logs=byType[t].slice(0,KURUCU).flatMap(x=>x.items.filter(i=>i.correct).map(i=>Math.log(i.rt/1000)));if(logs.length>=6){const m=mean(logs);pn+=logs.reduce((s,l)=>s+(l-m)**2,0);pd+=logs.length-1}}
   const pooled=pd>0?Math.sqrt(pn/pd):0.35;
@@ -473,7 +726,7 @@ function analyze(code){
       let z=null;if(base&&ok.length)z=(median(ok.map(i=>Math.log(i.rt/1000)))-base.m)/(1.2533*base.sd/Math.sqrt(ok.length));
       const founding=j<KURUCU;
       const flag=!founding&&!!base&&(err>=ERR_ESIK||(z!=null&&z>=Z_ESIK));
-      const why=flag?[err>=ERR_ESIK?'hata':null,(z!=null&&z>=Z_ESIK)?'süre':null].filter(Boolean).join('+'):'';
+      const why=flag?[err>=ERR_ESIK?T('hata'):null,(z!=null&&z>=Z_ESIK)?T('süre'):null].filter(Boolean).join('+'):'';
       return {date:x.s.start,si:x.si,n:x.items.length,nok:ok.length,err,med,z,founding,flag,why};
     });
     const nf=entries.filter(e=>e.flag).length;
@@ -484,19 +737,19 @@ function analyze(code){
   const anyFlag=Object.values(types).some(x=>x.watch);
   const anyReady=Object.values(types).some(x=>x.ready);
   let st,cls,note='';
-  if(!sess.length){st='Görev yapılmadı';cls='c-obs'}
-  else if(!anyReady){st='Temel ölçüm sürüyor ('+Math.min(sess.length,KURUCU)+'/'+KURUCU+')';cls='c-obs'}
-  else if(dev.length){st='Daha yakından incele';cls='c-flag'}
-  else if(anyFlag){st='Gözlem uzatıldı';cls='c-ext'}
-  else {st='Kendi düzeyinde';cls='c-ok'}
+  if(!sess.length){st=T('Görev yapılmadı');cls='c-obs'}
+  else if(!anyReady){st=T('Temel ölçüm sürüyor ({a}/{b})',{a:Math.min(sess.length,KURUCU),b:KURUCU});cls='c-obs'}
+  else if(dev.length){st=T('Daha yakından incele');cls='c-flag'}
+  else if(anyFlag){st=T('Gözlem uzatıldı');cls='c-ext'}
+  else {st=T('Kendi düzeyinde');cls='c-ok'}
   if(dev.length){
     const ctrl=dev.includes('buyukluk'),al=new Set(dev.filter(t=>t!=='buyukluk').map(t=>TYPES[t].alan));
-    if(ctrl)note='Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.';
-    else if(al.size===1&&al.has('matematik'))note='Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.';
-    else if(al.size===1&&al.has('okuma'))note='Sapma okuma (kelime ayırt etme) görevinde; kontrol görevi kendi düzeyinde.';
-    else note='Sapma birden fazla alanda; kontrol görevi kendi düzeyinde.';
-  }else if(anyFlag)note='Son oturumlarda iki olağandışı sonuç var. Henüz kalıcı değil; gözleme devam.';
-  else if(sess.length&&Object.values(types).some(x=>x.nFlag>0))note='Tek tük olağandışı oturum olağandır; kalıcı bir değişiklik yok.';
+    if(ctrl)note=T('Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.');
+    else if(al.size===1&&al.has('matematik'))note=T('Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.');
+    else if(al.size===1&&al.has('okuma'))note=T('Sapma okuma (kelime ayırt etme) görevinde; kontrol görevi kendi düzeyinde.');
+    else note=T('Sapma birden fazla alanda; kontrol görevi kendi düzeyinde.');
+  }else if(anyFlag)note=T('Son oturumlarda iki olağandışı sonuç var. Henüz kalıcı değil; gözleme devam.');
+  else if(sess.length&&Object.values(types).some(x=>x.nFlag>0))note=T('Tek tük olağandışı oturum olağandır; kalıcı bir değişiklik yok.');
   return {sess,types,status:st,cls,note,dev};
 }
 
@@ -506,11 +759,11 @@ function tipOn(e){const t=e.target.closest('[data-tip]');if(!t){tip.style.displa
 document.addEventListener('pointermove',tipOn);
 function niceMax(v){const s=[2,3,4,5,6,8,10,12,15,20,25,30];for(const x of s)if(v<=x)return x;return Math.ceil(v/10)*10}
 function chartType(t,info){
-  const W=300,H=150,L=34,R=8,T=10,B=24,E=info.entries,n=E.length;
+  const W=300,H=150,L=34,R=8,UST=10,B=24,E=info.entries,n=E.length;
   const vals=E.map(e=>e.med).filter(v=>v!=null);if(info.base)vals.push(info.base.hi);
   const ymax=niceMax(Math.max(2,...vals)*1.1);
-  const x=i=>L+(n<=1?(W-L-R)/2:i*(W-L-R)/(n-1)),y=v=>T+(H-T-B)*(1-v/ymax);
-  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(TYPES[t].ad)+' cevap süresi">';
+  const x=i=>L+(n<=1?(W-L-R)/2:i*(W-L-R)/(n-1)),y=v=>UST+(H-UST-B)*(1-v/ymax);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(T('{t}: cevap süresi',{t:T(TYPES[t].ad)}))+'">';
   const step=ymax<=4?1:ymax<=10?2:ymax<=20?5:10;
   for(let v=0;v<=ymax+1e-9;v+=step){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e6ebf2" stroke-width="1"/><text x="'+(L-5)+'" y="'+(y(v)+4)+'" font-size="10" fill="#5a6678" text-anchor="end">'+v+'</text>'}
   if(info.base&&n>KURUCU){const x0=x(KURUCU-1),x1=x(n-1);s+='<rect x="'+x0+'" y="'+y(info.base.hi)+'" width="'+(x1-x0)+'" height="'+(y(info.base.lo)-y(info.base.hi))+'" fill="#2f5d9e" opacity=".09"/><line x1="'+x0+'" x2="'+x1+'" y1="'+y(info.base.geo)+'" y2="'+y(info.base.geo)+'" stroke="#2f5d9e" stroke-dasharray="3 3" opacity=".5"/>'}
@@ -518,22 +771,22 @@ function chartType(t,info){
   let d='';pts.forEach(p=>{if(p)d+=(d?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)});
   s+='<path d="'+d+'" fill="none" stroke="#2f5d9e" stroke-width="2" stroke-linejoin="round"/>';
   E.forEach((e,i)=>{
-    const tt=fmtD(e.date)+'<br>Orta süre: '+fmtS(e.med)+'<br>Doğru: '+e.nok+'/'+e.n+(e.founding?'<br><i>temel ölçüm</i>':'')+(e.flag?'<br><b>Olağandışı ('+e.why+')</b>':'');
+    const tt=fmtD(e.date)+'<br>'+T('Orta süre')+': '+fmtS(e.med)+'<br>'+T('Doğru')+': '+e.nok+'/'+e.n+(e.founding?'<br><i>'+T('temel ölçüm')+'</i>':'')+(e.flag?'<br><b>'+T('Olağandışı')+' ('+e.why+')</b>':'');
     const cx=x(i),cy=e.med==null?y(0)-6:y(e.med);
-    s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="transparent" data-tip="'+esc(tt+(e.med==null?'<br>Doğru cevap yok':''))+'"/>';
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="11" fill="transparent" data-tip="'+esc(tt+(e.med==null?'<br>'+T('Doğru cevap yok'):''))+'"/>';
     if(e.med==null){s+='<path d="M'+(cx-5)+' '+(cy-5)+'l10 10M'+(cx+5)+' '+(cy-5)+'l-10 10" stroke="#c8362b" stroke-width="2.5" pointer-events="none"/>';return}
     if(e.founding)s+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#fff" stroke="#8a96a8" stroke-width="2" pointer-events="none"/>';
     else if(e.flag)s+='<circle cx="'+cx+'" cy="'+cy+'" r="5.5" fill="#c8362b" stroke="#fff" stroke-width="2" pointer-events="none"/>';
     else s+='<circle cx="'+cx+'" cy="'+cy+'" r="4.5" fill="#2f5d9e" stroke="#fff" stroke-width="2" pointer-events="none"/>';
   });
-  s+='<text x="'+L+'" y="'+(H-6)+'" font-size="10" fill="#5a6678">1. oturum</text><text x="'+(W-R)+'" y="'+(H-6)+'" font-size="10" fill="#5a6678" text-anchor="end">'+n+'. oturum</text>';
+  s+='<text x="'+L+'" y="'+(H-6)+'" font-size="10" fill="#5a6678">'+T('{n}. oturum',{n:1})+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" font-size="10" fill="#5a6678" text-anchor="end">'+T('{n}. oturum',{n})+'</text>';
   return s+'</svg>';
 }
 
 /* ---------- 5 raporlar ---------- */
 function renderReportSelect(){
   const sel=$('#selReport'),cur=sel.value;
-  sel.innerHTML='<option value="sinif">Sınıf özeti</option>'+(S.pupils||[]).map(p=>'<option value="'+p+'">'+p+'</option>').join('');
+  sel.innerHTML='<option value="sinif">'+T('Sınıf özeti')+'</option>'+(S.pupils||[]).map(p=>'<option value="'+p+'">'+p+'</option>').join('');
   sel.value=[...sel.options].some(o=>o.value===cur)?cur:'sinif';
   renderReport();
 }
@@ -542,42 +795,42 @@ function camStatsFor(code){
   const rows=[];S.camSessions.forEach(cs=>{for(const k in cs.seats){const x=cs.seats[k];if(x.code===code)rows.push({date:cs.start,seat:k,...x})}});
   return rows.sort((a,b)=>a.date<b.date?-1:1);
 }
-function seatLab(r,c){const P=per(),d=Math.ceil(c/P),i=(c-1)%P;const side=P===1?'':P===2?(i===0?' sol':' sağ'):[' sol',' orta',' sağ'][i];return d+'. dizi '+r+'. sıra'+side}
+function seatLab(r,c){const P=per(),d=Math.ceil(c/P),i=(c-1)%P;const side=P===1?'':P===2?(i===0?'sol':'sağ'):['sol','orta','sağ'][i],y=T('{d}. dizi {r}. sıra',{d,r});return side?T('{y} {s}',{y,s:T(side)}):y}
 function seatName(k){const m=/r(\d+)c(\d+)/.exec(k);return m?seatLab(+m[1],+m[2]):k}
 function renderReport(){
   const v=$('#selReport').value,el=$('#reportBody');
-  if(!S.cls){el.innerHTML='<div class="card"><p>Önce sınıfı oluşturun ya da örnek veriyi yükleyin.</p></div>';return}
-  const head='<div class="printonly"><h2>Her Çocuk Fark Edilsin · rapor</h2><p class="small">'+esc(S.cls.code)+' · '+S.cls.grade+'. sınıf · rapor tarihi '+fmtD(new Date().toISOString())+'</p></div>';
-  const foot='<p class="small" style="margin-top:14px">Bu rapor tanı değildir. Her çocuk yalnızca kendi önceki sonuçlarıyla karşılaştırılır. Sonuçlar öğretmenin gözlemiyle birlikte değerlendirilmeli; gerekirse rehber öğretmene yönlendirme yapılır.</p>';
+  if(!S.cls){el.innerHTML='<div class="card"><p>'+T('Önce sınıfı oluşturun ya da örnek veriyi yükleyin.')+'</p></div>';return}
+  const head='<div class="printonly"><h2>'+T('Her Çocuk Fark Edilsin · rapor')+'</h2><p class="small">'+T('{c} · {s} · rapor tarihi {d}',{c:esc(S.cls.code),s:sinifAd(S.cls.grade),d:fmtD(new Date().toISOString())})+'</p></div>';
+  const foot='<p class="small" style="margin-top:14px">'+T('Bu rapor tanı değildir. Her çocuk yalnızca kendi önceki sonuçlarıyla karşılaştırılır. Sonuçlar öğretmenin gözlemiyle birlikte değerlendirilmeli; gerekirse rehber öğretmene yönlendirme yapılır.')+'</p>';
   if(v==='sinif'){
     const rows=S.pupils.map(p=>{const a=analyze(p),cam=camStatsFor(p),cv=cam.length?mean(cam.map(c=>c.visPct)):null;return {p,a,cam,cv}});
     const order={'c-flag':0,'c-ext':1,'c-ok':2,'c-obs':3};rows.sort((x,y)=>order[x.a.cls]-order[y.a.cls]||(x.p<y.p?-1:1));
     const cnt=k=>rows.filter(r=>r.a.cls===k).length;
-    el.innerHTML=head+'<div class="card"><h3>'+esc(S.cls.code)+' · sınıf özeti</h3><div class="row" style="gap:10px;margin-bottom:10px"><span class="chip c-flag">Daha yakından incele: '+cnt('c-flag')+'</span><span class="chip c-ext">Gözlem uzatıldı: '+cnt('c-ext')+'</span><span class="chip c-ok">Kendi düzeyinde: '+cnt('c-ok')+'</span><span class="chip c-obs">Temel ölçüm / görev yok: '+cnt('c-obs')+'</span></div>'+
-    '<div style="overflow-x:auto"><table><tr><th>Kod</th><th class="num">Görev oturumu</th><th>Son görev</th><th>Durum</th><th>Not</th><th class="num">Kamera: yüz görünür (ort.)</th><th class="noprint"></th></tr>'+
-    rows.map(r=>'<tr><td><b>'+r.p+'</b></td><td class="num">'+r.a.sess.length+'</td><td>'+(r.a.sess.length?fmtD(r.a.sess[r.a.sess.length-1].start):'–')+'</td><td><span class="chip '+r.a.cls+'">'+r.a.status+'</span></td><td class="small">'+esc(r.a.note)+'</td><td class="num">'+pct(r.cv)+'</td><td class="noprint"><button class="btn ghost" style="padding:5px 10px" data-open="'+r.p+'">Aç</button></td></tr>').join('')+'</table></div>'+foot+'</div>';
+    el.innerHTML=head+'<div class="card"><h3>'+T('{c} · sınıf özeti',{c:esc(S.cls.code)})+'</h3><div class="row" style="gap:10px;margin-bottom:10px"><span class="chip c-flag">'+T('Daha yakından incele')+': '+cnt('c-flag')+'</span><span class="chip c-ext">'+T('Gözlem uzatıldı')+': '+cnt('c-ext')+'</span><span class="chip c-ok">'+T('Kendi düzeyinde')+': '+cnt('c-ok')+'</span><span class="chip c-obs">'+T('Temel ölçüm / görev yok')+': '+cnt('c-obs')+'</span></div>'+
+    '<div style="overflow-x:auto"><table><tr><th>'+T('Kod')+'</th><th class="num">'+T('Görev oturumu')+'</th><th>'+T('Son görev')+'</th><th>'+T('Durum')+'</th><th>'+T('Not')+'</th><th class="num">'+T('Kamera: yüz görünür (ort.)')+'</th><th class="noprint"></th></tr>'+
+    rows.map(r=>'<tr><td><b>'+r.p+'</b></td><td class="num">'+r.a.sess.length+'</td><td>'+(r.a.sess.length?fmtD(r.a.sess[r.a.sess.length-1].start):'–')+'</td><td><span class="chip '+r.a.cls+'">'+r.a.status+'</span></td><td class="small">'+esc(r.a.note)+'</td><td class="num">'+pct(r.cv)+'</td><td class="noprint"><button class="btn ghost" style="padding:5px 10px" data-open="'+r.p+'">'+T('Aç')+'</button></td></tr>').join('')+'</table></div>'+foot+'</div>';
     $$('[data-open]').forEach(b=>b.onclick=()=>{$('#selReport').value=b.dataset.open;renderReport()});
     return;
   }
   const a=analyze(v),cam=camStatsFor(v);
-  let h=head+'<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Kod '+esc(v)+'</h3><span class="chip '+a.cls+'">'+a.status+'</span></div>';
+  let h=head+'<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">'+T('Kod {c}',{c:esc(v)})+'</h3><span class="chip '+a.cls+'">'+a.status+'</span></div>';
   if(a.note)h+='<div class="'+(a.cls==='c-flag'?'warn':'note')+'">'+esc(a.note)+'</div>';
-  h+='<h3 style="margin-top:14px">Tablet görevleri: cevaplama süresi</h3>';
-  if(!a.sess.length)h+='<p>Bu kodla henüz görev yapılmadı.</p>';
+  h+='<h3 style="margin-top:14px">'+T('Tablet görevleri: cevaplama süresi')+'</h3>';
+  if(!a.sess.length)h+='<p>'+T('Bu kodla henüz görev yapılmadı.')+'</p>';
   else{
-    h+='<div class="legend"><span><i style="background:#fff;border:2px solid #8a96a8"></i>Temel ölçüm (ilk 3 oturum)</span><span><i style="background:#2f5d9e"></i>Kendi düzeyinde</span><span><i style="background:#c8362b"></i>Olağandışı oturum</span><span style="color:#c8362b;font-weight:800">×</span><span style="margin-left:-12px">Doğru cevap yok</span><span><i style="background:rgba(47,93,158,.15);border-radius:2px"></i>Bu çocuk için beklenen aralık</span></div><div class="sm">';
+    h+='<div class="legend"><span><i style="background:#fff;border:2px solid #8a96a8"></i>'+T('Temel ölçüm (ilk 3 oturum)')+'</span><span><i style="background:#2f5d9e"></i>'+T('Kendi düzeyinde')+'</span><span><i style="background:#c8362b"></i>'+T('Olağandışı oturum')+'</span><span style="color:#c8362b;font-weight:800">×</span><span style="margin-left:-12px">'+T('Doğru cevap yok')+'</span><span><i style="background:rgba(47,93,158,.15);border-radius:2px"></i>'+T('Bu çocuk için beklenen aralık')+'</span></div><div class="sm">';
     for(const t of TYPE_ORDER){const info=a.types[t];if(!info)continue;
-      const badge=info.dev?'<span class="chip c-flag" title="Son 5 oturumun '+info.recent+' tanesi olağandışı">5 oturumda '+info.recent+'</span>':info.watch?'<span class="chip c-ext" title="Son 5 oturumun 2 tanesi olağandışı">5 oturumda 2</span>':info.ready?'<span class="chip c-ok">düzeyinde</span>':'<span class="chip c-obs">temel ölçüm</span>';
-      h+='<figure><figcaption>'+esc(TYPES[t].ad)+badge+'</figcaption>'+chartType(t,info)+'<div class="small">saniye · doğru cevapların orta değeri</div></figure>'}
+      const badge=info.dev?'<span class="chip c-flag" title="'+T('Son 5 oturumun {n} tanesi olağandışı',{n:info.recent})+'">'+T('5 oturumda {n}',{n:info.recent})+'</span>':info.watch?'<span class="chip c-ext" title="'+T('Son 5 oturumun {n} tanesi olağandışı',{n:2})+'">'+T('5 oturumda {n}',{n:2})+'</span>':info.ready?'<span class="chip c-ok">'+T('düzeyinde')+'</span>':'<span class="chip c-obs">'+T('temel ölçüm')+'</span>';
+      h+='<figure><figcaption>'+esc(T(TYPES[t].ad))+badge+'</figcaption>'+chartType(t,info)+'<div class="small">'+T('saniye · doğru cevapların orta değeri')+'</div></figure>'}
     h+='</div>';
-    h+='<details style="margin-top:12px"><summary class="small">Tablo olarak göster</summary><table><tr><th>Tarih</th><th>Görev</th><th class="num">Doğru</th><th class="num">Orta süre</th><th>Durum</th></tr>'+
-      TYPE_ORDER.flatMap(t=>a.types[t]?a.types[t].entries.map(e=>({t,e})):[]).sort((x,y)=>x.e.date<y.e.date?-1:1).map(({t,e})=>'<tr><td>'+fmtD(e.date)+'</td><td>'+TYPES[t].ad+'</td><td class="num">'+e.nok+'/'+e.n+'</td><td class="num">'+fmtS(e.med)+'</td><td>'+(e.founding?'temel ölçüm':e.flag?'<b style="color:var(--red)">olağandışı</b>':'düzeyinde')+'</td></tr>').join('')+'</table></details>';
+    h+='<details style="margin-top:12px"><summary class="small">'+T('Tablo olarak göster')+'</summary><table><tr><th>'+T('Tarih')+'</th><th>'+T('Görev')+'</th><th class="num">'+T('Doğru')+'</th><th class="num">'+T('Orta süre')+'</th><th>'+T('Durum')+'</th></tr>'+
+      TYPE_ORDER.flatMap(t=>a.types[t]?a.types[t].entries.map(e=>({t,e})):[]).sort((x,y)=>x.e.date<y.e.date?-1:1).map(({t,e})=>'<tr><td>'+fmtD(e.date)+'</td><td>'+T(TYPES[t].ad)+'</td><td class="num">'+e.nok+'/'+e.n+'</td><td class="num">'+fmtS(e.med)+'</td><td>'+(e.founding?T('temel ölçüm'):e.flag?'<b style="color:var(--red)">'+T('olağandışı')+'</b>':T('düzeyinde'))+'</td></tr>').join('')+'</table></details>';
   }
-  h+='<h3 style="margin-top:18px">Kamera gözlemi (deneme ölçümü)</h3>';
-  if(!cam.length)h+='<p>Bu kod için kamera gözlemi yok.</p>';
+  h+='<h3 style="margin-top:18px">'+T('Kamera gözlemi (deneme ölçümü)')+'</h3>';
+  if(!cam.length)h+='<p>'+T('Bu kod için kamera gözlemi yok.')+'</p>';
   else{
-    h+='<table><tr><th>Ders</th><th>Sıra</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+cam.map(c=>'<tr><td>'+fmtDT(c.date)+'</td><td>'+seatName(c.seat)+(c.focus?' · <b style="color:#6b4fd8">🔍 yakın izlendi</b>':'')+'</td><td><span style="display:inline-block;width:'+Math.round(c.visPct*120)+'px;height:9px;background:#2f5d9e;border-radius:0 4px 4px 0;vertical-align:middle;margin-right:6px"></span>'+pct(c.visPct)+'</td><td class="num">'+c.awayCount+'</td><td class="num">'+fmtS(c.medReturn)+'</td></tr>').join('')+'</table>';
-    h+='<p class="small">Yazı yazarken ya da kitaba bakarken baş eğildiği için yüz görünmeyebilir. Bu sayılar tek başına dikkat ölçüsü değildir; yalnızca aynı çocuğun dersler arasındaki değişimine bakın.</p>';
+    h+='<table><tr><th>'+T('Ders')+'</th><th>'+T('Sıra')+'</th><th>'+T('Yüz görünür süre')+'</th><th class="num">'+T('Kısa ayrılma')+'</th><th class="num">'+T('Geri dönüş (orta)')+'</th></tr>'+cam.map(c=>'<tr><td>'+fmtDT(c.date)+'</td><td>'+seatName(c.seat)+(c.focus?' · <b style="color:#6b4fd8">'+T('🔍 yakın izlendi')+'</b>':'')+'</td><td><span style="display:inline-block;width:'+Math.round(c.visPct*120)+'px;height:9px;background:#2f5d9e;border-radius:0 4px 4px 0;vertical-align:middle;margin-right:6px"></span>'+pct(c.visPct)+'</td><td class="num">'+c.awayCount+'</td><td class="num">'+fmtS(c.medReturn)+'</td></tr>').join('')+'</table>';
+    h+='<p class="small">'+T('Yazı yazarken ya da kitaba bakarken baş eğildiği için yüz görünmeyebilir. Bu sayılar tek başına dikkat ölçüsü değildir; yalnızca aynı çocuğun dersler arasındaki değişimine bakın.')+'</p>';
   }
   el.innerHTML=h+foot+'</div>';
 }
@@ -586,15 +839,15 @@ $('#btnPrint').onclick=()=>{$('#t-rapor').classList.add('printing');window.print
 /* ---------- 6 veri ---------- */
 function download(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $('#btnExport').onclick=()=>download('hcfe_yedek_'+today()+'.json',JSON.stringify(S),'application/json');
-$('#inImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.taskSessions))throw 0;if(!confirm('Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?'))return;S=Object.assign(blank(),d);save();refreshSampleBar();renderDataStat();alert('Yedek yüklendi.')}catch(x){alert('Bu dosya bir yedek dosyası değil.')}};r.readAsText(f);e.target.value=''};
-$('#btnCsv').onclick=()=>{const L=['kod,tarih,gorev,operand,alt,dogru,sure_ms,cevapsiz'];S.taskSessions.forEach(s=>s.items.forEach(i=>L.push([s.code,s.start,i.type,i.operand,i.alt,i.correct?1:0,i.rt,i.missed?1:0].join(','))));download('hcfe_gorevler_'+today()+'.csv',L.join('\n'),'text/csv')};
-$('#btnWipe').onclick=()=>{if(confirm('Bütün veriler bu bilgisayardan silinecek. Önce yedek aldınız mı? Silinsin mi?')){S=blank();save();refreshSampleBar();renderDataStat()}};
-function renderDataStat(){$('#dataStat').textContent=(memOnly?'Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir. ':'')+'Kayıtlı: '+(S.cls?S.cls.code+' sınıfı, '+S.pupils.length+' kod, ':'')+S.taskSessions.length+' görev oturumu, '+S.camSessions.length+' kamera dersi.'}
+$('#inImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.taskSessions))throw 0;if(!confirm(T('Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?')))return;S=Object.assign(blank(),d);save();refreshSampleBar();renderDataStat();alert(T('Yedek yüklendi.'))}catch(x){alert(T('Bu dosya bir yedek dosyası değil.'))}};r.readAsText(f);e.target.value=''};
+$('#btnCsv').onclick=()=>{const L=['kod,tarih,gorev,operand,alt,dogru,sure_ms,cevapsiz,dil'];S.taskSessions.forEach(s=>s.items.forEach(i=>L.push([s.code,s.start,i.type,i.operand,i.alt,i.correct?1:0,i.rt,i.missed?1:0,s.dil||'tr'].join(','))));download('hcfe_gorevler_'+today()+'.csv',L.join('\n'),'text/csv')};
+$('#btnWipe').onclick=()=>{if(confirm(T('Bütün veriler bu bilgisayardan silinecek. Önce yedek aldınız mı? Silinsin mi?'))){S=blank();save();refreshSampleBar();renderDataStat()}};
+function renderDataStat(){$('#dataStat').textContent=(memOnly?T('Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir.')+' ':'')+(S.cls?T('Kayıtlı: {c} sınıfı, {n} kod, {t} görev oturumu, {k} kamera dersi.',{c:S.cls.code,n:S.pupils.length,t:S.taskSessions.length,k:S.camSessions.length}):T('Kayıtlı: {t} görev oturumu, {k} kamera dersi.',{t:S.taskSessions.length,k:S.camSessions.length}))}
 
 /* ---------- örnek veri ---------- */
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 $('#btnSample').onclick=()=>{
-  if((S.cls||S.taskSessions.length)&&!confirm('Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?'))return;
+  if((S.cls||S.taskSessions.length)&&!confirm(T('Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?')))return;
   S=blank();createClass('4A',4,36,6,3,2);S.sample=true;S.planOk=new Date().toISOString();
   const BASE={ritmik:2.6,toplama:3.3,cikarma:3.7,carpma:3.0,sayi:1.9,kelime:2.2,buyukluk:1.6};
   const d0=new Date();d0.setDate(d0.getDate()-46);
@@ -609,7 +862,7 @@ $('#btnSample').onclick=()=>{
         if(code==='4A-04'&&k>=7&&t==='kelime'){m*=1.55;acc=.7}
         if(code==='4A-11'&&(k===9||k===10)){m*=1.45}
         const ok=Math.random()<acc;items.push({type:t,operand:q.operand,alt:q.alt,correct:ok,rt:Math.round(1000*m*Math.exp(0.26*gauss())*(ok?1:1.2)),missed:false})}});
-      S.taskSessions.push({id:'g'+code+k,code,grade:4,start:date.toISOString(),items});
+      S.taskSessions.push({id:'g'+code+k,code,grade:4,dil:DIL,start:date.toISOString(),items});
     }
   });
   for(let L=0;L<6;L++){
@@ -617,7 +870,7 @@ $('#btnSample').onclick=()=>{
     const seats={};for(const k in S.plan){const c=S.plan[k];const n=+c.slice(-2);let vp=.72+.2*((n*13+L*7)%10)/10;if(c==='4A-07'&&L>=3)vp-=.18;seats[k]={code:c,visPct:Math.min(.97,vp),awayCount:4+((n*3+L)%9),medReturn:1.6+((n*7+L*3)%30)/10}}
     S.camSessions.push({id:'k'+L,start:date.toISOString(),end:date.toISOString(),seats});
   }
-  save();refreshSampleBar();renderClass();alert('Örnek veri yüklendi. "Raporlar" sekmesine bakabilirsiniz.');
+  save();refreshSampleBar();renderClass();alert(T('Örnek veri yüklendi. "Raporlar" sekmesine bakabilirsiniz.'));
 };
 
 /* ---------- 3 kamera ---------- */
@@ -629,15 +882,16 @@ async function loadFA(){
   faLoading=(async()=>{const m=await import(FA_BASE+'/dist/face-api.esm.js');try{await m.tf.setBackend('webgl')}catch(e){}await m.tf.ready();await m.nets.tinyFaceDetector.loadFromUri(FA_BASE+'/model');FA=m;return m})();
   return faLoading;
 }
-function camMsg(t){$('#camMsg').innerHTML=t}
+let sonMesaj=null;
+function camMsg(k,v,kirmizi){sonMesaj=[k,v,kirmizi];const s=T(k,v);$('#camMsg').innerHTML=kirmizi?'<span style="color:var(--red)">'+s+'</span>':s}
 $('#btnCamPerm').onclick=async()=>{
-  try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop())}catch(e){camMsg('<span style="color:var(--red)">Kamera izni verilmedi ya da kamera bulunamadı.</span>');return}
+  try{const s=await navigator.mediaDevices.getUserMedia({video:true});s.getTracks().forEach(t=>t.stop())}catch(e){camMsg('Kamera izni verilmedi ya da kamera bulunamadı.',null,1);return}
   await fillDevices();camMsg('Kameralar listelendi. Kamera A ve isterseniz Kamera B seçip "Kameraları aç"a basın.');
 };
 async function fillDevices(){
   const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');
-  const o=devs.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||('Kamera '+(i+1)))+'</option>').join('');
-  $('#selCamA').innerHTML='<option value="">— seçin —</option>'+o;$('#selCamB').innerHTML='<option value="">— kullanma —</option>'+o;
+  const o=devs.map((d,i)=>'<option value="'+esc(d.deviceId)+'">'+esc(d.label||T('Kamera {k}',{k:i+1}))+'</option>').join('');
+  $('#selCamA').innerHTML='<option value="">'+T('— seçin —')+'</option>'+o;$('#selCamB').innerHTML='<option value="">'+T('— kullanma —')+'</option>'+o;
   if(S.cams.A.dev&&devs.some(d=>d.deviceId===S.cams.A.dev))$('#selCamA').value=S.cams.A.dev;else if(devs[0])$('#selCamA').value=devs[0].deviceId;
   if(S.cams.B.dev&&devs.some(d=>d.deviceId===S.cams.B.dev))$('#selCamB').value=S.cams.B.dev;
 }
@@ -645,32 +899,33 @@ function readCamForm(){
   S.cams.A.dev=$('#selCamA').value;S.cams.B.dev=$('#selCamB').value;
   S.cams.A.from=+$('#aFrom').value;S.cams.A.to=+$('#aTo').value;S.cams.B.from=+$('#bFrom').value;S.cams.B.to=+$('#bTo').value;save();
 }
-['#aFrom','#aTo','#bFrom','#bTo'].forEach(s=>{$(s).onchange=()=>{readCamForm();for(const k of ['A','B'])if(CAM[k]){CAM[k].from=S.cams[k].from;CAM[k].to=S.cams[k].to;const t=document.getElementById('ct'+k);if(t)t.textContent='Kamera '+k+' · '+CAM[k].from+'.–'+CAM[k].to+'. sıralar'}}});
+['#aFrom','#aTo','#bFrom','#bTo'].forEach(s=>{$(s).onchange=()=>{readCamForm();for(const k of ['A','B'])if(CAM[k]){CAM[k].from=S.cams[k].from;CAM[k].to=S.cams[k].to;const t=document.getElementById('ct'+k);if(t)t.textContent=camBaslik(k)}}});
+function camBaslik(k){return T('Kamera {k} · {a}.–{b}. sıralar',{k,a:S.cams[k].from,b:S.cams[k].to})}
 function defaultQ(){return [[.85,.85],[.15,.85],[.25,.2],[.75,.2]]}
 $('#btnCamOpen').onclick=async()=>{
-  if(!S.cls){camMsg('<span style="color:var(--red)">Önce "Sınıf" sekmesinde sınıfı oluşturun.</span>');return}
+  if(!S.cls){camMsg('Önce "Sınıf" sekmesinde sınıfı oluşturun.',null,1);return}
   readCamForm();stopCams();
   if(!S.cams.A.dev&&!S.cams.B.dev){camMsg('Önce "Kameralara izin ver"e basıp bir kamera seçin.');return}
-  if(S.cams.A.dev&&S.cams.A.dev===S.cams.B.dev){camMsg('<span style="color:var(--red)">Kamera A ve B aynı kamera olamaz.</span>');return}
+  if(S.cams.A.dev&&S.cams.A.dev===S.cams.B.dev){camMsg('Kamera A ve B aynı kamera olamaz.',null,1);return}
   $('#camPanels').innerHTML='';
   for(const k of ['A','B']){
     const c=S.cams[k];if(!c.dev)continue;
     try{
       const stream=await navigator.mediaDevices.getUserMedia({video:{deviceId:{exact:c.dev},width:{ideal:1280},height:{ideal:720}},audio:false});
       const card=document.createElement('div');card.className='card';card.style.margin='0';
-      card.innerHTML='<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0" id="ct'+k+'">Kamera '+k+' · '+c.from+'.–'+c.to+'. sıralar</h3><span class="small" id="fc'+k+'"></span></div><div class="vwrap"><video playsinline muted></video><canvas></canvas></div>';
+      card.innerHTML='<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0" id="ct'+k+'">'+camBaslik(k)+'</h3><span class="small" id="fc'+k+'"></span></div><div class="vwrap"><video playsinline muted></video><canvas></canvas></div>';
       $('#camPanels').appendChild(card);
       const video=card.querySelector('video'),canvas=card.querySelector('canvas');video.srcObject=stream;await video.play();
       await new Promise(r=>{if(video.videoWidth)r();else video.onloadedmetadata=r});
       card.querySelector('.vwrap').style.aspectRatio=video.videoWidth+'/'+video.videoHeight;
       CAM[k]={key:k,stream,video,canvas,ctx:canvas.getContext('2d'),from:c.from,to:c.to,q:c.q||defaultQ(),present:{},faces:[]};
       bindDrag(CAM[k]);
-    }catch(e){camMsg('<span style="color:var(--red)">Kamera '+k+' açılamadı: '+esc(e.message||e.name)+'</span>');}
+    }catch(e){camMsg('Kamera {k} açılamadı: {e}',{k,e:esc(e.message||e.name)},1);}
   }
   $('#camCtl').hidden=!(CAM.A||CAM.B);
   renderFocusPanel();
   camMsg('Yüz algılama yükleniyor… (ilk açılışta internet gerekir)');
-  try{await loadFA();camMsg('Kameralar açık. Görüntü kaydedilmiyor.')}catch(e){camMsg('<span style="color:var(--red)">Yüz algılama yüklenemedi. İnternet bağlantısını kontrol edin. Kamera görüntüsü yine de açık.</span>')}
+  try{await loadFA();camMsg('Kameralar açık. Görüntü kaydedilmiyor.')}catch(e){camMsg('Yüz algılama yüklenemedi. İnternet bağlantısını kontrol edin. Kamera görüntüsü yine de açık.',null,1)}
   if(!loopOn){loopOn=true;loop()}
 };
 function stopCams(){for(const k of ['A','B'])if(CAM[k]){CAM[k].stream.getTracks().forEach(t=>t.stop());CAM[k]=null}}
@@ -692,7 +947,7 @@ function bindDrag(cam){
   cv.onpointermove=e=>{if(drag<0)return;const p=pos(e);cam.q[drag]=[Math.min(1,Math.max(0,p[0])),Math.min(1,Math.max(0,p[1]))]};
   cv.onpointerup=()=>{if(drag>=0){drag=-1;S.cams[cam.key].q=cam.q.map(x=>[+x[0].toFixed(4),+x[1].toFixed(4)]);save()}};
 }
-$('#btnCalib').onclick=()=>{calib=!calib;$('#btnCalib').textContent=calib?'Izgara tamam':'Izgarayı ayarla';$('#btnCalib').classList.toggle('good',calib);$('#btnCalib').classList.toggle('ghost',!calib)};
+$('#btnCalib').onclick=()=>{calib=!calib;$('#btnCalib').textContent=T(calib?'Izgara tamam':'Izgarayı ayarla');$('#btnCalib').classList.toggle('good',calib);$('#btnCalib').classList.toggle('ghost',!calib)};
 function draw(cam){
   const cv=cam.canvas,r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;
   if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
@@ -702,7 +957,7 @@ function draw(cam){
     const vis=cam.present[c.key];g.beginPath();c.p.forEach((pt,i)=>i?g.lineTo(pt[0]*W,pt[1]*H):g.moveTo(pt[0]*W,pt[1]*H));g.closePath();
     g.fillStyle=vis?'rgba(46,160,90,.28)':'rgba(0,0,0,0)';g.fill();g.lineWidth=1.5*dpr;g.strokeStyle='rgba(255,255,255,.75)';g.stroke();
     const cx=mean(c.p.map(p=>p[0]))*W,cy=mean(c.p.map(p=>p[1]))*H,code=plan[c.key]||'—';
-    g.font='800 '+(12*dpr)+'px Nunito,sans-serif';g.textAlign='center';g.textBaseline='middle';
+    g.font='800 '+(12*dpr)+'px Nunito,"Open Sans",sans-serif';g.textAlign='center';g.textBaseline='middle';
     const tw=g.measureText(code).width+10*dpr;g.fillStyle='rgba(27,42,74,.78)';g.fillRect(cx-tw/2,cy-9*dpr,tw,18*dpr);g.fillStyle='#fff';g.fillText(code,cx,cy);
   }
   const fset=new Set(S.focus);
@@ -712,7 +967,7 @@ function draw(cam){
   if(calib){
     const lab=[seatLab(cam.from,1),seatLab(cam.from,S.cls.cols),seatLab(cam.to,S.cls.cols),seatLab(cam.to,1)];
     cam.q.forEach((q,i)=>{g.beginPath();g.arc(q[0]*W,q[1]*H,11*dpr,0,7);g.fillStyle='#ffb800';g.fill();g.lineWidth=2*dpr;g.strokeStyle='#1b2a4a';g.stroke();
-      g.font='800 '+(12*dpr)+'px Nunito,sans-serif';g.textAlign=q[0]>.5?'right':'left';g.textBaseline='middle';const tx=q[0]*W+(q[0]>.5?-16:16)*dpr,tw=g.measureText(lab[i]).width+8*dpr;
+      g.font='800 '+(12*dpr)+'px Nunito,"Open Sans",sans-serif';g.textAlign=q[0]>.5?'right':'left';g.textBaseline='middle';const tx=q[0]*W+(q[0]>.5?-16:16)*dpr,tw=g.measureText(lab[i]).width+8*dpr;
       g.fillStyle='rgba(255,255,255,.92)';g.fillRect(q[0]>.5?tx-tw+4*dpr:tx-4*dpr,q[1]*H-10*dpr,tw,20*dpr);g.fillStyle='#1b2a4a';g.fillText(lab[i],tx,q[1]*H)});
   }
 }
@@ -729,7 +984,7 @@ async function loop(){
         const pres={};const cs=cells(cam);
         for(const f of cam.faces)for(const c of cs)if(inPoly(f,c.p)){pres[c.key]=true;break}
         cam.present=pres;
-        const el=$('#fc'+k);if(el)el.textContent=cam.faces.length+' yüz görünüyor';
+        const el=$('#fc'+k);if(el)el.textContent=T('{n} yüz görünüyor',{n:cam.faces.length});
       }catch(e){}
     }
   }
@@ -750,15 +1005,15 @@ function updateLesson(dt,now){
       if(!st.was&&vis&&st.away!=null){const d=(now-st.away)/1000;if(d<1.5)st.tVis+=d;else if(d<60)st.ret.push(d);st.away=null}
       st.was=vis;
     }}
-  const el=$('#lessonInfo');if(el){const s=Math.round((now-LESSON.t0)/1000);el.innerHTML='<span class="live">Ders sürüyor '+Math.floor(s/60)+':'+pad2(s%60)+'</span> · görüntü kaydedilmiyor'}
+  const el=$('#lessonInfo');if(el){const s=Math.round((now-LESSON.t0)/1000);el.innerHTML='<span class="live">'+T('Ders sürüyor')+' '+Math.floor(s/60)+':'+pad2(s%60)+'</span> · '+T('görüntü kaydedilmiyor')}
 }
 $('#btnLessonStart').onclick=()=>{
-  if(!FA){alert('Yüz algılama henüz yüklenmedi. Biraz bekleyin.');return}
+  if(!FA){alert(T('Yüz algılama henüz yüklenmedi. Biraz bekleyin.'));return}
   const ok=S.planOk&&S.planOk.slice(0,10)===today();
-  if(!ok){if(confirm('Bugünkü oturma planı onaylanmadı. Veri yanlış çocuğa yazılabilir. Önce planı kontrol etmek ister misiniz?')){showTab('plan');return}}
-  calib=false;$('#btnCalib').textContent='Izgarayı ayarla';$('#btnCalib').classList.remove('good');$('#btnCalib').classList.add('ghost');
+  if(!ok){if(confirm(T('Bugünkü oturma planı onaylanmadı. Veri yanlış çocuğa yazılabilir. Önce planı kontrol etmek ister misiniz?'))){showTab('plan');return}}
+  calib=false;$('#btnCalib').textContent=T('Izgarayı ayarla');$('#btnCalib').classList.remove('good');$('#btnCalib').classList.add('ghost');
   LESSON={t0:performance.now(),start:new Date().toISOString(),plan:{...S.plan},focus:[...S.focus],st:{}};
-  $('#btnLessonStart').hidden=true;$('#btnLessonStop').hidden=false;$('#btnCalib').disabled=true;$('#lessonSummary').innerHTML='';
+  $('#btnLessonStart').hidden=true;$('#btnLessonStop').hidden=false;$('#btnCalib').disabled=true;$('#lessonSummary').innerHTML='';sonDers=null;
 };
 $('#btnLessonStop').onclick=()=>{
   if(!LESSON)return;const L=LESSON;LESSON=null;
@@ -768,24 +1023,37 @@ $('#btnLessonStop').onclick=()=>{
   const cs={id:'k'+Date.now(),start:L.start,end:new Date().toISOString(),plan:L.plan,seats};
   S.camSessions.push(cs);save();renderLessonSummary(cs);
 };
+let sonDers=null;
 function renderLessonSummary(cs){
+  sonDers=cs;
   const warns=[];
   const empty=[],extra=[];
   for(const k in cs.seats){const x=cs.seats[k];if(x.code&&x.visPct<.05)empty.push(x.code);if(!x.code&&x.visPct>.3)extra.push(seatName(k))}
-  if(empty.length)warns.push('Şu kodların sırasında ders boyunca yüz görünmedi: '+empty.join(', ')+'. Çocuk gelmedi mi, yer mi değiştirdi, yoksa ızgara kaydı mı?');
-  if(extra.length)warns.push('Planda boş olan şu sıralarda bir çocuk görünüyor: '+extra.join(', ')+'.');
+  if(empty.length)warns.push(T('Şu kodların sırasında ders boyunca yüz görünmedi: {l}. Çocuk gelmedi mi, yer mi değiştirdi, yoksa ızgara kaydı mı?',{l:empty.join(', ')}));
+  if(extra.length)warns.push(T('Planda boş olan şu sıralarda bir çocuk görünüyor: {l}.',{l:extra.join('; ')}));
   const keys=Object.keys(cs.seats).sort((a,b)=>{const p=s=>{const m=/r(\d+)c(\d+)/.exec(s);return +m[1]*100+ +m[2]};return p(a)-p(b)});
-  const opt=cur=>'<option value="">— boş —</option>'+S.pupils.map(p=>'<option'+(p===cur?' selected':'')+'>'+p+'</option>').join('');
-  $('#lessonSummary').innerHTML='<div class="card"><h3>Ders özeti · '+fmtDT(cs.start)+'</h3>'+(warns.length?warns.map(w=>'<div class="warn">'+esc(w)+'</div>').join(''):'<p class="small">Plan ile görüntü uyumlu görünüyor.</p>')+
-  '<p class="small">Plan yanlışsa aşağıdan o sıranın kodunu düzeltip "Düzeltmeyi kaydet"e basın; veri doğru çocuğa aktarılır.</p><div style="overflow-x:auto"><table><tr><th>Sıra</th><th>Kod</th><th>Yüz görünür süre</th><th class="num">Kısa ayrılma</th><th class="num">Geri dönüş (orta)</th></tr>'+
-  keys.map(k=>{const x=cs.seats[k];return '<tr><td>'+seatName(k)+(x.focus?' 🔍':'')+'</td><td><select data-seat="'+k+'">'+opt(x.code)+'</select></td><td>'+pct(x.visPct)+'</td><td class="num">'+x.awayCount+'</td><td class="num">'+fmtS(x.medReturn)+'</td></tr>'}).join('')+'</table></div><button class="btn" id="btnFix" style="margin-top:10px">Düzeltmeyi kaydet</button></div>';
+  const opt=cur=>'<option value="">'+T('— boş —')+'</option>'+S.pupils.map(p=>'<option'+(p===cur?' selected':'')+'>'+p+'</option>').join('');
+  $('#lessonSummary').innerHTML='<div class="card"><h3>'+T('Ders özeti · {t}',{t:fmtDT(cs.start)})+'</h3>'+(warns.length?warns.map(w=>'<div class="warn">'+esc(w)+'</div>').join(''):'<p class="small">'+T('Plan ile görüntü uyumlu görünüyor.')+'</p>')+
+  '<p class="small">'+T('Plan yanlışsa aşağıdan o sıranın kodunu düzeltip "Düzeltmeyi kaydet"e basın; veri doğru çocuğa aktarılır.')+'</p><div style="overflow-x:auto"><table><tr><th>'+T('Sıra')+'</th><th>'+T('Kod')+'</th><th>'+T('Yüz görünür süre')+'</th><th class="num">'+T('Kısa ayrılma')+'</th><th class="num">'+T('Geri dönüş (orta)')+'</th></tr>'+
+  keys.map(k=>{const x=cs.seats[k];return '<tr><td>'+seatName(k)+(x.focus?' 🔍':'')+'</td><td><select data-seat="'+k+'">'+opt(x.code)+'</select></td><td>'+pct(x.visPct)+'</td><td class="num">'+x.awayCount+'</td><td class="num">'+fmtS(x.medReturn)+'</td></tr>'}).join('')+'</table></div><button class="btn" id="btnFix" style="margin-top:10px">'+T('Düzeltmeyi kaydet')+'</button></div>';
   $('#btnFix').onclick=()=>{$$('#lessonSummary select').forEach(s=>{cs.seats[s.dataset.seat].code=s.value||null});save();renderLessonSummary(cs)};
 }
 
 /* ---------- birden fazla sekme ---------- */
 window.addEventListener('storage',e=>{if(e.key!==LS)return;load();refreshSampleBar();const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif')});
+/* ---------- dil değiştirme ---------- */
+function dilUygula(){
+  sabitMetin();
+  $('#btnCalib').textContent=T(calib?'Izgara tamam':'Izgarayı ayarla');
+  $('#selCamA').options[0].textContent=T('— seçin —');$('#selCamB').options[0].textContent=T('— kullanma —');
+  if(sonMesaj)camMsg(...sonMesaj);
+  for(const k of ['A','B']){const e=document.getElementById('ct'+k);if(e)e.textContent=camBaslik(k)}
+  if(sonDers)renderLessonSummary(sonDers);
+  const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif');
+}
+$('#selDil').onchange=e=>{DIL=e.target.value;try{localStorage.setItem(LS_DIL,DIL)}catch(x){}const u=new URL(location.href);if(u.searchParams.has('dil')){u.searchParams.delete('dil');history.replaceState(null,'',u)}dilUygula()};
 /* ---------- başlangıç ---------- */
-renderClass();
+dilUygula();
 
 /* ---------- yakın izleme ---------- */
 const FOFF=document.createElement('canvas');FOFF.width=FOFF.height=320;const FOFFX=FOFF.getContext('2d');
@@ -796,11 +1064,11 @@ function camFor(code,k){const pref=S.focusCam[code]||'auto',c=camsFor(k);return 
 function renderFocusPanel(){
   const el=$('#focusPanel');if(!el)return;
   const list=S.focus.filter(c=>S.pupils.includes(c));
-  if(!list.length||(!CAM.A&&!CAM.B)){el.innerHTML=list.length?'<div class="card"><h3>🔍 Yakın izleme</h3><p class="small">Yakın izlenecek öğrenciler: '+list.join(', ')+'. Görüntü için kameraları açın.</p></div>':'';return}
-  el.innerHTML='<div class="card"><h3>🔍 Yakın izleme</h3><p class="small">Seçtiğiniz öğrencilerin sırası büyütülerek ayrıca izlenir. Büyütülmüş görüntüde yüz algılama daha iyi çalışır. Görüntü kaydedilmez.</p><div class="fgrid">'+
+  if(!list.length||(!CAM.A&&!CAM.B)){el.innerHTML=list.length?'<div class="card"><h3>'+T('🔍 Yakın izleme')+'</h3><p class="small">'+T('Yakın izlenecek öğrenciler: {l}. Görüntü için kameraları açın.',{l:list.join(', ')})+'</p></div>':'';return}
+  el.innerHTML='<div class="card"><h3>'+T('🔍 Yakın izleme')+'</h3><p class="small">'+T('Seçtiğiniz öğrencilerin sırası büyütülerek ayrıca izlenir. Büyütülmüş görüntüde yüz algılama daha iyi çalışır. Görüntü kaydedilmez.')+'</p><div class="fgrid">'+
   list.map(code=>{const k=seatOf(code),cs=k?camsFor(k):[];const pref=S.focusCam[code]||'auto';
-    return '<div class="fcard"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b>'+code+'</b><select data-fc="'+code+'" style="padding:4px 6px;font-size:14px"><option value="auto"'+(pref==='auto'?' selected':'')+'>Otomatik</option>'+['A','B'].map(c=>'<option value="'+c+'"'+(pref===c?' selected':'')+(cs.includes(c)?'':' disabled')+'>Kamera '+c+(cs.includes(c)?'':' (bu sırayı görmüyor)')+'</option>').join('')+'</select></div>'+
-    '<canvas id="fcv_'+code+'" width="320" height="320"></canvas><div class="small" id="fst_'+code+'">'+(k?esc(seatName(k)):'Bu kodun bugün sırası yok (oturma planı).')+(k&&!cs.length?' · Hiçbir kamera bu sırayı görmüyor; "Gördüğü sıralar" ayarını kontrol edin.':'')+'</div></div>'}).join('')+'</div></div>';
+    return '<div class="fcard"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px"><b>'+code+'</b><select data-fc="'+code+'" style="padding:4px 6px;font-size:14px"><option value="auto"'+(pref==='auto'?' selected':'')+'>'+T('Otomatik')+'</option>'+['A','B'].map(c=>'<option value="'+c+'"'+(pref===c?' selected':'')+(cs.includes(c)?'':' disabled')+'>'+T('Kamera {k}',{k:c})+(cs.includes(c)?'':' '+T('(bu sırayı görmüyor)'))+'</option>').join('')+'</select></div>'+
+    '<canvas id="fcv_'+code+'" width="320" height="320"></canvas><div class="small" id="fst_'+code+'">'+(k?esc(seatName(k)):T('Bu kodun bugün sırası yok (oturma planı).'))+(k&&!cs.length?' · '+T('Hiçbir kamera bu sırayı görmüyor; "Gördüğü sıralar" ayarını kontrol edin.'):'')+'</div></div>'}).join('')+'</div></div>';
   $$('#focusPanel select[data-fc]').forEach(s=>s.onchange=()=>{S.focusCam[s.dataset.fc]=s.value;save()});
 }
 async function focusStep(){
@@ -824,7 +1092,7 @@ async function focusStep(){
     g.beginPath();poly.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.lineWidth=3;g.strokeStyle='#8e6bff';g.stroke();
     if(vis){g.fillStyle='rgba(46,160,90,.25)';g.fill()}
     g.fillStyle='#ffcf3a';for(const p of pts){g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}
-    const st=document.getElementById('fst_'+code);if(st)st.innerHTML=esc(seatName(k))+' · Kamera '+ck+' · '+(vis?'<b style="color:var(--good)">yüz görünüyor</b>':'<b style="color:var(--mute)">yüz görünmüyor</b>');
+    const st=document.getElementById('fst_'+code);if(st)st.innerHTML=esc(seatName(k))+' · '+T('Kamera {k}',{k:ck})+' · '+(vis?'<b style="color:var(--good)">'+T('yüz görünüyor')+'</b>':'<b style="color:var(--mute)">'+T('yüz görünmüyor')+'</b>');
   }
 }
 
