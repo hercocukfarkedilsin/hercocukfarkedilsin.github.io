@@ -220,7 +220,7 @@ body.pcodes #t-sinif .card{display:none!important}
 <section id="t-gorev" hidden>
 <div class="card">
 <h2 data-t>Tablet görevi</h2>
-<p data-t>En fazla 20 soru: her görev türünden 5'er soru. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca "kaydedildi" işareti görünür.</p>
+<p data-t>En fazla 17 soru: her görev türünden 5'er soru; matematikte ayrıca 2 kısa büyüklük sorusu. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca "kaydedildi" işareti görünür.</p>
 <div id="dersKutu" hidden>
 <h3>Dersi seçin</h3>
 <div class="codes" id="dersler"></div>
@@ -296,6 +296,23 @@ const pct=x=>x==null?'–':x.toLocaleString(DILLER[DIL],{style:'percent',maximum
 const DILLER={"tr": "tr-TR", "fi": "fi-FI", "en": "en-GB", "de": "de-DE", "fr": "fr-FR", "es": "es-ES", "ru": "ru-RU", "it": "it-IT", "el": "el-GR"};
 const DIL_SIRA=Object.keys(DILLER);
 const SOZLUK={
+"Sapma okuma görevlerinde toplanıyor.":["Poikkeama keskittyy lukemisen tehtäviin.","The change is concentrated in the reading tasks.","Die Abweichung zeigt sich vor allem in den Leseaufgaben.","L'écart se concentre sur les tâches de lecture.","El cambio se concentra en las tareas de lectura.","Отклонение сосредоточено в заданиях на чтение.","Lo scostamento si concentra nelle attività di lettura.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες ανάγνωσης."],
+"Sapma yazma görevlerinde toplanıyor. Çocuğun defterine de bakın.":["Poikkeama keskittyy kirjoittamisen tehtäviin. Katso myös lapsen vihkoa.","The change is concentrated in the writing tasks. Look at the child's notebook too.","Die Abweichung zeigt sich vor allem in den Schreibaufgaben. Sehen Sie sich auch das Heft des Kindes an.","L'écart se concentre sur les tâches d'écriture. Regardez aussi son cahier.","El cambio se concentra en las tareas de escritura. Mire también el cuaderno del niño.","Отклонение сосредоточено в заданиях на письмо. Посмотрите и тетрадь ребёнка.","Lo scostamento si concentra nelle attività di scrittura. Guardi anche il quaderno del bambino.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες γραφής. Δείτε και το τετράδιο του παιδιού."],
+"Sapma okuma ve yazma görevlerinde toplanıyor.":["Poikkeama keskittyy lukemisen ja kirjoittamisen tehtäviin.","The change is concentrated in the reading and writing tasks.","Die Abweichung zeigt sich vor allem in den Lese- und Schreibaufgaben.","L'écart se concentre sur les tâches de lecture et d'écriture.","El cambio se concentra en las tareas de lectura y escritura.","Отклонение сосредоточено в заданиях на чтение и письмо.","Lo scostamento si concentra nelle attività di lettura e scrittura.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες ανάγνωσης και γραφής."],
+"Sapma fen sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.":["Poikkeama on luonnontieteiden kysymyksissä. Syynä voi olla aukko aiheen osaamisessa tai poissaolo. Nämä kysymykset vaativat myös lukemista.","The change is in the science questions. A gap in the topic or absence may be the reason. These questions also require reading.","Die Abweichung zeigt sich in den naturwissenschaftlichen Fragen. Grund können Lücken im Thema oder Fehlzeiten sein. Diese Fragen erfordern auch Lesen.","L'écart concerne les questions de sciences. Une lacune sur le sujet ou une absence est possible. Ces questions demandent aussi de lire.","El cambio está en las preguntas de ciencias. Puede deberse a lagunas en el tema o a ausencias. Estas preguntas también exigen leer.","Отклонение наблюдается в вопросах по естествознанию. Причиной могут быть пробелы в теме или пропуски. Эти вопросы требуют и чтения.","Lo scostamento riguarda le domande di scienze. Può dipendere da lacune sull'argomento o da assenze. Queste domande richiedono anche di leggere.","Η απόκλιση είναι στις ερωτήσεις φυσικών επιστημών. Μπορεί να οφείλεται σε κενά στο θέμα ή σε απουσίες. Οι ερωτήσεις αυτές απαιτούν και ανάγνωση."],
+"Sapma sosyal bilgiler sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.":["Poikkeama on yhteiskuntaopin kysymyksissä. Syynä voi olla aukko aiheen osaamisessa tai poissaolo. Nämä kysymykset vaativat myös lukemista.","The change is in the social studies questions. A gap in the topic or absence may be the reason. These questions also require reading.","Die Abweichung zeigt sich in den Fragen zur Gesellschaftskunde. Grund können Lücken im Thema oder Fehlzeiten sein. Diese Fragen erfordern auch Lesen.","L'écart concerne les questions de sciences sociales. Une lacune sur le sujet ou une absence est possible. Ces questions demandent aussi de lire.","El cambio está en las preguntas de ciencias sociales. Puede deberse a lagunas en el tema o a ausencias. Estas preguntas también exigen leer.","Отклонение наблюдается в вопросах по обществознанию. Причиной могут быть пробелы в теме или пропуски. Эти вопросы требуют и чтения.","Lo scostamento riguarda le domande di studi sociali. Può dipendere da lacune sull'argomento o da assenze. Queste domande richiedono anche di leggere.","Η απόκλιση είναι στις ερωτήσεις κοινωνικών σπουδών. Μπορεί να οφείλεται σε κενά στο θέμα ή σε απουσίες. Οι ερωτήσεις αυτές απαιτούν και ανάγνωση."],
+"Sapma matematik görevlerinde toplanıyor.":["Poikkeama keskittyy matematiikan tehtäviin.","The change is concentrated in the maths tasks.","Die Abweichung zeigt sich vor allem in den Matheaufgaben.","L'écart se concentre sur les tâches de mathématiques.","El cambio se concentra en las tareas de matemáticas.","Отклонение сосредоточено в заданиях по математике.","Lo scostamento si concentra nelle attività di matematica.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες μαθηματικών."],
+"Öteki derslerde kalıcı bir değişiklik yok.":["Muissa aineissa ei ole pysyvää muutosta.","There is no lasting change in the other subjects.","In den anderen Fächern gibt es keine anhaltende Veränderung.","Pas de changement durable dans les autres matières.","En las otras materias no hay un cambio persistente.","По другим предметам устойчивых изменений нет.","Nelle altre materie non c'è un cambiamento stabile.","Στα άλλα μαθήματα δεν υπάρχει σταθερή αλλαγή."],
+"Sapma birden fazla derste görülüyor. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.":["Poikkeamaa näkyy useammassa kuin yhdessä aineessa. Syy voi olla yleinen (väsymys, uni, sairaus, pitkä poissaolo). Harkitse ensin näitä syitä.","The change appears in more than one subject. There may be a general reason (tiredness, sleep, illness, long absence). Consider these first.","Die Abweichung zeigt sich in mehr als einem Fach. Es kann einen allgemeinen Grund geben (Müdigkeit, Schlaf, Krankheit, lange Fehlzeit). Bedenken Sie zuerst diese Gründe.","L'écart apparaît dans plus d'une matière. Une cause générale est possible (fatigue, sommeil, maladie, longue absence). Pensez d'abord à ces causes.","El cambio aparece en más de una materia. Puede haber una causa general (cansancio, sueño, enfermedad, ausencia prolongada). Piense primero en estas causas.","Отклонение наблюдается более чем по одному предмету. Возможна общая причина (усталость, сон, болезнь, долгое отсутствие). Сначала подумайте об этих причинах.","Lo scostamento appare in più di una materia. Può esserci una causa generale (stanchezza, sonno, malattia, lunga assenza). Consideri prima queste cause.","Η απόκλιση εμφανίζεται σε περισσότερα από ένα μαθήματα. Μπορεί να υπάρχει γενική αιτία (κούραση, ύπνος, ασθένεια, μακρά απουσία). Σκεφτείτε πρώτα αυτές τις αιτίες."],
+"Sosyal bilgiler":["Yhteiskuntaoppi","Social studies","Gesellschaftskunde","Sciences sociales","Ciencias sociales","Обществознание","Studi sociali","Κοινωνικές σπουδές"],
+"Sosyal 1 · Kimlik":["Yhteisk. 1 · Henkilöllisyys","Social 1 · Identity","Gesell. 1 · Identität","Société 1 · Identité","Sociales 1 · Identidad","Общество 1 · Личность","Società 1 · Identità","Κοινωνία 1 · Ταυτότητα"],
+"Sosyal 2 · Kültür":["Yhteisk. 2 · Kulttuuri","Social 2 · Culture","Gesell. 2 · Kultur","Société 2 · Culture","Sociales 2 · Cultura","Общество 2 · Культура","Società 2 · Cultura","Κοινωνία 2 · Πολιτισμός"],
+"Sosyal 3 · Yerler":["Yhteisk. 3 · Paikat","Social 3 · Places","Gesell. 3 · Orte","Société 3 · Lieux","Sociales 3 · Lugares","Общество 3 · Места","Società 3 · Luoghi","Κοινωνία 3 · Τόποι"],
+"Sosyal 4 · Teknoloji":["Yhteisk. 4 · Teknologia","Social 4 · Technology","Gesell. 4 · Technik","Société 4 · Technologie","Sociales 4 · Tecnología","Общество 4 · Технологии","Società 4 · Tecnologia","Κοινωνία 4 · Τεχνολογία"],
+"Sosyal 5 · Üretim":["Yhteisk. 5 · Tuotanto","Social 5 · Production","Gesell. 5 · Produktion","Société 5 · Production","Sociales 5 · Producción","Общество 5 · Производство","Società 5 · Produzione","Κοινωνία 5 · Παραγωγή"],
+"Sosyal 6 · Haklar":["Yhteisk. 6 · Oikeudet","Social 6 · Rights","Gesell. 6 · Rechte","Société 6 · Droits","Sociales 6 · Derechos","Общество 6 · Права","Società 6 · Diritti","Κοινωνία 6 · Δικαιώματα"],
+"Sosyal 7 · Ülkeler":["Yhteisk. 7 · Maat","Social 7 · Countries","Gesell. 7 · Länder","Société 7 · Pays","Sociales 7 · Países","Общество 7 · Страны","Società 7 · Paesi","Κοινωνία 7 · Χώρες"],
+"En fazla 17 soru: her görev türünden 5'er soru; matematikte ayrıca 2 kısa büyüklük sorusu. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca \"kaydedildi\" işareti görünür.":["Enintään 17 kysymystä: 5 kysymystä kustakin tehtävätyypistä; matematiikassa lisäksi 2 lyhyttä kokokysymystä. Jokaisesta kysymyksestä tallennetaan vastauksen oikeellisuus ja vastausaika. Lapselle ei kerrota, menikö vastaus oikein vai väärin; näkyviin tulee vain merkki ”tallennettu”.","Up to 17 questions: 5 from each task type; maths also has 2 short size questions. For each question the app records whether the answer is correct and how long it took. The child is not told right or wrong; only the “saved” sign appears.","Höchstens 17 Fragen: je 5 Fragen pro Aufgabentyp; in Mathematik zusätzlich 2 kurze Größenfragen. Bei jeder Frage wird gespeichert, ob die Antwort richtig ist und wie lange sie gedauert hat. Dem Kind wird nicht gesagt, ob es richtig oder falsch war; es erscheint nur das Zeichen „gespeichert“.","17 questions au maximum : 5 par type de tâche ; en mathématiques, 2 courtes questions de taille en plus. Pour chaque question, l'application enregistre si la réponse est juste et le temps de réponse. On ne dit pas à l'enfant si c'est juste ou faux ; seul le signe « enregistré » apparaît.","Como máximo 17 preguntas: 5 de cada tipo de tarea; en matemáticas, además, 2 preguntas breves de tamaño. En cada pregunta se guarda si la respuesta es correcta y el tiempo de respuesta. Al niño no se le dice si ha acertado o no; solo aparece la señal «guardado».","Не более 17 вопросов: по 5 на каждый вид заданий; в математике ещё 2 коротких вопроса о размере. Для каждого вопроса сохраняются правильность ответа и время ответа. Ребёнку не сообщают, верно или неверно он ответил; появляется только знак «сохранено».","Al massimo 17 domande: 5 per ogni tipo di attività; in matematica anche 2 brevi domande sulla grandezza. Per ogni domanda si registrano la correttezza della risposta e il tempo impiegato. Al bambino non si dice se è giusto o sbagliato; appare solo il segno «registrato».","Έως 17 ερωτήσεις: 5 από κάθε είδος δραστηριότητας· στα μαθηματικά και 2 σύντομες ερωτήσεις μεγέθους. Σε κάθε ερώτηση καταγράφεται αν η απάντηση είναι σωστή και ο χρόνος απάντησης. Στο παιδί δεν λέμε αν απάντησε σωστά ή λάθος· εμφανίζεται μόνο η ένδειξη «καταγράφηκε»."],
 "Tarayıcı kamerayı engelledi. Adres çubuğunun solundaki kamera ya da kilit simgesine basıp kameraya izin verin, sonra \"Kameraları aç\"a yeniden basın.":["Selain esti kameran. Napsauta osoiterivin vasemmalla puolella olevaa kamera- tai lukkokuvaketta, salli kamera ja paina uudelleen ”Avaa kamerat”.","The browser blocked the camera. Click the camera or lock icon at the left of the address bar, allow the camera, then press “Turn on cameras” again.","Der Browser hat die Kamera blockiert. Klicken Sie links in der Adressleiste auf das Kamera- oder Schlosssymbol, erlauben Sie die Kamera und drücken Sie erneut „Kameras einschalten“.","Le navigateur a bloqué la caméra. Cliquez sur l'icône de caméra ou de cadenas à gauche de la barre d'adresse, autorisez la caméra, puis appuyez de nouveau sur « Allumer les caméras ».","El navegador bloqueó la cámara. Pulse el icono de la cámara o del candado a la izquierda de la barra de direcciones, permita la cámara y pulse otra vez «Encender las cámaras».","Браузер заблокировал камеру. Нажмите на значок камеры или замка слева в адресной строке, разрешите доступ к камере и снова нажмите «Включить камеры».","Il browser ha bloccato la telecamera. Clicchi sull'icona della telecamera o del lucchetto a sinistra nella barra degli indirizzi, consenta la telecamera e prema di nuovo «Accendi le telecamere».","Το πρόγραμμα περιήγησης απέκλεισε την κάμερα. Πατήστε το εικονίδιο της κάμερας ή του λουκέτου αριστερά στη γραμμή διευθύνσεων, επιτρέψτε την κάμερα και πατήστε ξανά «Άνοιγμα καμερών»."],
 "Kamera {k} başka bir yerde açık olabilir. Diğer tarayıcıları, görüntülü görüşme programlarını ve bu uygulamanın öbür sekmelerini kapatıp yeniden deneyin.":["Kamera {k} voi olla käytössä muualla. Sulje muut selaimet, videopuheluohjelmat ja tämän sovelluksen muut välilehdet ja yritä uudelleen.","Camera {k} may be in use elsewhere. Close other browsers, video call programs and other tabs of this app, then try again.","Kamera {k} wird möglicherweise anderswo verwendet. Schließen Sie andere Browser, Videoanruf-Programme und weitere Tabs dieser App und versuchen Sie es erneut.","La caméra {k} est peut-être utilisée ailleurs. Fermez les autres navigateurs, les programmes d'appel vidéo et les autres onglets de cette application, puis réessayez.","Es posible que la cámara {k} esté en uso en otro lugar. Cierre otros navegadores, programas de videollamada y otras pestañas de esta aplicación e inténtelo de nuevo.","Возможно, камера {k} используется в другом месте. Закройте другие браузеры, программы видеосвязи и другие вкладки этого приложения и попробуйте снова.","La telecamera {k} potrebbe essere in uso altrove. Chiuda gli altri browser, i programmi di videochiamata e le altre schede di questa applicazione, poi riprovi.","Η κάμερα {k} ίσως χρησιμοποιείται αλλού. Κλείστε άλλα προγράμματα περιήγησης, προγράμματα βιντεοκλήσης και άλλες καρτέλες αυτής της εφαρμογής και δοκιμάστε ξανά."],
 "Kamera bulunamadı. USB kameranın kablosunu ve dizüstü bilgisayarın kamera düğmesini ya da kapağını kontrol edin.":["Kameraa ei löytynyt. Tarkista USB-kameran johto sekä kannettavan tietokoneen kamerapainike tai -suojus.","No camera was found. Check the USB camera's cable and the laptop's camera switch or cover.","Keine Kamera gefunden. Prüfen Sie das Kabel der USB-Kamera und den Kameraschalter oder die Abdeckung am Laptop.","Aucune caméra trouvée. Vérifiez le câble de la caméra USB et l'interrupteur ou le cache de la caméra de l'ordinateur portable.","No se encontró ninguna cámara. Compruebe el cable de la cámara USB y el botón o la tapa de la cámara del portátil.","Камера не найдена. Проверьте кабель USB-камеры и кнопку или шторку камеры на ноутбуке.","Nessuna telecamera trovata. Controlli il cavo della telecamera USB e il pulsante o la copertura della telecamera del portatile.","Δεν βρέθηκε κάμερα. Ελέγξτε το καλώδιο της κάμερας USB και τον διακόπτη ή το κάλυμμα της κάμερας του φορητού υπολογιστή."],
@@ -305,7 +322,6 @@ const SOZLUK={
 "Okuma":["Lukeminen","Reading","Lesen","Lecture","Lectura","Чтение","Lettura","Ανάγνωση"],
 "Yazma":["Kirjoittaminen","Writing","Schreiben","Écriture","Escritura","Письмо","Scrittura","Γραφή"],
 "Fen bilimleri":["Luonnontieteet","Science","Naturwissenschaften","Sciences","Ciencias","Естествознание","Scienze","Φυσικές επιστήμες"],
-"Kontrol":["Kontrolli","Control","Kontrolle","Contrôle","Control","Контроль","Controllo","Έλεγχος"],
 "Gerçek kelimeyi bulma":["Oikean sanan tunnistaminen","Spotting real words","Echte Wörter erkennen","Reconnaître les vrais mots","Reconocer palabras reales","Узнавание настоящих слов","Riconoscere parole vere","Αναγνώριση πραγματικών λέξεων"],
 "Hece sayma":["Tavujen laskeminen","Counting syllables","Silben zählen","Compter les syllabes","Contar sílabas","Счёт слогов","Contare le sillabe","Μέτρηση συλλαβών"],
 "Cümle okuma":["Lauseiden lukeminen","Reading sentences","Sätze lesen","Lire des phrases","Leer frases","Чтение предложений","Leggere frasi","Ανάγνωση προτάσεων"],
@@ -320,10 +336,6 @@ const SOZLUK={
 "Fen 5 · Işık ve ses":["Luonnontieteet 5 · Valo ja ääni","Science 5 · Light and sound","Naturw. 5 · Licht und Schall","Sciences 5 · Lumière et son","Ciencias 5 · Luz y sonido","Естествознание 5 · Свет и звук","Scienze 5 · Luce e suono","Φυσικές επ. 5 · Φως και ήχος"],
 "Fen 6 · Çevre":["Luonnontieteet 6 · Ympäristö","Science 6 · Environment","Naturw. 6 · Umwelt","Sciences 6 · Environnement","Ciencias 6 · Medio ambiente","Естествознание 6 · Окружающая среда","Scienze 6 · Ambiente","Φυσικές επ. 6 · Περιβάλλον"],
 "Fen 7 · Elektrik":["Luonnontieteet 7 · Sähkö","Science 7 · Electricity","Naturw. 7 · Strom","Sciences 7 · Électricité","Ciencias 7 · Electricidad","Естествознание 7 · Электричество","Scienze 7 · Elettricità","Φυσικές επ. 7 · Ηλεκτρισμός"],
-"Sapma okuma görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.":["Poikkeama keskittyy lukemisen tehtäviin; kontrollitehtävä on omalla tasolla.","The change is concentrated in the reading tasks; the control task is at the child's own level.","Die Abweichung zeigt sich vor allem in den Leseaufgaben; die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart se concentre sur les tâches de lecture ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio se concentra en las tareas de lectura; la tarea de control está en su nivel habitual.","Отклонение сосредоточено в заданиях на чтение; контрольное задание на обычном для ребёнка уровне.","Lo scostamento si concentra nelle attività di lettura; l'attività di controllo è al livello abituale del bambino.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες ανάγνωσης· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
-"Sapma yazma görevlerinde toplanıyor; kontrol görevi kendi düzeyinde. Çocuğun defterine de bakın.":["Poikkeama keskittyy kirjoittamisen tehtäviin; kontrollitehtävä on omalla tasolla. Katso myös lapsen vihkoa.","The change is concentrated in the writing tasks; the control task is at the child's own level. Look at the child's notebook too.","Die Abweichung zeigt sich vor allem in den Schreibaufgaben; die Kontrollaufgabe liegt auf dem eigenen Niveau. Sehen Sie sich auch das Heft des Kindes an.","L'écart se concentre sur les tâches d'écriture ; la tâche de contrôle est au niveau habituel de l'enfant. Regardez aussi son cahier.","El cambio se concentra en las tareas de escritura; la tarea de control está en su nivel habitual. Mire también el cuaderno del niño.","Отклонение сосредоточено в заданиях на письмо; контрольное задание на обычном для ребёнка уровне. Посмотрите и тетрадь ребёнка.","Lo scostamento si concentra nelle attività di scrittura; l'attività di controllo è al livello abituale del bambino. Guardi anche il quaderno del bambino.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες γραφής· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού. Δείτε και το τετράδιο του παιδιού."],
-"Sapma okuma ve yazma görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.":["Poikkeama keskittyy lukemisen ja kirjoittamisen tehtäviin; kontrollitehtävä on omalla tasolla.","The change is concentrated in the reading and writing tasks; the control task is at the child's own level.","Die Abweichung zeigt sich vor allem in den Lese- und Schreibaufgaben; die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart se concentre sur les tâches de lecture et d'écriture ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio se concentra en las tareas de lectura y escritura; la tarea de control está en su nivel habitual.","Отклонение сосредоточено в заданиях на чтение и письмо; контрольное задание на обычном для ребёнка уровне.","Lo scostamento si concentra nelle attività di lettura e scrittura; l'attività di controllo è al livello abituale del bambino.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες ανάγνωσης και γραφής· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
-"Sapma fen sorularında; kontrol görevi kendi düzeyinde. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.":["Poikkeama on luonnontieteiden kysymyksissä; kontrollitehtävä on omalla tasolla. Syynä voi olla aukko aiheen osaamisessa tai poissaolo. Nämä kysymykset vaativat myös lukemista.","The change is in the science questions; the control task is at the child's own level. A gap in the topic or absence may be the reason. These questions also require reading.","Die Abweichung zeigt sich in den naturwissenschaftlichen Fragen; die Kontrollaufgabe liegt auf dem eigenen Niveau. Grund können Lücken im Thema oder Fehlzeiten sein. Diese Fragen erfordern auch Lesen.","L'écart concerne les questions de sciences ; la tâche de contrôle est au niveau habituel de l'enfant. Une lacune sur le sujet ou une absence est possible. Ces questions demandent aussi de lire.","El cambio está en las preguntas de ciencias; la tarea de control está en su nivel habitual. Puede deberse a lagunas en el tema o a ausencias. Estas preguntas también exigen leer.","Отклонение наблюдается в вопросах по естествознанию; контрольное задание на обычном для ребёнка уровне. Причиной могут быть пробелы в теме или пропуски. Эти вопросы требуют и чтения.","Lo scostamento riguarda le domande di scienze; l'attività di controllo è al livello abituale del bambino. Può dipendere da lacune sull'argomento o da assenze. Queste domande richiedono anche di leggere.","Η απόκλιση είναι στις ερωτήσεις φυσικών επιστημών· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού. Μπορεί να οφείλεται σε κενά στο θέμα ή σε απουσίες. Οι ερωτήσεις αυτές απαιτούν και ανάγνωση."],
 "saniye · bir kelimeyi yazma süresinin orta değeri":["sekuntia · yhden sanan kirjoitusajan mediaani","seconds · median time to write one word","Sekunden · Median der Schreibzeit pro Wort","secondes · temps médian pour écrire un mot","segundos · mediana del tiempo para escribir una palabra","секунды · медиана времени написания слова","secondi · tempo mediano per scrivere una parola","δευτερόλεπτα · διάμεσος χρόνος γραφής μίας λέξης"],
 "kalem havada: {p} (son oturum)":["kynä ilmassa: {p} (viimeisin kerta)","pen in the air: {p} (last session)","Stift in der Luft: {p} (letzte Sitzung)","stylo en l'air : {p} (dernière séance)","lápiz en el aire: {p} (última sesión)","перо в воздухе: {p} (последний сеанс)","penna in aria: {p} (ultima sessione)","μολύβι στον αέρα: {p} (τελευταία συνεδρία)"],
 "Uygulama – Her Çocuk Fark Edilsin":["Sovellus – Every Child Noticed","App – Every Child Noticed","App – Every Child Noticed","Application – Every Child Noticed","Aplicación – Every Child Noticed","Приложение – Every Child Noticed","Applicazione – Every Child Noticed","Εφαρμογή – Every Child Noticed"],
@@ -412,7 +424,6 @@ const SOZLUK={
 "İki kelime aynı mı?":["Ovatko sanat samat?","Are the two words the same?","Sind die zwei Wörter gleich?","Les deux mots sont-ils pareils ?","¿Son iguales las dos palabras?","Эти два слова одинаковые?","Le due parole sono uguali?","Είναι ίδιες οι δύο λέξεις;"],
 "Aynı":["Samat","Same","Gleich","Pareils","Iguales","Да","Uguali","Ίδιες"],
 "Farklı":["Eri sanat","Different","Anders","Différents","Distintas","Нет","Diverse","Διαφορετικές"],
-"En fazla 20 soru: her görev türünden 5'er soru. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Çocuğa doğru ya da yanlış söylenmez; yalnızca \"kaydedildi\" işareti görünür.":["20 kysymystä, noin 2 minuuttia: 5 kysymystä neljästä tehtävätyypistä. Jokaisesta kysymyksestä tallennetaan vastauksen oikeellisuus ja vastausaika. Lapselle ei kerrota, menikö vastaus oikein vai väärin; näkyviin tulee vain merkki ”tallennettu”.","20 questions, about 2 minutes: 5 questions from each of 4 task types. For each question the app records whether the answer is correct and how long it took. The child is not told right or wrong; only the “saved” sign appears.","20 Fragen, etwa 2 Minuten: je 5 Fragen aus 4 Aufgabentypen. Bei jeder Frage wird gespeichert, ob die Antwort richtig ist und wie lange sie gedauert hat. Dem Kind wird nicht gesagt, ob es richtig oder falsch war; es erscheint nur das Zeichen „gespeichert“.","20 questions en 2 minutes environ : 5 questions pour chacun des 4 types de tâche. Pour chaque question, l'application enregistre si la réponse est juste et le temps de réponse. On ne dit pas à l'enfant si c'est juste ou faux ; seul le signe « enregistré » apparaît.","20 preguntas en unos 2 minutos: 5 preguntas de cada uno de los 4 tipos de tarea. En cada pregunta se guarda si la respuesta es correcta y el tiempo de respuesta. Al niño no se le dice si ha acertado o no; solo aparece la señal «guardado».","20 вопросов примерно на 2 минуты: по 5 вопросов из 4 видов заданий. Для каждого вопроса сохраняются правильность ответа и время ответа. Ребёнку не сообщают, верно или неверно он ответил; появляется только знак «сохранено».","20 domande in circa 2 minuti: 5 domande per ciascuno dei 4 tipi di attività. Per ogni domanda si registrano la correttezza della risposta e il tempo impiegato. Al bambino non si dice se è giusto o sbagliato; appare solo il segno «registrato».","20 ερωτήσεις, περίπου 2 λεπτά: 5 ερωτήσεις από καθένα από τα 4 είδη δραστηριότητας. Σε κάθε ερώτηση καταγράφεται αν η απάντηση είναι σωστή και ο χρόνος απάντησης. Στο παιδί δεν λέμε αν απάντησε σωστά ή λάθος· εμφανίζεται μόνο η ένδειξη «καταγράφηκε»."],
 "Kodu seçin":["Valitse koodi","Choose the code","Code wählen","Choisissez le code","Elija el código","Выберите код","Scelga il codice","Επιλέξτε κωδικό"],
 "Görevi başlat":["Aloita tehtävä","Start task","Aufgabe starten","Commencer la tâche","Empezar la tarea","Начать задание","Avvia l'attività","Έναρξη δραστηριότητας"],
 "Önce sınıfı oluşturun.":["Luo ensin luokka.","Create the class first.","Legen Sie zuerst die Klasse an.","Créez d'abord la classe.","Primero cree la clase.","Сначала создайте класс.","Prima crei la classe.","Δημιουργήστε πρώτα την τάξη."],
@@ -434,7 +445,6 @@ const SOZLUK={
 "Kendi düzeyinde":["Omalla tasollaan","At own usual level","Auf dem eigenen Niveau","À son niveau habituel","En su nivel habitual","На своём обычном уровне","Al proprio livello abituale","Στο συνηθισμένο επίπεδό του"],
 "Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.":["Myös kontrollitehtävä hidastui. Syy voi olla yleinen (väsymys, uni, sairaus, pitkä poissaolo). Harkitse ensin näitä syitä.","The control task also became slower. There may be a general reason (tiredness, sleep, illness, long absence). Consider these first.","Auch die Kontrollaufgabe wurde langsamer. Es kann einen allgemeinen Grund geben (Müdigkeit, Schlaf, Krankheit, langes Fehlen). Denken Sie zuerst an diese Gründe.","La tâche de contrôle a ralenti elle aussi. La cause peut être générale (fatigue, sommeil, maladie, longue absence). Pensez d'abord à ces causes.","La tarea de control también se ha vuelto más lenta. Puede haber una causa general (cansancio, sueño, enfermedad, ausencia larga). Piense primero en estas causas.","Контрольное задание тоже выполняется медленнее. Причина может быть общей (усталость, сон, болезнь, долгое отсутствие). Сначала подумайте об этих причинах.","Anche l'attività di controllo è rallentata. Può esserci una causa generale (stanchezza, sonno, malattia, assenza prolungata). Consideri prima queste cause.","Και η δραστηριότητα ελέγχου έγινε πιο αργή. Μπορεί να υπάρχει γενική αιτία (κούραση, ύπνος, ασθένεια, μεγάλη απουσία). Σκεφτείτε πρώτα αυτές τις αιτίες."],
 "Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.":["Poikkeama keskittyy matematiikan tehtäviin; kontrollitehtävä on omalla tasolla.","The change is concentrated in the maths tasks; the control task is at the child's own level.","Die Abweichung zeigt sich vor allem in den Matheaufgaben; die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart se concentre sur les tâches de mathématiques ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio se concentra en las tareas de matemáticas; la tarea de control está en su nivel habitual.","Отклонение сосредоточено в заданиях по математике; контрольное задание на обычном для ребёнка уровне.","Lo scostamento si concentra nelle attività di matematica; l'attività di controllo è al livello abituale del bambino.","Η απόκλιση συγκεντρώνεται στις δραστηριότητες μαθηματικών· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
-"Sapma birden fazla alanda; kontrol görevi kendi düzeyinde.":["Poikkeamaa on useammalla kuin yhdellä alueella; kontrollitehtävä on omalla tasolla.","The change appears in more than one area; the control task is at the child's own level.","Die Abweichung zeigt sich in mehr als einem Bereich; die Kontrollaufgabe liegt auf dem eigenen Niveau.","L'écart touche plus d'un domaine ; la tâche de contrôle est au niveau habituel de l'enfant.","El cambio aparece en más de un área; la tarea de control está en su nivel habitual.","Отклонение наблюдается более чем в одной области; контрольное задание на обычном для ребёнка уровне.","Lo scostamento riguarda più di un'area; l'attività di controllo è al livello abituale del bambino.","Η απόκλιση εμφανίζεται σε περισσότερους από έναν τομείς· η δραστηριότητα ελέγχου είναι στο συνηθισμένο επίπεδο του παιδιού."],
 "Son oturumlarda iki olağandışı sonuç var. Henüz kalıcı değil; gözleme devam.":["Viime kerroilla on kaksi poikkeavaa tulosta. Muutos ei ole vielä pysyvä; seurantaa jatketaan.","There are two unusual results in recent sessions. Not persistent yet; keep observing.","In den letzten Sitzungen gab es zwei ungewöhnliche Ergebnisse. Noch nicht dauerhaft; weiter beobachten.","Deux résultats inhabituels lors des dernières séances. Ce n'est pas encore durable ; poursuivre l'observation.","Hay dos resultados inusuales en las últimas sesiones. Aún no es persistente; seguir observando.","В последних сеансах два необычных результата. Пока это не устойчиво; продолжайте наблюдение.","Nelle ultime sessioni ci sono due risultati insoliti. Non è ancora persistente; continuare a osservare.","Υπάρχουν δύο ασυνήθιστα αποτελέσματα στις τελευταίες συνεδρίες. Δεν είναι ακόμη μόνιμο· συνεχίστε την παρατήρηση."],
 "Tek tük olağandışı oturum olağandır; kalıcı bir değişiklik yok.":["Yksittäiset poikkeavat kerrat ovat tavallisia; pysyvää muutosta ei ole.","An occasional unusual session is normal; there is no lasting change.","Einzelne ungewöhnliche Sitzungen sind normal; es gibt keine dauerhafte Veränderung.","Une séance inhabituelle de temps en temps est normale ; pas de changement durable.","Alguna sesión inusual aislada es normal; no hay un cambio persistente.","Отдельные необычные сеансы – это нормально; устойчивых изменений нет.","Qualche sessione insolita ogni tanto è normale; non c'è un cambiamento persistente.","Κάποια μεμονωμένη ασυνήθιστη συνεδρία είναι φυσιολογική· δεν υπάρχει μόνιμη αλλαγή."],
 "{t}: cevap süresi":["{t}: vastausaika","{t}: response time","{t}: Antwortzeit","{t} : temps de réponse","{t}: tiempo de respuesta","{t}: время ответа","{t}: tempo di risposta","{t}: χρόνος απάντησης"],
@@ -558,7 +568,7 @@ function sabitMetin(){
   $$('[data-t]').forEach(e=>{if(e._t===undefined)e._t=e.innerHTML;e.innerHTML=T(e._t)});
 }
 
-function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],fenUnite:[1,2],sample:false}}
+function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],fenUnite:[1,2],sosUnite:[1,2],sample:false}}
 let S;
 let memOnly=false;
 function load(){try{const t=localStorage.getItem(LS);S=t?Object.assign(blank(),JSON.parse(t)):blank()}catch(e){memOnly=true;S=blank()}}
@@ -669,31 +679,42 @@ const TYPES={
   fen4:{ad:"Fen 4 · Madde",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
   fen5:{ad:"Fen 5 · Işık ve ses",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
   fen6:{ad:"Fen 6 · Çevre",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
-  fen7:{ad:"Fen 7 · Elektrik",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1}
+  fen7:{ad:"Fen 7 · Elektrik",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos1:{ad:"Sosyal 1 · Kimlik",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos2:{ad:"Sosyal 2 · Kültür",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos3:{ad:"Sosyal 3 · Yerler",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos4:{ad:"Sosyal 4 · Teknoloji",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos5:{ad:"Sosyal 5 · Üretim",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos6:{ad:"Sosyal 6 · Haklar",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  sos7:{ad:"Sosyal 7 · Ülkeler",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1}
 };
-const TYPE_ORDER=['ritmik','toplama','cikarma','carpma','sayi','kelime','gercek','hece','cumle','bosluk','yazim','harf','kopya','fen1','fen2','fen3','fen4','fen5','fen6','fen7','buyukluk'];
-const GRUPLAR=[['matematik','Matematik'],['okuma','Okuma'],['yazma','Yazma'],['fen','Fen bilimleri'],[null,'Kontrol']];
-/* Türkçe ve fen soruları 4. sınıf düzeyinde ve Türkçedir; başka sınıfta ya da başka dilde yalnızca eski görevler çıkar. */
+const TYPE_ORDER=['ritmik','toplama','cikarma','carpma','sayi','kelime','gercek','hece','cumle','bosluk','yazim','harf','kopya','fen1','fen2','fen3','fen4','fen5','fen6','fen7','sos1','sos2','sos3','sos4','sos5','sos6','sos7','buyukluk'];
+const GRUPLAR=[['matematik','Matematik'],['okuma','Okuma'],['yazma','Yazma'],['fen','Fen bilimleri'],['sosyal','Sosyal bilgiler']];
+/* Türkçe, fen ve sosyal bilgiler soruları 4. sınıf düzeyinde ve Türkçedir; başka sınıfta ya da başka dilde yalnızca eski görevler çıkar. */
 const DERSLER={
-  mat:{ad:'Matematik',acik:'Ritmik sayma, toplama, çıkarma, çarpma, sayı karşılaştırma. Yaklaşık 2 dakika.'},
+  mat:{ad:'Matematik',acik:'Ritmik sayma, toplama, çıkarma, çarpma, sayı karşılaştırma ve 2 kısa büyüklük sorusu. Yaklaşık 2 dakika.'},
   oku:{ad:'Türkçe · okuma',acik:'Kelime ayırt etme, gerçek kelimeyi bulma, hece sayma, cümle okuma, boşluk doldurma. Yaklaşık 3 dakika.'},
   yaz:{ad:'Türkçe · yazma',acik:'Doğru yazımı bulma, harfleri sıraya koyma, bakarak yazma. Yaklaşık 4 dakika. Bakarak yazmada çocuk kelimeyi tablete yazar. Varsa tablet kalemi kullanın ve hep aynı araçla yaptırın. Yazılar görev bitince size bir kez gösterilir, sonra silinir.'},
-  fen:{ad:'Fen bilimleri',acik:'Yalnızca sınıfta işlediğiniz üniteleri işaretleyin. İşlenmemiş üniteden soru gelirse çocuk konuyu bilmediği için takılır ve sonuç yanıltır.'}
+  fen:{ad:'Fen bilimleri',acik:'Yalnızca sınıfta işlediğiniz üniteleri işaretleyin. İşlenmemiş üniteden soru gelirse çocuk konuyu bilmediği için takılır ve sonuç yanıltır.'},
+  sos:{ad:'Sosyal bilgiler',acik:'Yalnızca sınıfta işlediğiniz üniteleri işaretleyin. İşlenmemiş üniteden soru gelirse çocuk konuyu bilmediği için takılır ve sonuç yanıltır.'}
 };
-const UNITELER=["Yer Kabuğu ve Dünya'mızın Hareketleri","Besinlerimiz","Kuvvetin Etkileri","Maddenin Özellikleri","Aydınlatma ve Ses Teknolojileri","İnsan ve Çevre","Basit Elektrik Devreleri"];
+/* Sosyal bilgiler: 2018 programının yedi öğrenme alanı (4. sınıf bu programı 2026-2027 yılında da izliyor) */
+const UNITELER={fen:["Yer Kabuğu ve Dünya'mızın Hareketleri","Besinlerimiz","Kuvvetin Etkileri","Maddenin Özellikleri","Aydınlatma ve Ses Teknolojileri","İnsan ve Çevre","Basit Elektrik Devreleri"],
+  sos:["Birey ve Toplum","Kültür ve Miras","İnsanlar, Yerler ve Çevreler","Bilim, Teknoloji ve Toplum","Üretim, Dağıtım ve Tüketim","Etkin Vatandaşlık","Küresel Bağlantılar"]};
+const UNITE_ALANI={fen:'fenUnite',sos:'sosUnite'};
 const dersVar=()=>DIL==='tr'&&!!S.cls&&+S.cls.grade===4;
 let selDers='mat';
 const dersSimdi=()=>dersVar()?selDers:'mat';
 function rotating(g,ders){
   if(ders==='oku')return ['kelime','gercek','hece','cumle','bosluk'];
   if(ders==='yaz')return ['yazim','harf','kopya'];
-  if(ders==='fen')return S.fenUnite.map(u=>'fen'+u);
+  if(UNITELER[ders])return S[UNITE_ALANI[ders]].map(u=>ders+u);
   if(dersVar())return ['ritmik','toplama','cikarma','carpma','sayi'];
   return g>=2?['ritmik','toplama','cikarma','carpma','sayi','kelime']:['ritmik','toplama','cikarma','sayi','kelime']}
 function sessionTypes(code,g,ders){
   ders=ders||dersSimdi();
   const k=S.taskSessions.filter(s=>s.code===code&&(s.ders||'mat')===ders).length,rot=rotating(g,ders),n=rot.length,m=Math.min(3,n);
-  const t=[0,1,2].slice(0,m).map(i=>rot[(m*k+i)%n]);t.splice(k%(m+1),0,'buyukluk');return t;
+  const t=[0,1,2].slice(0,m).map(i=>rot[(m*k+i)%n]);if(ders==='mat')t.splice(k%(m+1),0,'buyukluk');return t; /* büyüklük karşılaştırma yalnızca matematikte */
 }
 const WORDS_DIFF=[['bal','dal'],['bul','dul'],['pas','bas'],['kim','kin'],['kuş','kus'],['süt','sut'],['göl','gol'],['bir','dir'],['top','tob'],['ders','dres'],['masa','maşa'],['kalem','kelam'],['nar','mar'],['ayı','aya'],['oda','ode'],['baba','dada'],['para','bara'],['sınıf','sinif'],['kitap','kiapt'],['çiçek','ciçek']];
 const WORDS_SAME=['bal','dal','kuş','süt','göl','top','ders','masa','kalem','nar','oda','baba','para','okul','kitap','çiçek','ağaç','kedi','sıra','tahta'];
@@ -741,7 +762,7 @@ function gen(type,g,i){
     return {prompt:w1+'&nbsp;&nbsp;&nbsp;&nbsp;'+w2,options:[{label:T('Aynı'),val:1},{label:T('Farklı'),val:0}],answer:w1===w2?1:0,operand:alt2?'farkli':'ayni',alt:''};
   }
 }
-/* ---------- 4. sınıf soru bankası (Türkçe ve fen) ----------
+/* ---------- 4. sınıf soru bankası (Türkçe, fen, sosyal bilgiler) ----------
    Soru eklemek ya da düzeltmek için yalnızca aşağıdaki listeleri değiştirin. Seçenekli sorularda ilk seçenek doğru cevaptır. */
 const BANKA={
 gercek:["kalem","çanta","defter","silgi","toprak","yaprak","bulut","deniz","kitap","tavuk","balık","çorap","gömlek","bardak","tabak","kaşık","limon","karpuz","armut","köprü","çiçek","kartal","ayran","sabun","havlu","yastık","perde","fener","tarak","pazar"],
@@ -948,12 +969,118 @@ fen7:[["Basit bir devrede elektriği hangisi sağlar?","pil","ampul","anahtar"],
 ["Patlak ampul takılı devrede ne olur?","ampul yanmaz","ampul daha çok parlar","pil büyür"],
 ["Islak elle prize dokunmak nasıldır?","çok tehlikelidir","güvenlidir","yararlıdır"],
 ["El fenerine elektriği ne sağlar?","pil","ampul","cam"],
-["Hangisi basit elektrik devresinin elemanıdır?","anahtar","cetvel","mıknatıs"]]
+["Hangisi basit elektrik devresinin elemanıdır?","anahtar","cetvel","mıknatıs"]],
+sos1:[["Kimlik kartımızda hangisi yazar?","doğum tarihimiz","sevdiğimiz renk","okul numaramız"],
+["T.C. kimlik numarası kaç basamaklıdır?","11","7","15"],
+["Kimlik kartını hangi kurum verir?","nüfus müdürlüğü","postane","hastane"],
+["Hangisi resmî bir kimlik belgesidir?","pasaport","davetiye","takvim"],
+["Kimlik numaramızı kime söylememeliyiz?","tanımadığımız birine","annemize","nüfus memuruna"],
+["Olayları oluş sırasına göre dizmeye ne denir?","kronolojik sıralama","alfabetik sıralama","rastgele sıralama"],
+["Hayatımızda hangisi en önce olur?","doğmak","yürümeyi öğrenmek","okula başlamak"],
+["Bir işi kolayca ve iyi yapabilmeye ne denir?","yetenek","ihtiyaç","alışkanlık"],
+["Bir konuyu merak edip onunla uğraşmaktan hoşlanmaya ne denir?","ilgi","görev","ihtiyaç"],
+["Hangisi fiziksel bir özelliktir?","göz rengi","çalışkanlık","dürüstlük"],
+["Hangisi bir kişilik özelliğidir?","sabırlı olmak","uzun boylu olmak","kahverengi gözlü olmak"],
+["Kendimizi başkasının yerine koyup onu anlamaya ne denir?","empati","rekabet","inat"],
+["Arkadaşımız bizden farklı düşünüyorsa ne yapmalıyız?","ona saygı duymalıyız","onunla alay etmeliyiz","ona küsmeliyiz"],
+["Hayatımızdaki önemli olayları sırayla gösteren çizelgeye ne denir?","zaman şeridi","ders programı","alışveriş listesi"],
+["Kardeşler için hangisi doğrudur?","ilgileri farklı olabilir","her şeyleri aynıdır","hep aynı şeyi severler"]],
+sos2:[["Aile büyüklerimizi dinleyerek geçmişi öğrenmeye ne denir?","sözlü tarih","hava tahmini","masal yazma"],
+["Aile tarihimizi en iyi kimden öğreniriz?","aile büyüklerimizden","sınıf arkadaşımızdan","market görevlisinden"],
+["Ailemizin geçmişini araştırırken hangisi işimize yarar?","eski fotoğraflar","yeni oyuncaklar","hava durumu"],
+["Eski ve değerli eşyalar nerede sergilenir?","müzede","manavda","eczanede"],
+["Hangisi geleneksel bir çocuk oyunudur?","körebe","bilgisayar oyunu","tablet oyunu"],
+["Mendil kapmaca nasıl oynanır?","iki takımla, koşarak","tek başına, oturarak","ekrana dokunarak"],
+["Eskiden çocuklar oyuncaklarının çoğunu nasıl edinirdi?","kendileri yapardı","internetten alırdı","tabletten indirirdi"],
+["Halk oyunları, türküler ve kilimler neyin parçasıdır?","kültürümüzün","teknolojinin","hava durumunun"],
+["Gölge oyununda Karagöz'ün arkadaşı kimdir?","Hacivat","Keloğlan","Nasreddin Hoca"],
+["Fıkrada göle maya çalan kimdir?","Nasreddin Hoca","Keloğlan","Karagöz"],
+["Millî Mücadele'nin önderi kimdir?","Mustafa Kemal Atatürk","Mimar Sinan","Evliya Çelebi"],
+["Kurtuluş Savaşı'nda kağnısıyla cepheye cephane taşıyan kahramanımız kimdir?","Şerife Bacı","Zübeyde Hanım","Sabiha Gökçen"],
+["Sütçü İmam hangi ilimizin kahramanıdır?","Kahramanmaraş","İzmir","Trabzon"],
+["Şahin Bey hangi ilimizin savunmasında kahraman oldu?","Gaziantep","Ankara","Samsun"],
+["Mustafa Kemal 19 Mayıs 1919'da hangi şehre çıktı?","Samsun","Antalya","Edirne"]],
+sos3:[["Güneş hangi yönden doğar?","doğu","batı","kuzey"],
+["Yönümüzü bulmak için hangi aracı kullanırız?","pusula","termometre","cetvel"],
+["Pusulanın renkli ucu hangi yönü gösterir?","kuzey","doğu","batı"],
+["Yüzümüz kuzeye dönükse arkamızda hangi yön kalır?","güney","doğu","batı"],
+["Bir yerin kuş bakışı ve ölçeksiz çizimine ne denir?","kroki","fotoğraf","afiş"],
+["Hangisi doğal bir unsurdur?","göl","köprü","baraj"],
+["Hangisini insanlar yapmıştır?","yol","dağ","akarsu"],
+["Hava sıcaklığını hangi araçla ölçeriz?","termometre","pusula","terazi"],
+["Hangisi bir hava olayıdır?","kar yağışı","orman","yanardağ"],
+["Çevresine göre yüksekte kalan yer şekli hangisidir?","dağ","ova","vadi"],
+["Tarıma elverişli geniş düzlüklere ne denir?","ova","dağ","tepe"],
+["Hangisi bir doğal afettir?","sel","trafik kazası","elektrik kesintisi"],
+["Acil bir durumda hangi numarayı ararız?","112","200","500"],
+["Nüfus genellikle nerelerde daha fazladır?","düz ve verimli yerlerde","yüksek dağlarda","çöllerde"],
+["Çığ en çok nerede görülür?","karlı dağ yamaçlarında","deniz kıyısında","düz ovalarda"]],
+sos4:[["Hangisi bir iletişim aracıdır?","telefon","buzdolabı","ütü"],
+["Hangisi bir ulaşım aracıdır?","tren","televizyon","fırın"],
+["Yiyecekleri soğuk tutan alet hangisidir?","buzdolabı","çamaşır makinesi","radyo"],
+["Ampulü geliştirmesiyle tanınan mucit kimdir?","Thomas Edison","Graham Bell","Louis Braille"],
+["Telefonun mucidi olarak kim bilinir?","Graham Bell","Thomas Edison","Louis Braille"],
+["Motorlu uçağı ilk uçuran kardeşler kimlerdir?","Wright Kardeşler","Grimm Kardeşler","Karagöz ile Hacivat"],
+["Daha önce olmayan bir aracı bulan kişiye ne denir?","mucit","müşteri","izleyici"],
+["Eskiden mektupla yaptığımız işi bugün hangisi daha hızlı yapar?","e-posta","daktilo","defter"],
+["Çamaşır makinesi yokken çamaşırlar nasıl yıkanırdı?","elde","fırında","ütüyle"],
+["Görme engelliler için kabartma yazıyı kim geliştirdi?","Louis Braille","Thomas Edison","Graham Bell"],
+["Tablete çok uzun süre bakmak en çok neyimizi yorar?","gözlerimizi","saçlarımızı","dişlerimizi"],
+["Biten pilleri nereye atmalıyız?","atık pil kutusuna","çöp kutusuna","toprağa"],
+["İnternette tanımadığımız biri adresimizi sorarsa ne yapmalıyız?","bir büyüğümüze söylemeliyiz","adresimizi yazmalıyız","fotoğraf göndermeliyiz"],
+["Yeni bir ürün tasarlarken ilk önce ne yaparız?","ihtiyacı belirleriz","ürünü satarız","reklam yaparız"],
+["Yıldızları yakından görmek için hangi aracı kullanırız?","teleskop","mikroskop","termometre"]],
+sos5:[["Hangisi bir ihtiyaçtır?","su","oyuncak araba","çıkartma"],
+["Hangisi bir istektir?","oyun konsolu","su","yemek"],
+["Paramız azsa önce neyi karşılamalıyız?","ihtiyaçlarımızı","isteklerimizi","komşumuzun isteğini"],
+["Gelir ve giderleri gösteren plana ne denir?","bütçe","kroki","davetiye"],
+["Kazandığımız paraya ne denir?","gelir","gider","borç"],
+["Hangisi bir giderdir?","elektrik faturası","maaş","ikramiye"],
+["Paramızın bir kısmını biriktirmeye ne denir?","tasarruf","israf","borç"],
+["Kaynakları gereksiz yere harcamaya ne denir?","israf","tasarruf","üretim"],
+["Alışveriş yapınca hangi belgeyi almalıyız?","fiş","karne","kroki"],
+["Bilinçli tüketici alışverişe çıkmadan önce ne hazırlar?","ihtiyaç listesi","tatil planı","davetiye"],
+["Buğdayı kim yetiştirir?","çiftçi","terzi","şoför"],
+["Buğday nerede un hâline gelir?","değirmende","eczanede","manavda"],
+["Ürünlerin fabrikadan markete taşınmasına ne denir?","dağıtım","üretim","tüketim"],
+["Satın aldığımız ekmeği yemek hangisine örnektir?","tüketim","üretim","dağıtım"],
+["Hangisi hayvancılıkla elde edilir?","süt","pamuk","buğday"]],
+sos6:[["Kaç yaşına kadar herkes çocuk sayılır?","18","10","30"],
+["Hangisi bir çocuk hakkıdır?","eğitim görmek","araba kullanmak","iş yeri açmak"],
+["Çocuklar için çalışan uluslararası kuruluş hangisidir?","UNICEF","FIFA","NASA"],
+["Dünya Çocuk Hakları Günü ne zamandır?","20 Kasım","19 Mayıs","30 Ağustos"],
+["Okulda hangisi bizim sorumluluğumuzdur?","sınıf kurallarına uymak","karne notu vermek","ders programı yapmak"],
+["Evde hangisi bizim sorumluluğumuz olabilir?","odamızı toplamak","kira ödemek","araba sürmek"],
+["Sınıf başkanı nasıl seçilir?","oy kullanarak","boy sırasına bakarak","yaş sırasına bakarak"],
+["Hangisi bağımsızlığımızın simgesidir?","bayrağımız","takvimimiz","haritamız"],
+["Türkiye Büyük Millet Meclisi hangi şehirdedir?","Ankara","İstanbul","İzmir"],
+["Türkiye Büyük Millet Meclisi ne zaman açıldı?","23 Nisan 1920","29 Ekim 1923","30 Ağustos 1922"],
+["Cumhuriyet ne zaman ilan edildi?","29 Ekim 1923","23 Nisan 1920","19 Mayıs 1919"],
+["Bir ülkenin kendi kararlarını kendisinin vermesine ne denir?","bağımsızlık","komşuluk","ticaret"],
+["Öğrencilerin birlikte fidan dikmesi neye örnektir?","sosyal etkinliğe","ev ödevine","yazılı sınava"],
+["Özgürlüğümüzü kullanırken neye dikkat etmeliyiz?","başkalarının haklarına","havanın durumuna","saatin kaç olduğuna"],
+["Şehirde çöpleri hangi kurum toplar?","belediye","hastane","banka"]],
+sos7:[["Hangi ülke Türkiye'nin komşusudur?","Yunanistan","Japonya","Brezilya"],
+["Hangi ülkeyle kara sınırımız vardır?","Gürcistan","Almanya","Mısır"],
+["Hangi ülke Türkiye'nin komşusu değildir?","İtalya","Bulgaristan","İran"],
+["Hangisi bir Türk cumhuriyetidir?","Azerbaycan","Fransa","Çin"],
+["Kazakistan, Özbekistan ve Türkmenistan'a ne denir?","Türk cumhuriyetleri","ada ülkeleri","kutup ülkeleri"],
+["Azerbaycan'ın başkenti hangisidir?","Bakü","Paris","Tokyo"],
+["Japonya'nın bayrağında ne vardır?","kırmızı daire","hilal","yaprak"],
+["Eyfel Kulesi hangi ülkededir?","Fransa","Mısır","Japonya"],
+["Hangi ülke piramitleriyle ünlüdür?","Mısır","Fransa","Rusya"],
+["Pizza hangi ülkenin ünlü yemeğidir?","İtalya","Japonya","Mısır"],
+["Kimono hangi ülkenin geleneksel giysisidir?","Japonya","İtalya","Kanada"],
+["Farklı bir kültürden gelen birine nasıl davranmalıyız?","saygıyla","alay ederek","uzak durarak"],
+["Başka ülkeleri gezip gören kişiye ne denir?","turist","çiftçi","mucit"],
+["Dünya'nın küçük, yuvarlak modeline ne denir?","küre","kroki","pusula"],
+["23 Nisan'da başka ülkelerden çocuklar ülkemize ne için gelir?","çocuk şenliği için","kar tatili için","yazılı sınav için"]]
 };
 /* Her çocuk için sabit karışık sıra: bütün sorular bitmeden aynı soru tekrar gelmez */
 function sira(n,tohum){let s=7;for(const c of tohum)s=(s*31+c.charCodeAt(0))%2147483647;s=s||1;const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function sec(liste,tohum,bas,adet){const o=sira(liste.length,tohum);return Array.from({length:adet},(_,i)=>o[(bas+i)%o.length])}
 function blok(t,g,code){
+  if(t==='buyukluk')return [1,2].map(i=>gen(t,g,i)); /* 2 soru, her oturumda aynı zorlukta */
   if(!TYPES[t].bilgi)return [0,1,2,3,4].map(i=>gen(t,g,i));
   const k=S.taskSessions.filter(s=>s.code===code&&s.items.some(i=>i.type===t)).length,th=code+t;
   if(t==='gercek'||t==='cumle'){
@@ -976,8 +1103,8 @@ function renderDers(){
   $('#dersler').innerHTML=Object.keys(DERSLER).map(k=>'<button data-d="'+k+'" class="'+(k===selDers?'on':'')+'">'+DERSLER[k].ad+'</button>').join('');
   $$('#dersler button').forEach(b=>b.onclick=()=>{selDers=b.dataset.d;renderTaskCodes()});
   $('#dersAciklama').textContent=DERSLER[selDers].acik;
-  $('#uniteler').innerHTML=selDers==='fen'?UNITELER.map((a,i)=>'<label class="pm"><input type="checkbox" value="'+(i+1)+'"'+(S.fenUnite.includes(i+1)?' checked':'')+'> '+(i+1)+'. ünite: '+esc(a)+'</label>').join(''):'';
-  $$('#uniteler input').forEach(c=>c.onchange=()=>{const y=$$('#uniteler input:checked').map(x=>+x.value);if(!y.length){alert('En az bir ünite işaretli olmalı.');c.checked=true;return}S.fenUnite=y;save();renderTaskCodes()});
+  $('#uniteler').innerHTML=UNITELER[selDers]?UNITELER[selDers].map((a,i)=>'<label class="pm"><input type="checkbox" value="'+(i+1)+'"'+(S[UNITE_ALANI[selDers]].includes(i+1)?' checked':'')+'> '+(i+1)+'. ünite: '+esc(a)+'</label>').join(''):'';
+  $$('#uniteler input').forEach(c=>c.onchange=()=>{const y=$$('#uniteler input:checked').map(x=>+x.value);if(!y.length){alert('En az bir ünite işaretli olmalı.');c.checked=true;return}S[UNITE_ALANI[selDers]]=y;save();renderTaskCodes()});
 }
 function renderTaskCodes(){
   renderDers();
@@ -995,7 +1122,7 @@ $('#btnTaskStart').onclick=()=>{
   $('#taskStage').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   blockIntro();
 };
-function progDots(){const n=RUN.blocks.length*5,d=RUN.items.length;$('#tProg').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<d?'d':'')+'"></i>').join('')}
+function progDots(){const n=RUN.blocks.reduce((s,b)=>s+b.qs.length,0),d=RUN.items.length;$('#tProg').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<d?'d':'')+'"></i>').join('')}
 function blockIntro(){
   progDots();const t=RUN.blocks[RUN.bi].type;
   $('#tBody').innerHTML='<div class="tq">'+T('Şimdiki görev')+'</div><div class="tprompt" style="font-size:clamp(34px,6vw,64px)">'+esc(T(TYPES[t].soru))+'</div><div class="topts"><button id="tReady" style="font-size:clamp(26px,4vw,40px);min-width:260px;border-color:var(--good)">'+T('Hazırım')+'</button></div>';
@@ -1075,7 +1202,9 @@ $('#btnTaskExit').onclick=()=>{if(RUN&&!confirm(T('Görev yarıda kesilsin mi? B
 
 /* ---------- analiz ---------- */
 const Z_ESIK=2.5,ERR_ESIK=0.4,KURUCU=3;
-/* Türkçe ve fen: hata sınırı çocuğun kendi başlangıç hatasına göre. 5 soruda rastlantıyla görülme olasılığı %1'in altında kalan yanlış sayısı aranır. */
+/* Büyüklük görevi oturum başına 2 sorudur: temel ölçüm için 3 oturumda en az 4 doğru cevap yeter; hata işareti için ikisinin de yanlış olması gerekir */
+const enAz=t=>t==='buyukluk'?4:6;
+/* Türkçe, fen ve sosyal bilgiler: hata sınırı çocuğun kendi başlangıç hatasına göre. 5 soruda rastlantıyla görülme olasılığı %1'in altında kalan yanlış sayısı aranır. */
 function hataSiniri(ilk){const p=(ilk.filter(i=>!i.correct).length+1)/(ilk.length+2);const C=[1,5,10,10,5,1];for(let c=2;c<=5;c++){let s=0;for(let k=c;k<=5;k++)s+=C[k]*p**k*(1-p)**(5-k);if(s<=.01)return c/5-1e-9}return 1-1e-9}
 function analyze(code){
   const sess=S.taskSessions.filter(s=>s.code===code).sort((a,b)=>a.start<b.start?-1:1);
@@ -1090,17 +1219,17 @@ function analyze(code){
   for(const t of TYPE_ORDER){
     const L=byType[t];if(!L)continue;
     const fl=L.slice(0,KURUCU).flatMap(x=>x.items.filter(i=>i.correct).map(i=>Math.log(i.rt/1000)));
-    const ready=L.length>=KURUCU&&fl.length>=6;
+    const ready=L.length>=KURUCU&&fl.length>=enAz(t);
     let base=null;
-    if(ready){const m=mean(fl),n=fl.length,v=fl.reduce((s,l)=>s+(l-m)**2,0)/(n-1);const sd=Math.max(0.08,Math.sqrt((n*v+25*pooled*pooled)/(n+25)));const w=Z_ESIK*1.2533*sd/Math.sqrt(5);base={m,sd,geo:Math.exp(m),lo:Math.exp(m-w),hi:Math.exp(m+w)}}
+    if(ready){const m=mean(fl),n=fl.length,v=fl.reduce((s,l)=>s+(l-m)**2,0)/(n-1);const sd=Math.max(0.08,Math.sqrt((n*v+25*pooled*pooled)/(n+25)));const w=Z_ESIK*1.2533*sd/Math.sqrt(L.at(-1).items.length);base={m,sd,geo:Math.exp(m),lo:Math.exp(m-w),hi:Math.exp(m+w)}}
     const hs=TYPES[t].bilgi?hataSiniri(L.slice(0,KURUCU).flatMap(x=>x.items)):ERR_ESIK;
     const entries=L.map((x,j)=>{
       const ok=x.items.filter(i=>i.correct),err=1-ok.length/x.items.length;
       const med=ok.length?median(ok.map(i=>i.rt/1000)):null;
       let z=null;if(base&&ok.length)z=(median(ok.map(i=>Math.log(i.rt/1000)))-base.m)/(1.2533*base.sd/Math.sqrt(ok.length));
       const founding=j<KURUCU;
-      const flag=!founding&&!!base&&(err>=hs||(z!=null&&z>=Z_ESIK));
-      const why=flag?[err>=hs?T('hata'):null,(z!=null&&z>=Z_ESIK)?T('süre'):null].filter(Boolean).join('+'):'';
+      const flag=!founding&&!!base&&(err>=(x.items.length<3?1:hs)||(z!=null&&z>=Z_ESIK));
+      const why=flag?[err>=(x.items.length<3?1:hs)?T('hata'):null,(z!=null&&z>=Z_ESIK)?T('süre'):null].filter(Boolean).join('+'):'';
       const hv=x.items.filter(i=>i.hava!=null).map(i=>i.hava);
       return {hava:hv.length?median(hv):null,date:x.s.start,si:x.si,n:x.items.length,nok:ok.length,err,med,z,founding,flag,why};
     });
@@ -1109,7 +1238,7 @@ function analyze(code){
     types[t]={entries,base,ready,nFlag:nf,recent:rf,dev:rf>=3,watch:rf===2,nEval:entries.filter(e=>!e.founding).length};
   }
   const dev=Object.keys(types).filter(t=>types[t].dev);
-  /* Türkçe ve fende görev türü çok olduğu için tek türdeki iki işaret yetmez: aynı alanda en az üç işaret aranır */
+  /* Türkçe, fen ve sosyal bilgilerde görev türü çok olduğu için tek türdeki iki işaret yetmez: aynı alanda en az üç işaret aranır */
   const alanTop=al=>Object.keys(types).filter(t=>TYPES[t].alan===al).reduce((s,t)=>s+types[t].recent,0);
   const anyFlag=Object.keys(types).some(t=>types[t].watch&&(!TYPES[t].bilgi||alanTop(TYPES[t].alan)>=3));
   const anyReady=Object.values(types).some(x=>x.ready);
@@ -1122,12 +1251,12 @@ function analyze(code){
   if(dev.length){
     const ctrl=dev.includes('buyukluk'),al=new Set(dev.filter(t=>t!=='buyukluk').map(t=>TYPES[t].alan));
     if(ctrl)note=T('Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.');
-    else if(al.size===1&&al.has('matematik'))note=T('Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.');
-    else if(al.size===1&&al.has('okuma'))note=T('Sapma okuma görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.');
-    else if(al.size===1&&al.has('yazma'))note=T('Sapma yazma görevlerinde toplanıyor; kontrol görevi kendi düzeyinde. Çocuğun defterine de bakın.');
-    else if(al.size===1&&al.has('fen'))note=T('Sapma fen sorularında; kontrol görevi kendi düzeyinde. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.');
-    else if(al.size===2&&al.has('okuma')&&al.has('yazma'))note=T('Sapma okuma ve yazma görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.');
-    else note=T('Sapma birden fazla alanda; kontrol görevi kendi düzeyinde.');
+    else if(al.size===1||(al.size===2&&al.has('okuma')&&al.has('yazma'))){
+      const TEK={matematik:'Sapma matematik görevlerinde toplanıyor.',okuma:'Sapma okuma görevlerinde toplanıyor.',yazma:'Sapma yazma görevlerinde toplanıyor. Çocuğun defterine de bakın.',fen:'Sapma fen sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.',sosyal:'Sapma sosyal bilgiler sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.'};
+      note=al.size===2?T('Sapma okuma ve yazma görevlerinde toplanıyor.'):al.has('matematik')&&types.buyukluk&&types.buyukluk.ready?T('Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.'):T(TEK[[...al][0]]);
+      if(Object.keys(types).some(t=>TYPES[t].alan&&!al.has(TYPES[t].alan)&&types[t].ready))note+=' '+T('Öteki derslerde kalıcı bir değişiklik yok.');
+    }
+    else note=T('Sapma birden fazla derste görülüyor. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.');
   }else if(anyFlag)note=T('Son oturumlarda iki olağandışı sonuç var. Henüz kalıcı değil; gözleme devam.');
   else if(sess.length&&Object.values(types).some(x=>x.nFlag>0))note=T('Tek tük olağandışı oturum olağandır; kalıcı bir değişiklik yok.');
   return {sess,types,status:st,cls,note,dev};
@@ -1199,7 +1328,7 @@ function renderReport(){
   if(!a.sess.length)h+='<p>'+T('Bu kodla henüz görev yapılmadı.')+'</p>';
   else{
     h+='<div class="legend"><span><i style="background:#fff;border:2px solid #8a96a8"></i>'+T('Temel ölçüm (ilk 3 oturum)')+'</span><span><i style="background:#2f5d9e"></i>'+T('Kendi düzeyinde')+'</span><span><i style="background:#c8362b"></i>'+T('Olağandışı oturum')+'</span><span style="color:#c8362b;font-weight:800">×</span><span style="margin-left:-12px">'+T('Doğru cevap yok')+'</span><span><i style="background:rgba(47,93,158,.15);border-radius:2px"></i>'+T('Bu çocuk için beklenen aralık')+'</span></div>';
-    for(const [al,gad] of GRUPLAR){const tl=TYPE_ORDER.filter(t=>a.types[t]&&TYPES[t].alan===al);if(!tl.length)continue;h+='<h3 class="grup">'+T(gad)+'</h3><div class="sm">';
+    for(const [al,gad] of GRUPLAR){const tl=TYPE_ORDER.filter(t=>a.types[t]&&(TYPES[t].alan===al||(t==='buyukluk'&&al==='matematik')));if(!tl.length)continue;h+='<h3 class="grup">'+T(gad)+'</h3><div class="sm">';
     for(const t of tl){const info=a.types[t];
       const badge=info.dev?'<span class="chip c-flag" title="'+T('Son 5 oturumun {n} tanesi olağandışı',{n:info.recent})+'">'+T('5 oturumda {n}',{n:info.recent})+'</span>':info.watch?'<span class="chip c-ext" title="'+T('Son 5 oturumun {n} tanesi olağandışı',{n:2})+'">'+T('5 oturumda {n}',{n:2})+'</span>':info.ready?'<span class="chip c-ok">'+T('düzeyinde')+'</span>':'<span class="chip c-obs">'+T('temel ölçüm')+'</span>';
       h+='<figure><figcaption>'+esc(T(TYPES[t].ad))+badge+'</figcaption>'+chartType(t,info)+'<div class="small">'+(t==='kopya'?T('saniye · bir kelimeyi yazma süresinin orta değeri')+(info.entries.at(-1).hava!=null?' · '+T('kalem havada: {p} (son oturum)',{p:pct(info.entries.at(-1).hava)}):''):T('saniye · doğru cevapların orta değeri'))+'</div></figure>'}
@@ -1231,10 +1360,10 @@ $('#btnSample').onclick=()=>{
   if((S.cls||S.taskSessions.length)&&!confirm(T('Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?')))return;
   S=blank();createClass('4A',4,36,6,3,2);S.sample=true;S.planOk=new Date().toISOString();
   /* Örnek veri her yüklemede aynı çıksın (gösterim için) */
-  const rastgele=Math.random;let tohum=55433;Math.random=()=>(tohum=tohum*16807%2147483647)/2147483647;
-  S.fenUnite=[1,2,3];
+  const rastgele=Math.random;let tohum=23757;Math.random=()=>(tohum=tohum*16807%2147483647)/2147483647;
+  S.fenUnite=[1,2,3];S.sosUnite=[1,2,3];
   const BASE={ritmik:2.6,toplama:3.3,cikarma:3.7,carpma:3.0,sayi:1.9,kelime:2.2,buyukluk:1.6,gercek:2.3,hece:3.6,cumle:4.8,bosluk:5.2,yazim:4.4,harf:9,kopya:7.5};
-  const DERS_N=dersVar()?{mat:14,oku:12,yaz:10,fen:9}:{mat:16};
+  const DERS_N=dersVar()?{mat:14,oku:12,yaz:10,fen:9,sos:9}:{mat:16};
   const d0=new Date();d0.setDate(d0.getDate()-46);
   const kids=S.pupils.slice(0,12);
   kids.forEach((code,ci)=>{
@@ -1243,7 +1372,7 @@ $('#btnSample').onclick=()=>{
     for(let k=0;k<N;k++){
       const date=new Date(d0);date.setDate(d0.getDate()+Math.floor(k*44/N));date.setHours(9+di,10+ci*2);const son=k>=Math.ceil(N*.45);
       const types=sessionTypes(code,4,ders);const items=[];
-      types.forEach(t=>{const q5=blok(t,4,code);for(let i=0;i<5;i++){const q=q5[i];let m=(BASE[t]||6.5)*f,acc=.94,al=TYPES[t].alan;
+      types.forEach(t=>{const q5=blok(t,4,code);for(let i=0;i<q5.length;i++){const q=q5[i];let m=(BASE[t]||6.5)*f,acc=.94,al=TYPES[t].alan;
         if(code==='4A-07'&&son&&al==='matematik'){m*=1.5;acc=.68}
         if(code==='4A-04'&&son&&al==='okuma'){m*=1.6;acc=.68}
         if(code==='4A-09'&&son&&al==='yazma'){m*=1.8;acc=.66}
