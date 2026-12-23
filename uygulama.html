@@ -7,7 +7,7 @@
 <meta name="google" content="notranslate">
 <title>Uygulama – Her Çocuk Fark Edilsin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700;800&family=Andika:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbfaf6;--card:#fff;--ink:#18243a;--mute:#5a6678;--line:#dbe2ec;--blue:#2f5d9e;--blue2:#e8f0fb;--red:#c8362b;--red2:#fdecea;--amber:#9a6400;--amber2:#fff4dc;--good:#2e7d4f;--good2:#e6f4ec;--grid:#eaeff6;--sun:#ffb800}
 *{box-sizing:border-box;min-width:0}
@@ -101,6 +101,11 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .unite{display:flex;flex-direction:column;gap:6px;margin:8px 0 0}
 #dersler button{text-align:left}
 .grup{margin:16px 0 8px;font-size:16px;color:var(--mute)}
+.topts.resimli{gap:20px}.topts.resimli button{min-width:150px;min-height:170px;font-size:clamp(17px,2.2vw,24px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.15;max-width:240px}
+.topts.resimli button span{font-size:clamp(64px,11vw,110px);line-height:1.1}
+.sinifsec{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:800 15px Nunito,"Open Sans",sans-serif;background:var(--blue2);color:var(--ink)}
+#sinifList button{min-width:92px;font-size:17px}
+.ilk .tprompt,.ilk .topts button,.ilk .harfler span,.ilk .harfler button{font-family:Andika,Nunito,'Open Sans',sans-serif;font-weight:700}
 /* charts */
 .sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .dgr{display:grid;gap:8px;max-width:900px}.dgr>div{display:grid;grid-template-columns:150px 86px minmax(80px,1fr) 340px;gap:12px;align-items:center;font-size:15px}
@@ -135,6 +140,7 @@ body.pcodes #t-sinif .card{display:none!important}
 <button data-tab="rapor">5 · <span data-t>Raporlar</span></button>
 <button data-tab="veri">6 · <span data-t>Veri</span></button>
 </nav>
+<select id="selSinif" class="sinifsec noprint" aria-label="Sınıf / Class" hidden></select>
 <select id="selDil" class="dil" aria-label="Dil / Language"><option value="tr" lang="tr">Türkçe</option><option value="fi" lang="fi">Suomi</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="ru" lang="ru">Русский</option><option value="it" lang="it">Italiano</option><option value="el" lang="el">Ελληνικά</option></select></div></header>
 <div class="trust"><div class="in"><span data-t>Görüntü kaydedilmez</span><span data-t>İsim yok, yalnızca kod</span><span data-t>Tanı koymaz</span><span data-t>Veriler yalnızca bu bilgisayarda kalır</span></div></div>
 
@@ -143,8 +149,14 @@ body.pcodes #t-sinif .card{display:none!important}
 
 <!-- 1 SINIF -->
 <section id="t-sinif">
+<div class="card" id="sinifKart" hidden>
+<h2 data-t>Sınıflarım</h2>
+<p data-t>Çalışmak istediğiniz sınıfa dokunun. Her sınıfın öğrencileri, oturma planı, soruları ve raporları ayrı tutulur.</p>
+<div class="codes" id="sinifList"></div>
+</div>
 <div class="card">
-<h2 data-t>Sınıf</h2>
+<h2 id="yeniBaslik">Sınıf</h2>
+<p class="small" id="yeniNot" hidden data-t>Yeni sınıf eklemek öbür sınıflarınızı silmez.</p>
 <p data-t>Çocukların adları sisteme hiç girilmez. Her çocuğa bir kod verilir (örneğin 4A-07). Hangi kodun hangi çocuğa ait olduğunu yalnızca öğretmen, kâğıt üzerinde bilir.</p>
 <div class="row">
 <label class="f"><span data-t>Sınıf kodu</span><input id="inCls" maxlength="4" placeholder="4A" style="width:110px;text-transform:uppercase"></label>
@@ -159,7 +171,7 @@ body.pcodes #t-sinif .card{display:none!important}
 </div>
 <div class="card" id="clsInfo" hidden>
 <div class="row" style="justify-content:space-between;align-items:center"><h3 id="clsTitle" style="margin:0"></h3>
-<div class="row"><button class="btn ghost" id="btnAddPupil" data-t>+ Öğrenci ekle</button><button class="btn ghost" id="btnPrintCodes" data-t>Kod listesini yazdır</button></div></div>
+<div class="row"><button class="btn ghost" id="btnAddPupil" data-t>+ Öğrenci ekle</button><button class="btn ghost" id="btnPrintCodes" data-t>Kod listesini yazdır</button><button class="btn ghost" id="btnSinifSil" style="color:var(--red);border-color:var(--red)" data-t>Bu sınıfı sil</button></div></div>
 <div class="codes" id="codeList" style="margin-top:12px"></div>
 <p class="small" style="margin-top:10px" data-t>Kod listesini yazdırıp çocukların adlarını <b>kâğıda elle</b> yazın. Bu kâğıt sınıfta, sizde kalır; sisteme girmez.</p>
 </div>
@@ -260,11 +272,14 @@ body.pcodes #t-sinif .card{display:none!important}
 <button class="btn ghost" id="btnCsv" data-t>Görev cevaplarını CSV olarak indir</button>
 <button class="btn red" id="btnWipe" data-t>Bütün verileri sil</button>
 </div>
-<p class="small" id="dataStat" style="margin-top:10px"></p>
+<div class="small" id="dataStat" style="margin-top:10px"></div>
+<p data-t style="margin-top:14px"><b>Yedek al:</b> Bütün sınıflarınızın bir kopyasını dosya olarak indirir. Haftada bir alıp USB belleğe koyun.</p>
+<p data-t><b>Yedeği geri yükle:</b> Bilgisayar değişirse ya da kayıtlar silinirse o dosyayı açar. Buradaki kayıtların yerine yedektekiler geçer.</p>
+<p data-t><b>CSV:</b> Bütün cevapları Excel'de açılan bir tablo olarak indirir. Araştırma yapacaklar içindir.</p>
 </div>
 <div class="card">
 <h3 data-t>Bu uygulama ne yapar, ne yapmaz</h3>
-<p data-t><b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır. Birkaç oturum boyunca süren belirgin bir değişiklik görürse öğretmene "daha yakından incele" der.</p>
+<p data-t><b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır, doğru sayısına da bakar. Birkaç oturum süren belirgin bir değişiklik ya da çok sayıda yanlış görürse öğretmene "daha yakından incele" der.</p>
 <p data-t><b>Yapmaz:</b> Tanı koymaz, duygu okumaz, yüz tanımaz, görüntü ya da ses kaydetmez, isim saklamaz. Son kararı her zaman öğretmen verir; gerekirse rehber öğretmene ya da uzmana yönlendirir.</p>
 <p class="small" data-t>Bu bir prototiptir. Eşik değerleri henüz çocuklarla yapılmış bir pilot çalışmayla doğrulanmamıştır.</p>
 </div>
@@ -280,7 +295,7 @@ body.pcodes #t-sinif .card{display:none!important}
 <script>
 "use strict";
 /* ---------- durum ve yardımcılar ---------- */
-const LS='hcfe_uygulama_v1';
+const LS='hcfe_uygulama_v1',LS_D='hcfe_diger_v1'; // LS: seçili sınıf, LS_D: öbür sınıflar
 const FA_VER='1.7.15';
 const FA_BASE='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@'+FA_VER;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -302,6 +317,38 @@ const pct=x=>x==null?'–':x.toLocaleString(DILLER[DIL],{style:'percent',maximum
 const DILLER={"tr": "tr-TR", "fi": "fi-FI", "en": "en-GB", "de": "de-DE", "fr": "fr-FR", "es": "es-ES", "ru": "ru-RU", "it": "it-IT", "el": "el-GR"};
 const DIL_SIRA=Object.keys(DILLER);
 const SOZLUK={
+"Sınıflarım":["Luokkani","My classes","Meine Klassen","Mes classes","Mis clases","Мои классы","Le mie classi","Οι τάξεις μου"],
+"Çalışmak istediğiniz sınıfa dokunun. Her sınıfın öğrencileri, oturma planı, soruları ve raporları ayrı tutulur.":["Napauta luokkaa, jonka kanssa haluat työskennellä. Kunkin luokan oppilaat, istumajärjestys, tehtävät ja raportit pidetään erillään.","Tap the class you want to work with. Each class has its own pupils, seating plan, questions and reports.","Tippen Sie auf die Klasse, mit der Sie arbeiten möchten. Kinder, Sitzplan, Fragen und Berichte jeder Klasse werden getrennt geführt.","Touchez la classe avec laquelle vous voulez travailler. Les élèves, le plan de classe, les questions et les rapports de chaque classe sont séparés.","Toque la clase con la que quiere trabajar. Los alumnos, el plano, las preguntas y los informes de cada clase se guardan por separado.","Нажмите на класс, с которым хотите работать. Ученики, план рассадки, вопросы и отчёты каждого класса хранятся отдельно.","Tocchi la classe con cui vuole lavorare. Alunni, posti, domande e rapporti di ogni classe sono separati.","Πατήστε την τάξη με την οποία θέλετε να εργαστείτε. Οι μαθητές, οι θέσεις, οι ερωτήσεις και οι αναφορές κάθε τάξης είναι χωριστά."],
+"Yeni sınıf ekle":["Lisää uusi luokka","Add a new class","Neue Klasse hinzufügen","Ajouter une classe","Añadir una clase nueva","Добавить новый класс","Aggiungi una classe","Προσθήκη νέας τάξης"],
+"Yeni sınıf eklemek öbür sınıflarınızı silmez.":["Uuden luokan lisääminen ei poista muita luokkia.","Adding a new class does not delete your other classes.","Eine neue Klasse löscht Ihre anderen Klassen nicht.","Ajouter une classe ne supprime pas vos autres classes.","Añadir una clase no borra las demás.","Добавление класса не удаляет другие классы.","Aggiungere una classe non elimina le altre.","Η προσθήκη τάξης δεν διαγράφει τις άλλες."],
+"Bu sınıfı sil":["Poista tämä luokka","Delete this class","Diese Klasse löschen","Supprimer cette classe","Borrar esta clase","Удалить этот класс","Elimina questa classe","Διαγραφή αυτής της τάξης"],
+"{c} sınıfı bütün kayıtlarıyla silinecek ve geri alınamaz. Önce yedek aldınız mı? Silinsin mi?":["Luokka {c} poistetaan kaikkine tietoineen, eikä sitä voi palauttaa. Oletko ottanut varmuuskopion? Poistetaanko?","Class {c} will be deleted with all its records and cannot be restored. Have you made a backup first? Delete?","Klasse {c} wird mit allen Daten gelöscht und kann nicht wiederhergestellt werden. Haben Sie sie vorher gesichert? Löschen?","La classe {c} sera supprimée avec toutes ses données, définitivement. Avez-vous fait une sauvegarde ? Supprimer ?","La clase {c} se borrará con todos sus datos y no se podrá recuperar. ¿Ha hecho antes una copia? ¿Borrar?","Класс {c} будет удалён со всеми данными без возможности восстановления. Вы сделали резервную копию? Удалить?","La classe {c} verrà eliminata con tutti i dati e non si potrà recuperare. Ha già fatto un backup? Eliminare?","Η τάξη {c} θα διαγραφεί οριστικά με όλα τα δεδομένα της. Έχετε κάνει αντίγραφο; Να διαγραφεί;"],
+"{c} sınıfı zaten var. Başka bir kod yazın.":["Luokka {c} on jo olemassa. Kirjoita toinen koodi.","Class {c} already exists. Enter another code.","Die Klasse {c} gibt es schon. Geben Sie einen anderen Code ein.","La classe {c} existe déjà. Saisissez un autre code.","La clase {c} ya existe. Escriba otro código.","Класс {c} уже есть. Введите другой код.","La classe {c} esiste già. Scriva un altro codice.","Η τάξη {c} υπάρχει ήδη. Γράψτε άλλον κωδικό."],
+"örnek":["esimerkki","sample","Beispiel","exemple","ejemplo","пример","esempio","παράδειγμα"],
+"Önce süren kamera dersini bitirin.":["Lopeta ensin käynnissä oleva kameratunti.","Finish the running camera lesson first.","Beenden Sie zuerst die laufende Kamerastunde.","Terminez d'abord le cours filmé en cours.","Termine primero la clase con cámara en curso.","Сначала завершите идущий урок с камерой.","Termini prima la lezione con la telecamera in corso.","Ολοκληρώστε πρώτα το μάθημα με κάμερα που εξελίσσεται."],
+"Son sonuç kaydedilemedi: Tarayıcının kayıt yeri dolmuş olabilir. Sayfayı kapatmadan \"6 · Veri\" sekmesinden yedek alın.":["Viimeisintä tulosta ei voitu tallentaa: selaimen tallennustila voi olla täynnä. Ota varmuuskopio välilehdeltä ”6 · Tiedot” ennen kuin suljet sivun.","The last result could not be saved: the browser's storage may be full. Make a backup in tab 6 before closing the page.","Das letzte Ergebnis konnte nicht gespeichert werden: Der Speicher des Browsers ist vielleicht voll. Erstellen Sie im 6. Reiter eine Sicherung, bevor Sie die Seite schließen.","Le dernier résultat n'a pas pu être enregistré : la mémoire du navigateur est peut-être pleine. Faites une sauvegarde dans l'onglet 6 avant de fermer la page.","No se pudo guardar el último resultado: puede que el espacio del navegador esté lleno. Haga una copia en la pestaña 6 antes de cerrar la página.","Последний результат не сохранён: возможно, память браузера заполнена. Сделайте резервную копию на вкладке 6, прежде чем закрыть страницу.","L'ultimo risultato non è stato salvato: la memoria del browser potrebbe essere piena. Faccia un backup nella scheda 6 prima di chiudere la pagina.","Το τελευταίο αποτέλεσμα δεν αποθηκεύτηκε: ο χώρος του προγράμματος περιήγησης ίσως είναι γεμάτος. Κάντε αντίγραφο στην καρτέλα 6 πριν κλείσετε τη σελίδα."],
+"<b>Yedek al:</b> Bütün sınıflarınızın bir kopyasını dosya olarak indirir. Haftada bir alıp USB belleğe koyun.":["<b>Varmuuskopio:</b> Lataa kopion kaikista luokistasi tiedostona. Tee se kerran viikossa ja tallenna USB-muistille.","<b>Make a backup:</b> Downloads a copy of all your classes as a file. Do this once a week and keep it on a USB stick.","<b>Sicherung:</b> Lädt eine Kopie aller Ihrer Klassen als Datei herunter. Machen Sie das einmal pro Woche und speichern Sie sie auf einem USB-Stick.","<b>Sauvegarde :</b> Télécharge une copie de toutes vos classes dans un fichier. Faites-le une fois par semaine et gardez-la sur une clé USB.","<b>Copia de seguridad:</b> Descarga una copia de todas sus clases en un archivo. Hágalo una vez por semana y guárdela en una memoria USB.","<b>Резервная копия:</b> Скачивает копию всех ваших классов в файл. Делайте это раз в неделю и храните на USB-накопителе.","<b>Backup:</b> Scarica in un file una copia di tutte le sue classi. Lo faccia una volta alla settimana e lo conservi su una chiavetta USB.","<b>Αντίγραφο:</b> Κατεβάζει σε αρχείο ένα αντίγραφο όλων των τάξεών σας. Κάντε το μία φορά την εβδομάδα και κρατήστε το σε USB."],
+"<b>Yedeği geri yükle:</b> Bilgisayar değişirse ya da kayıtlar silinirse o dosyayı açar. Buradaki kayıtların yerine yedektekiler geçer.":["<b>Palauta varmuuskopio:</b> Avaa tiedoston, jos tietokone vaihtuu tai tiedot katoavat. Varmuuskopio korvaa täällä olevat tiedot.","<b>Restore a backup:</b> Opens that file if you change computers or lose your records. The backup replaces the records here.","<b>Sicherung laden:</b> Öffnet diese Datei, wenn Sie den Computer wechseln oder Daten verloren gehen. Die Sicherung ersetzt die Daten hier.","<b>Restaurer :</b> Ouvre ce fichier si vous changez d'ordinateur ou perdez vos données. La sauvegarde remplace les données présentes ici.","<b>Restaurar:</b> Abre ese archivo si cambia de ordenador o pierde los datos. La copia sustituye los datos que hay aquí.","<b>Восстановить:</b> Открывает этот файл, если вы сменили компьютер или потеряли данные. Копия заменит данные, которые есть здесь.","<b>Ripristina:</b> Apre quel file se cambia computer o perde i dati. Il backup sostituisce i dati presenti qui.","<b>Επαναφορά:</b> Ανοίγει το αρχείο αν αλλάξετε υπολογιστή ή χαθούν τα δεδομένα. Το αντίγραφο αντικαθιστά όσα υπάρχουν εδώ."],
+"<b>CSV:</b> Bütün cevapları Excel'de açılan bir tablo olarak indirir. Araştırma yapacaklar içindir.":["<b>CSV:</b> Lataa kaikki vastaukset taulukkona, joka avautuu Excelissä. Tarkoitettu tutkimuskäyttöön.","<b>CSV:</b> Downloads all answers as a table that opens in Excel. It is meant for research.","<b>CSV:</b> Lädt alle Antworten als Tabelle für Excel herunter. Gedacht für Forschungszwecke.","<b>CSV :</b> Télécharge toutes les réponses dans un tableau lisible avec Excel. Destiné à la recherche.","<b>CSV:</b> Descarga todas las respuestas en una tabla que se abre en Excel. Es para investigación.","<b>CSV:</b> Скачивает все ответы таблицей для Excel. Предназначено для исследований.","<b>CSV:</b> Scarica tutte le risposte in una tabella per Excel. Serve per la ricerca.","<b>CSV:</b> Κατεβάζει όλες τις απαντήσεις σε πίνακα για το Excel. Προορίζεται για έρευνα."],
+"<b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır, doğru sayısına da bakar. Birkaç oturum süren belirgin bir değişiklik ya da çok sayıda yanlış görürse öğretmene \"daha yakından incele\" der.":["<b>Tekee:</b> Vertaa jokaista lasta hänen omiin aiempiin suorituksiinsa ja katsoo myös oikeiden vastausten määrää. Jos se havaitsee useita kertoja kestävän selvän muutoksen tai paljon virheitä, se kehottaa opettajaa tarkastelemaan lähemmin.","<b>It does:</b> It compares each child with their own earlier performance and also looks at the number of correct answers. If it sees a clear change over several sessions or many mistakes, it tells the teacher to “look more closely”.","<b>Sie tut:</b> Sie vergleicht jedes Kind mit seinen eigenen früheren Leistungen und achtet auch auf die Zahl der richtigen Antworten. Bei einer deutlichen Veränderung über mehrere Sitzungen oder vielen Fehlern sagt sie der Lehrkraft: „genauer hinsehen“.","<b>Elle fait :</b> Elle compare chaque enfant à ses propres performances antérieures et regarde aussi le nombre de réponses justes. Si elle voit un changement net sur plusieurs séances ou beaucoup d'erreurs, elle dit à l'enseignant d'« observer de plus près ».","<b>Hace:</b> Compara a cada niño con su propio rendimiento anterior y mira también el número de respuestas correctas. Si ve un cambio claro durante varias sesiones o muchos errores, le dice al docente «observar con más atención».","<b>Делает:</b> Сравнивает каждого ребёнка с его собственными прежними результатами и учитывает число верных ответов. Если видит явное изменение на протяжении нескольких сеансов или много ошибок, советует учителю присмотреться внимательнее.","<b>Fa:</b> Confronta ogni bambino con le proprie prestazioni precedenti e guarda anche il numero di risposte corrette. Se vede un cambiamento evidente per più sessioni o molti errori, dice all'insegnante di «osservare con più attenzione».","<b>Κάνει:</b> Συγκρίνει κάθε παιδί με τις δικές του προηγούμενες επιδόσεις και κοιτά και τον αριθμό σωστών απαντήσεων. Αν δει σαφή αλλαγή σε πολλές συνεδρίες ή πολλά λάθη, λέει στον εκπαιδευτικό να «παρατηρήσει πιο προσεκτικά»."],
+"Hayat bilgisi":["Ympäristöoppi","Life studies","Sachkunde","Découverte du monde","Conocimiento del medio","Окружающий мир","Conoscenza del mondo","Μελέτη περιβάλλοντος"],
+"Sapma hayat bilgisi sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.":["Poikkeama on ympäristöopin kysymyksissä. Syynä voi olla aukko aiheen osaamisessa tai poissaolo. Nämä kysymykset vaativat myös lukemista.","The change is in the life studies questions. A gap in the topic or absence may be the reason. These questions also require reading.","Die Abweichung zeigt sich in den Fragen zur Sachkunde. Grund können Lücken im Thema oder Fehlzeiten sein. Diese Fragen erfordern auch Lesen.","L'écart concerne les questions de découverte du monde. Une lacune sur le sujet ou une absence est possible. Ces questions demandent aussi de lire.","El cambio está en las preguntas de conocimiento del medio. Puede deberse a lagunas en el tema o a ausencias. Estas preguntas también exigen leer.","Отклонение наблюдается в вопросах по окружающему миру. Причиной могут быть пробелы в теме или пропуски. Эти вопросы требуют и чтения.","Lo scostamento riguarda le domande di conoscenza del mondo. Può dipendere da lacune sull'argomento o da assenze. Queste domande richiedono anche di leggere.","Η απόκλιση είναι στις ερωτήσεις μελέτης περιβάλλοντος. Μπορεί να οφείλεται σε κενά στο θέμα ή σε απουσίες. Οι ερωτήσεις αυτές απαιτούν και ανάγνωση."],
+"Hayat 1 · Okul":["Ympäristö 1 · Koulu","Life 1 · School","Sachk. 1 · Schule","Monde 1 · École","Medio 1 · Escuela","Мир 1 · Школа","Mondo 1 · Scuola","Περιβάλλον 1 · Σχολείο"],
+"Hayat 2 · Sağlık":["Ympäristö 2 · Terveys","Life 2 · Health","Sachk. 2 · Gesundheit","Monde 2 · Santé","Medio 2 · Salud","Мир 2 · Здоровье","Mondo 2 · Salute","Περιβάλλον 2 · Υγεία"],
+"Hayat 3 · Aile":["Ympäristö 3 · Perhe","Life 3 · Family","Sachk. 3 · Familie","Monde 3 · Famille","Medio 3 · Familia","Мир 3 · Семья","Mondo 3 · Famiglia","Περιβάλλον 3 · Οικογένεια"],
+"Hayat 4 · Ülkem":["Ympäristö 4 · Kotimaa","Life 4 · My country","Sachk. 4 · Mein Land","Monde 4 · Mon pays","Medio 4 · Mi país","Мир 4 · Моя страна","Mondo 4 · Il mio Paese","Περιβάλλον 4 · Η χώρα μου"],
+"Hayat 5 · Doğa":["Ympäristö 5 · Luonto","Life 5 · Nature","Sachk. 5 · Natur","Monde 5 · Nature","Medio 5 · Naturaleza","Мир 5 · Природа","Mondo 5 · Natura","Περιβάλλον 5 · Φύση"],
+"Hayat 6 · Bilim":["Ympäristö 6 · Tiede","Life 6 · Science","Sachk. 6 · Wissenschaft","Monde 6 · Science","Medio 6 · Ciencia","Мир 6 · Наука","Mondo 6 · Scienza","Περιβάλλον 6 · Επιστήμη"],
+"Fen 1 · Keşif":["Luonnontieteet 1 · Tutkiminen","Science 1 · Discovery","Naturw. 1 · Entdecken","Sciences 1 · Découverte","Ciencias 1 · Descubrir","Естествознание 1 · Открытия","Scienze 1 · Scoperta","Φυσικές επ. 1 · Ανακάλυψη"],
+"Fen 2 · Canlılar":["Luonnontieteet 2 · Eliöt","Science 2 · Living things","Naturw. 2 · Lebewesen","Sciences 2 · Êtres vivants","Ciencias 2 · Seres vivos","Естествознание 2 · Живые существа","Scienze 2 · Esseri viventi","Φυσικές επ. 2 · Έμβια όντα"],
+"Fen 3 · Kayaçlar":["Luonnontieteet 3 · Kivet","Science 3 · Rocks","Naturw. 3 · Gesteine","Sciences 3 · Roches","Ciencias 3 · Rocas","Естествознание 3 · Горные породы","Scienze 3 · Rocce","Φυσικές επ. 3 · Πετρώματα"],
+"Fen 5 · Hareket":["Luonnontieteet 5 · Liike","Science 5 · Movement","Naturw. 5 · Bewegung","Sciences 5 · Mouvement","Ciencias 5 · Movimiento","Естествознание 5 · Движение","Scienze 5 · Movimento","Φυσικές επ. 5 · Κίνηση"],
+"Fen 6 · Elektrik":["Luonnontieteet 6 · Sähkö","Science 6 · Electricity","Naturw. 6 · Strom","Sciences 6 · Électricité","Ciencias 6 · Electricidad","Естествознание 6 · Электричество","Scienze 6 · Elettricità","Φυσικές επ. 6 · Ηλεκτρισμός"],
+"Fen 7 · Toprak":["Luonnontieteet 7 · Maaperä","Science 7 · Soil","Naturw. 7 · Boden","Sciences 7 · Sol","Ciencias 7 · Suelo","Естествознание 7 · Почва","Scienze 7 · Suolo","Φυσικές επ. 7 · Έδαφος"],
+"Fen 8 · Yaşam alanı":["Luonnontieteet 8 · Elinympäristö","Science 8 · Habitats","Naturw. 8 · Lebensräume","Sciences 8 · Milieux de vie","Ciencias 8 · Hábitats","Естествознание 8 · Среда обитания","Scienze 8 · Habitat","Φυσικές επ. 8 · Βιότοποι"],
+"Harf tanıma":["Kirjaimen tunnistus","Letter recognition","Buchstaben erkennen","Reconnaître les lettres","Reconocer letras","Узнавание букв","Riconoscere le lettere","Αναγνώριση γραμμάτων"],
+"Resmin adını bulma":["Kuvan nimen löytäminen","Finding the picture's name","Bild und Wort","Trouver le nom de l'image","Nombre de la imagen","Название картинки","Trovare il nome dell'immagine","Όνομα εικόνας"],
+"{n} öğrenci":["{n} oppilasta","{n} pupils","{n} Kinder","{n} élèves","{n} alumnos","учеников: {n}","{n} alunni","{n} μαθητές"],
 "En fazla 17 soru: her görev türünden 5'er soru; matematikte ayrıca 2 kısa büyüklük sorusu. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Cevap doğruysa yeşil tik, yanlışsa kırmızı çarpı görünür.":["Enintään 17 kysymystä: 5 kysymystä kustakin tehtävätyypistä; matematiikassa lisäksi 2 lyhyttä kokokysymystä. Jokaisesta kysymyksestä tallennetaan vastauksen oikeellisuus ja vastausaika. Oikeasta vastauksesta näkyy vihreä merkki, väärästä punainen rasti.","Up to 17 questions: 5 from each task type; maths also has 2 short size questions. For each question the app records whether the answer is correct and how long it took. A green tick appears for a correct answer and a red cross for a wrong one.","Höchstens 17 Fragen: je 5 Fragen pro Aufgabentyp; in Mathematik zusätzlich 2 kurze Größenfragen. Bei jeder Frage wird gespeichert, ob die Antwort richtig ist und wie lange sie gedauert hat. Bei einer richtigen Antwort erscheint ein grüner Haken, bei einer falschen ein rotes Kreuz.","17 questions au maximum : 5 par type de tâche ; en mathématiques, 2 courtes questions de taille en plus. Pour chaque question, l'application enregistre si la réponse est juste et le temps de réponse. Une coche verte s'affiche si la réponse est juste, une croix rouge si elle est fausse.","Como máximo 17 preguntas: 5 de cada tipo de tarea; en matemáticas, además, 2 preguntas breves de tamaño. En cada pregunta se guarda si la respuesta es correcta y el tiempo de respuesta. Si la respuesta es correcta aparece una marca verde; si es incorrecta, una cruz roja.","Не более 17 вопросов: по 5 на каждый вид заданий; в математике ещё 2 коротких вопроса о размере. Для каждого вопроса сохраняются правильность ответа и время ответа. При верном ответе появляется зелёная галочка, при неверном — красный крестик.","Al massimo 17 domande: 5 per ogni tipo di attività; in matematica anche 2 brevi domande sulla grandezza. Per ogni domanda si registrano la correttezza della risposta e il tempo impiegato. Se la risposta è giusta appare un segno verde, se è sbagliata una croce rossa.","Έως 17 ερωτήσεις: 5 από κάθε είδος δραστηριότητας· στα μαθηματικά και 2 σύντομες ερωτήσεις μεγέθους. Σε κάθε ερώτηση καταγράφεται αν η απάντηση είναι σωστή και ο χρόνος απάντησης. Για σωστή απάντηση εμφανίζεται πράσινο τικ, για λάθος κόκκινο Χ."],
 "Cevaptan sonra çocuğa doğru (✓) ya da yanlış (✗) göster":["Näytä lapselle vastauksen jälkeen oikein (✓) tai väärin (✗)","After each answer, show the child correct (✓) or wrong (✗)","Dem Kind nach jeder Antwort richtig (✓) oder falsch (✗) zeigen","Après chaque réponse, montrer à l'enfant juste (✓) ou faux (✗)","Tras cada respuesta, mostrar al niño correcto (✓) o incorrecto (✗)","После ответа показывать ребёнку: верно (✓) или неверно (✗)","Dopo ogni risposta mostrare al bambino giusto (✓) o sbagliato (✗)","Μετά από κάθε απάντηση να φαίνεται στο παιδί σωστό (✓) ή λάθος (✗)"],
 "İşareti kaldırırsanız çocuk yalnızca mavi bir nokta ve \"kaydedildi\" yazısını görür. Ölçüm sırasında ayarı değiştirmeyin; sonuçlar karşılaştırılamaz.":["Jos poistat valinnan, lapsi näkee vain sinisen pisteen ja tekstin ”tallennettu”. Älä vaihda asetusta mittausjakson aikana; tuloksia ei voi silloin verrata.","If you untick this, the child sees only a blue dot and the word “saved”. Do not change the setting during a measurement period; the results could not be compared.","Ohne Häkchen sieht das Kind nur einen blauen Punkt und das Wort „gespeichert“. Ändern Sie die Einstellung nicht während der Messphase; die Ergebnisse wären nicht vergleichbar.","Si vous décochez, l'enfant voit seulement un point bleu et le mot « enregistré ». Ne changez pas ce réglage pendant la période de mesure ; les résultats ne seraient plus comparables.","Si quita la marca, el niño solo ve un punto azul y la palabra «guardado». No cambie el ajuste durante el periodo de medición; los resultados no serían comparables.","Если снять отметку, ребёнок увидит только синюю точку и слово «сохранено». Не меняйте настройку в период измерений: результаты нельзя будет сравнить.","Se toglie il segno, il bambino vede solo un punto blu e la parola «registrato». Non cambi l'impostazione durante il periodo di misura; i risultati non sarebbero confrontabili.","Αν αφαιρέσετε την επιλογή, το παιδί βλέπει μόνο μια μπλε κουκκίδα και τη λέξη «καταγράφηκε». Μην αλλάζετε τη ρύθμιση κατά την περίοδο μέτρησης· τα αποτελέσματα δεν θα είναι συγκρίσιμα."],
@@ -403,7 +450,6 @@ const SOZLUK={
 "Sınıf kodunu yazın, örneğin 4A.":["Kirjoita luokan koodi, esimerkiksi 4A.","Enter the class code, for example 4A.","Geben Sie den Klassencode ein, zum Beispiel 4A.","Saisissez le code de la classe, par exemple 4A.","Escriba el código de la clase, por ejemplo 4A.","Введите код класса, например 4A.","Inserisca il codice della classe, per esempio 4A.","Γράψτε τον κωδικό της τάξης, για παράδειγμα 4A."],
 "Sayıları kontrol edin.":["Tarkista luvut.","Please check the numbers.","Bitte prüfen Sie die Zahlen.","Vérifiez les nombres.","Compruebe los números.","Проверьте числа.","Controlli i numeri.","Ελέγξτε τους αριθμούς."],
 "Öğrenci sayısı sıra sayısından fazla. Bazı kodlar sırasız kalacak. Devam edilsin mi?":["Oppilaita on enemmän kuin paikkoja. Osa koodeista jää ilman paikkaa. Jatketaanko?","There are more pupils than seats. Some codes will have no seat. Continue?","Es gibt mehr Kinder als Plätze. Einige Codes bleiben ohne Platz. Fortfahren?","Il y a plus d'élèves que de places. Certains codes n'auront pas de place. Continuer ?","Hay más alumnos que asientos. Algunos códigos quedarán sin asiento. ¿Continuar?","Учеников больше, чем мест. Некоторые коды останутся без места. Продолжить?","Ci sono più alunni che posti. Alcuni codici resteranno senza posto. Continuare?","Οι μαθητές είναι περισσότεροι από τις θέσεις. Μερικοί κωδικοί θα μείνουν χωρίς θέση. Να συνεχίσουμε;"],
-"Mevcut sınıf ve bütün veriler silinip yeni sınıf oluşturulacak. Emin misiniz?":["Nykyinen luokka ja kaikki tiedot poistetaan ja luodaan uusi luokka. Oletko varma?","The current class and all data will be deleted and a new class created. Are you sure?","Die aktuelle Klasse und alle Daten werden gelöscht und eine neue Klasse wird angelegt. Sind Sie sicher?","La classe actuelle et toutes les données seront supprimées et une nouvelle classe sera créée. Êtes-vous sûr ?","Se borrarán la clase actual y todos los datos, y se creará una clase nueva. ¿Está seguro?","Текущий класс и все данные будут удалены, и будет создан новый класс. Вы уверены?","La classe attuale e tutti i dati verranno eliminati e sarà creata una nuova classe. È sicuro?","Η τρέχουσα τάξη και όλα τα δεδομένα θα διαγραφούν και θα δημιουργηθεί νέα τάξη. Είστε σίγουροι;"],
 "{c} · kod listesi":["{c} · koodiluettelo","{c} · code list","{c} · Codeliste","{c} · liste des codes","{c} · lista de códigos","{c} · список кодов","{c} · elenco dei codici","{c} · λίστα κωδικών"],
 "Bu kâğıt öğretmende kalır. Adlar sisteme girilmez.":["Tämä paperi jää opettajalle. Nimiä ei syötetä järjestelmään.","This sheet stays with the teacher. Names are not entered into the system.","Dieses Blatt bleibt bei der Lehrkraft. Namen werden nicht in das System eingegeben.","Cette feuille reste chez l'enseignant. Les noms ne sont pas saisis dans le système.","Esta hoja se queda con el docente. Los nombres no se introducen en el sistema.","Этот лист остаётся у учителя. Имена в систему не вводятся.","Questo foglio resta all'insegnante. I nomi non vengono inseriti nel sistema.","Αυτό το φύλλο μένει στον εκπαιδευτικό. Τα ονόματα δεν εισάγονται στο σύστημα."],
 "Kod":["Koodi","Code","Code","Code","Código","Код","Codice","Κωδικός"],
@@ -523,7 +569,6 @@ const SOZLUK={
 "Görev cevaplarını CSV olarak indir":["Lataa tehtävävastaukset (CSV)","Download task answers (CSV)","Antworten herunterladen (CSV)","Télécharger les réponses (CSV)","Descargar respuestas (CSV)","Скачать ответы (CSV)","Scarica le risposte (CSV)","Λήψη απαντήσεων (CSV)"],
 "Bütün verileri sil":["Poista kaikki tiedot","Delete all data","Alle Daten löschen","Supprimer toutes les données","Borrar todos los datos","Удалить все данные","Elimina tutti i dati","Διαγραφή όλων των δεδομένων"],
 "Bu uygulama ne yapar, ne yapmaz":["Mitä sovellus tekee ja mitä se ei tee","What this app does and does not do","Was diese App tut und was nicht","Ce que l'application fait et ne fait pas","Qué hace y qué no hace esta aplicación","Что это приложение делает и чего не делает","Che cosa fa e che cosa non fa questa applicazione","Τι κάνει και τι δεν κάνει αυτή η εφαρμογή"],
-"<b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır. Birkaç oturum boyunca süren belirgin bir değişiklik görürse öğretmene \"daha yakından incele\" der.":["<b>Tekee:</b> Vertaa jokaista lasta hänen omiin aiempiin suorituksiinsa. Jos selvä muutos jatkuu usean kerran ajan, sovellus ilmoittaa opettajalle: ”Tarkastele lähemmin”.","<b>Does:</b> Compares each child with their own earlier performance. If it sees a clear change that lasts over several sessions, it tells the teacher: “Look more closely”.","<b>Tut:</b> Vergleicht jedes Kind mit seinen eigenen früheren Leistungen. Zeigt sich über mehrere Sitzungen eine deutliche Veränderung, meldet sie der Lehrkraft: „Genauer hinsehen“.","<b>Fait :</b> Compare chaque enfant à ses propres performances antérieures. Si un changement net dure plusieurs séances, l'application indique à l'enseignant : « Observer de plus près ».","<b>Hace:</b> Compara a cada niño con su propio rendimiento anterior. Si ve un cambio claro que dura varias sesiones, avisa al docente: «Observar con más atención».","<b>Делает:</b> Сравнивает каждого ребёнка с его собственными прежними результатами. Если заметное изменение сохраняется несколько сеансов, сообщает учителю: «Присмотреться внимательнее».","<b>Fa:</b> Confronta ogni bambino con le proprie prestazioni precedenti. Se nota un cambiamento evidente che dura per diverse sessioni, avvisa l'insegnante: «Osservare con più attenzione».","<b>Κάνει:</b> Συγκρίνει κάθε παιδί με τις δικές του προηγούμενες επιδόσεις. Αν δει σαφή αλλαγή που διαρκεί για αρκετές συνεδρίες, λέει στον εκπαιδευτικό: «Παρατηρήστε πιο προσεκτικά»."],
 "<b>Yapmaz:</b> Tanı koymaz, duygu okumaz, yüz tanımaz, görüntü ya da ses kaydetmez, isim saklamaz. Son kararı her zaman öğretmen verir; gerekirse rehber öğretmene ya da uzmana yönlendirir.":["<b>Ei tee:</b> Ei tee diagnooseja, ei tulkitse tunteita, ei tunnista kasvoja, ei tallenna kuvaa tai ääntä eikä säilytä nimiä. Lopullisen päätöksen tekee aina opettaja, joka ohjaa lapsen tarvittaessa oppilashuoltoon tai asiantuntijalle.","<b>Does not:</b> It does not diagnose, read emotions, recognise faces, record images or sound, or store names. The teacher always makes the final decision and, if needed, refers the child to the school counsellor or a specialist.","<b>Tut nicht:</b> Sie stellt keine Diagnose, liest keine Gefühle, erkennt keine Personen am Gesicht, zeichnet weder Bild noch Ton auf und speichert keine Namen. Die letzte Entscheidung trifft immer die Lehrkraft; bei Bedarf verweist sie an die schulische Beratung oder eine Fachperson.","<b>Ne fait pas :</b> Elle ne pose pas de diagnostic, ne lit pas les émotions, ne reconnaît pas les visages, n'enregistre ni image ni son et ne conserve aucun nom. La décision finale revient toujours à l'enseignant, qui oriente si nécessaire vers le psychologue scolaire ou un spécialiste.","<b>No hace:</b> No diagnostica, no interpreta emociones, no reconoce rostros, no graba imagen ni sonido y no guarda nombres. La decisión final es siempre del docente, que si es necesario deriva al servicio de orientación escolar o a un especialista.","<b>Не делает:</b> Не ставит диагноз, не определяет эмоции, не распознаёт личность по лицу, не записывает изображение и звук, не хранит имена. Окончательное решение всегда принимает учитель; при необходимости он направляет ребёнка к школьному психологу или специалисту.","<b>Non fa:</b> Non fa diagnosi, non legge le emozioni, non riconosce i volti, non registra immagini o suoni e non conserva nomi. La decisione finale spetta sempre all'insegnante, che se necessario indirizza allo psicologo scolastico o a uno specialista.","<b>Δεν κάνει:</b> Δεν κάνει διάγνωση, δεν διαβάζει συναισθήματα, δεν αναγνωρίζει πρόσωπα, δεν καταγράφει εικόνα ή ήχο και δεν αποθηκεύει ονόματα. Την τελική απόφαση την παίρνει πάντα ο εκπαιδευτικός· αν χρειάζεται, παραπέμπει στον σχολικό ψυχολόγο ή σε ειδικό."],
 "Bu bir prototiptir. Eşik değerleri henüz çocuklarla yapılmış bir pilot çalışmayla doğrulanmamıştır.":["Tämä on prototyyppi. Raja-arvoja ei ole vielä vahvistettu lasten kanssa tehdyssä pilottitutkimuksessa.","This is a prototype. The threshold values have not yet been validated in a pilot study with children.","Dies ist ein Prototyp. Die Schwellenwerte wurden noch nicht in einer Pilotstudie mit Kindern überprüft.","Ceci est un prototype. Les valeurs seuils n'ont pas encore été validées par une étude pilote avec des enfants.","Esto es un prototipo. Los valores umbral aún no se han validado en un estudio piloto con niños.","Это прототип. Пороговые значения ещё не проверены в пилотном исследовании с детьми.","Questo è un prototipo. I valori soglia non sono ancora stati validati in uno studio pilota con bambini.","Πρόκειται για πρωτότυπο. Οι τιμές κατωφλίου δεν έχουν ακόμη επικυρωθεί με πιλοτική μελέτη με παιδιά."],
 "Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?":["Varmuuskopio ladataan ja nykyiset tiedot korvataan. Jatketaanko?","The backup will be loaded and will replace the current data. Continue?","Die Sicherung wird geladen und ersetzt die aktuellen Daten. Fortfahren?","La sauvegarde sera chargée et remplacera les données actuelles. Continuer ?","Se cargará la copia y sustituirá los datos actuales. ¿Continuar?","Резервная копия будет загружена и заменит текущие данные. Продолжить?","Il backup verrà caricato e sostituirà i dati attuali. Continuare?","Το αντίγραφο θα φορτωθεί και θα αντικαταστήσει τα τρέχοντα δεδομένα. Να συνεχίσουμε;"],
@@ -533,7 +578,6 @@ const SOZLUK={
 "Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir.":["Varoitus: tämä selain ei salli tietojen säilyttämistä; tiedot poistuvat, kun sivu suljetaan.","Warning: this browser does not allow data to be stored; the data is lost when the page is closed.","Achtung: Dieser Browser erlaubt keine Datenspeicherung; beim Schließen der Seite gehen die Daten verloren.","Attention : ce navigateur n'autorise pas la conservation des données ; elles seront perdues à la fermeture de la page.","Aviso: este navegador no permite guardar datos; se perderán al cerrar la página.","Внимание: этот браузер не разрешает хранить данные; при закрытии страницы они будут удалены.","Attenzione: questo browser non consente di conservare i dati; andranno persi alla chiusura della pagina.","Προσοχή: αυτό το πρόγραμμα περιήγησης δεν επιτρέπει αποθήκευση· τα δεδομένα χάνονται όταν κλείσει η σελίδα."],
 "Kayıtlı: {c} sınıfı, {n} kod, {t} görev oturumu, {k} kamera dersi.":["Tallennettu: luokka {c}, koodeja {n}, tehtäväkertoja {t}, kameratunteja {k}.","Saved: class {c}, codes: {n}, task sessions: {t}, camera lessons: {k}.","Gespeichert: Klasse {c}, Codes: {n}, Aufgabensitzungen: {t}, Kamerastunden: {k}.","Enregistré : classe {c}, codes : {n}, séances de tâches : {t}, cours avec caméra : {k}.","Guardado: clase {c}, códigos: {n}, sesiones de tareas: {t}, clases con cámara: {k}.","Сохранено: класс {c}, кодов: {n}, сеансов заданий: {t}, уроков с камерой: {k}.","Salvato: classe {c}, codici: {n}, sessioni svolte: {t}, lezioni con telecamera: {k}.","Αποθηκευμένα: τάξη {c}, κωδικοί: {n}, συνεδρίες: {t}, μαθήματα με κάμερα: {k}."],
 "Kayıtlı: {t} görev oturumu, {k} kamera dersi.":["Tallennettu: tehtäväkertoja {t}, kameratunteja {k}.","Saved: task sessions: {t}, camera lessons: {k}.","Gespeichert: Aufgabensitzungen: {t}, Kamerastunden: {k}.","Enregistré : séances de tâches : {t}, cours avec caméra : {k}.","Guardado: sesiones de tareas: {t}, clases con cámara: {k}.","Сохранено: сеансов заданий: {t}, уроков с камерой: {k}.","Salvato: sessioni svolte: {t}, lezioni con telecamera: {k}.","Αποθηκευμένα: συνεδρίες: {t}, μαθήματα με κάμερα: {k}."],
-"Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?":["Nykyiset tiedot poistetaan ja esimerkkitiedot ladataan. Oletko varma?","The current data will be deleted and the sample data loaded. Are you sure?","Die aktuellen Daten werden gelöscht und die Beispieldaten geladen. Sind Sie sicher?","Les données actuelles seront supprimées et les données d'exemple chargées. Êtes-vous sûr ?","Se borrarán los datos actuales y se cargarán los de ejemplo. ¿Está seguro?","Текущие данные будут удалены, и загрузятся примерные. Вы уверены?","I dati attuali verranno eliminati e saranno caricati quelli di esempio. È sicuro?","Τα τρέχοντα δεδομένα θα διαγραφούν και θα φορτωθούν τα δεδομένα παραδείγματος. Είστε σίγουροι;"],
 "Örnek veri yüklendi. \"Raporlar\" sekmesine bakabilirsiniz.":["Esimerkkitiedot ladattu. Katso välilehti ”Raportit”.","Sample data loaded. See the “Reports” tab.","Beispieldaten geladen. Sehen Sie sich den Reiter „Berichte“ an.","Données d'exemple chargées. Consultez l'onglet « Rapports ».","Datos de ejemplo cargados. Vea la pestaña «Informes».","Примерные данные загружены. Откройте вкладку «Отчёты».","Dati di esempio caricati. Veda la scheda «Rapporti».","Τα δεδομένα παραδείγματος φορτώθηκαν. Δείτε την καρτέλα «Αναφορές»."],
 "Kamera gözlemi":["Kamerahavainnointi","Camera observation","Kamerabeobachtung","Observation par caméra","Observación con cámara","Наблюдение камерой","Osservazione con telecamera","Παρατήρηση με κάμερα"],
 "Kamera görüntüsü <b>kaydedilmez</b>. Görüntü yalnızca ekranda görünür; uygulama her sıra için \"yüz görünüyor mu?\" sorusunun cevabını sayıya çevirir ve görüntüyü hemen bırakır. Yüz tanıma yapılmaz; kimin nerede oturduğunu oturma planından alır.":["Kamerakuvaa <b>ei tallenneta</b>. Kuva näkyy vain näytöllä; sovellus muuttaa jokaisen paikan kohdalla vastauksen kysymykseen ”näkyvätkö kasvot?” luvuksi ja hylkää kuvan heti. Kasvontunnistusta ei käytetä; tieto siitä, kuka istuu missäkin, tulee istumajärjestyksestä.","The camera image is <b>not recorded</b>. It is only shown on the screen; for each seat the app turns the answer to “is a face visible?” into a number and discards the image at once. There is no face recognition; who sits where comes from the seating plan.","Das Kamerabild wird <b>nicht aufgezeichnet</b>. Es ist nur auf dem Bildschirm zu sehen; die App wandelt für jeden Platz die Antwort auf „Ist ein Gesicht sichtbar?“ in eine Zahl um und verwirft das Bild sofort. Es findet keine Gesichtserkennung von Personen statt; wer wo sitzt, kommt aus dem Sitzplan.","L'image de la caméra <b>n'est pas enregistrée</b>. Elle s'affiche seulement à l'écran ; pour chaque place, l'application transforme en chiffre la réponse à « un visage est-il visible ? » et abandonne aussitôt l'image. Il n'y a pas de reconnaissance faciale ; le plan de classe indique qui est assis où.","La imagen de la cámara <b>no se graba</b>. Solo se ve en la pantalla; para cada asiento, la aplicación convierte en un número la respuesta a «¿se ve una cara?» y descarta la imagen al instante. No hay reconocimiento facial; quién se sienta en cada sitio se toma del plano de asientos.","Изображение с камеры <b>не сохраняется</b>. Оно видно только на экране; для каждого места приложение превращает ответ на вопрос «видно ли лицо?» в число и сразу отбрасывает изображение. Распознавания личности по лицу нет; кто где сидит, берётся из плана рассадки.","L'immagine della telecamera <b>non viene registrata</b>. Si vede solo sullo schermo; per ogni posto l'applicazione trasforma in un numero la risposta a «si vede un volto?» e scarta subito l'immagine. Non c'è riconoscimento facciale; chi siede dove si ricava dalla disposizione dei posti.","Η εικόνα της κάμερας <b>δεν αποθηκεύεται</b>. Φαίνεται μόνο στην οθόνη· για κάθε θέση η εφαρμογή μετατρέπει σε αριθμό την απάντηση στο «φαίνεται πρόσωπο;» και απορρίπτει αμέσως την εικόνα. Δεν γίνεται αναγνώριση προσώπου· το ποιος κάθεται πού προκύπτει από το πλάνο θέσεων."],
@@ -591,11 +635,42 @@ function sabitMetin(){
   $$('[data-t]').forEach(e=>{if(e._t===undefined)e._t=e.innerHTML;e.innerHTML=T(e._t)});
 }
 
-function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],fenUnite:[1,2],sosUnite:[1,2],isaret:true,sample:false}}
+function blank(){return {cls:null,pupils:[],plan:{},planOk:null,focus:[],focusCam:{},cams:{A:{dev:'',from:1,to:3,q:null},B:{dev:'',from:4,to:6,q:null}},camSessions:[],taskSessions:[],fenUnite:[1,2],sosUnite:[1,2],hbUnite:[1,2],harfGrup:[1,2,3],isaret:true,sample:false,id:'s'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36)}}
 let S;
 let memOnly=false;
-function load(){try{const t=localStorage.getItem(LS);S=t?Object.assign(blank(),JSON.parse(t)):blank()}catch(e){memOnly=true;S=blank()}}
-function save(){if(memOnly)return;try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){memOnly=true}}
+let DIGER=[]; // seçili olmayan sınıflar
+/* Kayıt yerini az kullanmak için cevaplar ve kamera sıraları kısa dizi olarak yazılır; açılırken eski hâline çevrilir. Eski kayıtlar da okunur. */
+const kisaI=i=>{const a=[i.type,i.operand,i.alt,i.correct?1:0,i.rt,i.missed?1:0,i.hava??null,i.arac||0,i.deg?1:0];while(a.length>5&&!a.at(-1))a.pop();return a};
+const uzunI=a=>Array.isArray(a)?{type:a[0],operand:a[1],alt:a[2],correct:!!a[3],rt:a[4],missed:!!a[5],...(a[6]!=null?{hava:a[6],arac:a[7]||''}:{}),...(a[8]?{deg:1}:{})}:a;
+const kisaS=x=>[x.code,x.focus?1:0,+x.visPct.toFixed(3),x.awayCount,x.medReturn==null?null:+x.medReturn.toFixed(2)];
+const uzunS=a=>Array.isArray(a)?{code:a[0],focus:!!a[1],visPct:a[2],awayCount:a[3],medReturn:a[4]}:a;
+const cevir=(o,f)=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,f(v)]));
+const paketle=s=>({...s,taskSessions:s.taskSessions.map(t=>({...t,items:t.items.map(kisaI)})),camSessions:s.camSessions.map(c=>({...c,seats:cevir(c.seats,kisaS)}))});
+const ac=o=>{const s=Object.assign(blank(),o);s.taskSessions=s.taskSessions.map(t=>({...t,items:t.items.map(uzunI)}));s.camSessions=s.camSessions.map(c=>({...c,seats:cevir(c.seats,uzunS)}));return s};
+let doluUyari=false;
+function yaz(k,v){if(memOnly)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!doluUyari){doluUyari=true;setTimeout(()=>alert(T('Son sonuç kaydedilemedi: Tarayıcının kayıt yeri dolmuş olabilir. Sayfayı kapatmadan "6 · Veri" sekmesinden yedek alın.')),50)}}}
+function load(){try{const t=localStorage.getItem(LS),d=localStorage.getItem(LS_D);S=t?ac(JSON.parse(t)):blank();DIGER=d?JSON.parse(d).map(ac).filter(x=>x.id!==S.id):[]}catch(e){memOnly=true;S=blank();DIGER=[]}}
+function save(){yaz(LS,paketle(S))}
+function saveHepsi(){yaz(LS_D,DIGER.map(paketle));save()}
+const siniflar=()=>[S,...DIGER].filter(s=>s.cls).sort((a,b)=>(a.sample?1:0)-(b.sample?1:0)||a.cls.grade-b.cls.grade||(a.cls.code<b.cls.code?-1:1));
+const sinifEtiket=s=>s.cls.code+(s.sample?' ('+T('örnek')+')':'');
+/* Seçili sınıfı değiştirir; öbürü olduğu gibi saklanır */
+function sinifGec(id){
+  if(id===S.id)return true;const i=DIGER.findIndex(x=>x.id===id);if(i<0)return false;
+  if(LESSON){alert(T('Önce süren kamera dersini bitirin.'));sinifSecici();return false}
+  const y=DIGER.splice(i,1)[0];if(S.cls)DIGER.push(S);S=y;saveHepsi();sinifDegisti();return true;
+}
+function sinifDegisti(){
+  if(CAM.A||CAM.B){stopCams();$('#camPanels').innerHTML='';$('#camCtl').hidden=true;camMsg('')}
+  selCode=null;selSeat=null;selDers='mat';sonDers=null;$('#lessonSummary').innerHTML='';$('#selReport').value='sinif';
+  camForm();refreshSampleBar();const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif');
+}
+function sinifSecici(){
+  const L=siniflar(),e=$('#selSinif');e.hidden=L.length<2;e.innerHTML=L.map(s=>'<option value="'+s.id+'"'+(s.id===S.id?' selected':'')+'>'+esc(sinifEtiket(s))+'</option>').join('');
+  $('#sinifKart').hidden=!L.length;$('#yeniNot').hidden=!L.length;$('#yeniBaslik').textContent=T(L.length?'Yeni sınıf ekle':'Sınıf');
+  $('#sinifList').innerHTML=L.map(s=>'<button data-s="'+s.id+'" class="'+(s.id===S.id?'on':'')+'">'+esc(sinifEtiket(s))+'<br><span class="small">'+T('{n} öğrenci',{n:s.pupils.length})+'</span></button>').join('');
+  $$('#sinifList button').forEach(b=>b.onclick=()=>sinifGec(b.dataset.s));
+}
 load();
 
 /* ---------- sekmeler ---------- */
@@ -611,8 +686,9 @@ function showTab(id){
   window.scrollTo(0,0);
 }
 $$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-function refreshSampleBar(){$('#sampleBar').hidden=!S.sample}
-$('#btnClearSample').onclick=()=>{if(confirm(T('Örnek veri silinsin mi?'))){S=blank();save();refreshSampleBar();showTab('sinif')}};
+function refreshSampleBar(){$('#sampleBar').hidden=!S.sample;sinifSecici()}
+$('#selSinif').onchange=e=>sinifGec(e.target.value);
+$('#btnClearSample').onclick=()=>{if(confirm(T('Örnek veri silinsin mi?'))){S=DIGER.length?DIGER.pop():blank();saveHepsi();sinifDegisti();showTab('sinif')}};
 
 /* ---------- 1 sınıf ---------- */
 function per(){return S.cls&&S.cls.per||1}
@@ -630,9 +706,11 @@ $('#btnCreate').onclick=()=>{
   if(!code){alert(T('Sınıf kodunu yazın, örneğin 4A.'));return}
   if(!(n>=1&&n<=60&&r>=1&&r<=10&&dz>=1&&dz<=5)){alert(T('Sayıları kontrol edin.'));return}
   if(n>r*c&&!confirm(T('Öğrenci sayısı sıra sayısından fazla. Bazı kodlar sırasız kalacak. Devam edilsin mi?')))return;
-  if((S.cls||S.taskSessions.length)&&!confirm(T('Mevcut sınıf ve bütün veriler silinip yeni sınıf oluşturulacak. Emin misiniz?')))return;
-  S=blank();createClass(code,g,n,r,dz,per);save();refreshSampleBar();renderClass();
+  if(siniflar().some(s=>!s.sample&&s.cls.code===code)){alert(T('{c} sınıfı zaten var. Başka bir kod yazın.',{c:code}));return}
+  if(LESSON){alert(T('Önce süren kamera dersini bitirin.'));return}
+  if(S.cls)DIGER.push(S);S=blank();createClass(code,g,n,r,dz,per);saveHepsi();$('#inCls').value='';sinifDegisti();
 };
+$('#btnSinifSil').onclick=()=>{if(!S.cls||LESSON||!confirm(T('{c} sınıfı bütün kayıtlarıyla silinecek ve geri alınamaz. Önce yedek aldınız mı? Silinsin mi?',{c:S.cls.code})))return;S=DIGER.length?DIGER.pop():blank();saveHepsi();sinifDegisti()};
 $('#btnAddPupil').onclick=()=>{if(!S.cls)return;let i=S.pupils.length+1;let code;do{code=S.cls.code+'-'+pad2(i++)}while(S.pupils.includes(code));S.pupils.push(code);save();renderClass()};
 $('#btnPrintCodes').onclick=()=>{
   $('#codeSheet').innerHTML='<h2>'+T('{c} · kod listesi',{c:esc(S.cls.code)})+'</h2><p class="small">'+T('Bu kâğıt öğretmende kalır. Adlar sisteme girilmez.')+'</p><table><tr><th>'+T('Kod')+'</th><th>'+T('Ad Soyad (elle yazın)')+'</th></tr>'+S.pupils.map(p=>'<tr><td style="width:110px;font-weight:800">'+p+'</td><td style="height:30px"></td></tr>').join('')+'</table>';
@@ -642,7 +720,6 @@ function renderClass(){
   refreshSampleBar();
   const has=!!S.cls;$('#clsInfo').hidden=!has;
   if(!has)return;
-  $('#inCls').value=S.cls.code;$('#inGrade').value=S.cls.grade;$('#inN').value=S.pupils.length;$('#inRows').value=S.cls.rows;$('#inDesks').value=dz();$('#inPer').value=per();
   $('#clsTitle').textContent=T('{c} · {s} · {n} öğrenci · {d} dizi × {r} sıra, her sırada {p} öğrenci',{c:S.cls.code,s:sinifAd(S.cls.grade),n:S.pupils.length,d:dz(),r:S.cls.rows,p:per()});
   $('#codeList').innerHTML=S.pupils.map(p=>'<button disabled>'+p+'</button>').join('');
 }
@@ -696,6 +773,22 @@ const TYPES={
   yazim:{ad:'Doğru yazımı bulma',alan:'yazma',soru:'Hangisi doğru yazılmış?',sure:40,bilgi:1},
   harf:{ad:'Harfleri sıraya koyma',alan:'yazma',soru:'Kelimeye bak, aklında tut, harfleri sıraya koy.',sure:60,bilgi:1},
   kopya:{ad:'Bakarak yazma',alan:'yazma',soru:'Kelimeye bak ve çizginin üzerine yaz.',sure:90,bilgi:1},
+  harfbul:{ad:'Harf tanıma',alan:'okuma',soru:'Aynı harfi bul.',sure:20,bilgi:1},
+  resim:{ad:'Resmin adını bulma',alan:'okuma',soru:'Resmin adı hangisi?',sure:30,bilgi:1},
+  hb1:{ad:"Hayat 1 · Okul",alan:'hayat',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  hb2:{ad:"Hayat 2 · Sağlık",alan:'hayat',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  hb3:{ad:"Hayat 3 · Aile",alan:'hayat',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  hb4:{ad:"Hayat 4 · Ülkem",alan:'hayat',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  hb5:{ad:"Hayat 5 · Doğa",alan:'hayat',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  hb6:{ad:"Hayat 6 · Bilim",alan:'hayat',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu1:{ad:"Fen 1 · Keşif",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu2:{ad:"Fen 2 · Canlılar",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu3:{ad:"Fen 3 · Kayaçlar",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu4:{ad:"Fen 4 · Madde",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu5:{ad:"Fen 5 · Hareket",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu6:{ad:"Fen 6 · Elektrik",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu7:{ad:"Fen 7 · Toprak",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
+  fu8:{ad:"Fen 8 · Yaşam alanı",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
   fen1:{ad:"Fen 1 · Dünya",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
   fen2:{ad:"Fen 2 · Besinler",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
   fen3:{ad:"Fen 3 · Kuvvet",alan:'fen',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
@@ -711,28 +804,38 @@ const TYPES={
   sos6:{ad:"Sosyal 6 · Haklar",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1},
   sos7:{ad:"Sosyal 7 · Ülkeler",alan:'sosyal',soru:'Doğru cevap hangisi?',sure:60,bilgi:1}
 };
-const TYPE_ORDER=['ritmik','toplama','cikarma','carpma','sayi','kelime','gercek','hece','cumle','bosluk','yazim','harf','kopya','fen1','fen2','fen3','fen4','fen5','fen6','fen7','sos1','sos2','sos3','sos4','sos5','sos6','sos7','buyukluk'];
-const GRUPLAR=[['matematik','Matematik'],['okuma','Okuma'],['yazma','Yazma'],['fen','Fen bilimleri'],['sosyal','Sosyal bilgiler']];
-/* Türkçe, fen ve sosyal bilgiler soruları 4. sınıf düzeyinde ve Türkçedir; başka sınıfta ya da başka dilde yalnızca eski görevler çıkar. */
+const TYPE_ORDER=['ritmik','toplama','cikarma','carpma','sayi','harfbul','resim','kelime','gercek','hece','cumle','bosluk','yazim','harf','kopya','hb1','hb2','hb3','hb4','hb5','hb6','fu1','fu2','fu3','fu4','fu5','fu6','fu7','fu8','fen1','fen2','fen3','fen4','fen5','fen6','fen7','sos1','sos2','sos3','sos4','sos5','sos6','sos7','buyukluk'];
+const GRUPLAR=[['matematik','Matematik'],['okuma','Okuma'],['yazma','Yazma'],['hayat','Hayat bilgisi'],['fen','Fen bilimleri'],['sosyal','Sosyal bilgiler']];
+/* Matematik dışındaki dersler Türkçedir; başka dilde yalnızca matematik ve kelime görevi çıkar. Her düzeyin kendi soruları vardır (bkz. BANKA ve DUZEY). */
 const DERSLER={
   mat:{ad:'Matematik',acik:'Ritmik sayma, toplama, çıkarma, çarpma, sayı karşılaştırma ve 2 kısa büyüklük sorusu. Yaklaşık 2 dakika.'},
-  oku:{ad:'Türkçe · okuma',acik:'Kelime ayırt etme, gerçek kelimeyi bulma, hece sayma, cümle okuma, boşluk doldurma. Yaklaşık 3 dakika.'},
-  yaz:{ad:'Türkçe · yazma',acik:'Doğru yazımı bulma, harfleri sıraya koyma, bakarak yazma. Yaklaşık 4 dakika. Bakarak yazmada çocuk kelimeyi tablete yazar. Varsa tablet kalemi kullanın ve hep aynı araçla yaptırın. Yazılar görev bitince size bir kez gösterilir, sonra silinir.'},
+  oku:{ad:'Türkçe · okuma',acik:{1:'Harf tanıma, resmin adını bulma, kelime ayırt etme, hece sayma. Yaklaşık 3 dakika. Yalnızca öğrettiğiniz harf gruplarını işaretleyin; kelimeler o harflerden seçilir. Görevin ne istediğini çocuğa siz söyleyin.',x:'Kelime ayırt etme, gerçek kelimeyi bulma, hece sayma, cümle okuma, boşluk doldurma. Yaklaşık 3 dakika.'}},
+  yaz:{ad:'Türkçe · yazma',acik:{1:'Harfleri sıraya koyma, bakarak yazma. Yaklaşık 4 dakika. Kelimeler yalnızca işaretlediğiniz harf gruplarından seçilir. Varsa tablet kalemi kullanın ve hep aynı araçla yaptırın. Yazılar görev bitince size bir kez gösterilir, sonra silinir.',x:'Doğru yazımı bulma, harfleri sıraya koyma, bakarak yazma. Yaklaşık 4 dakika. Bakarak yazmada çocuk kelimeyi tablete yazar. Varsa tablet kalemi kullanın ve hep aynı araçla yaptırın. Yazılar görev bitince size bir kez gösterilir, sonra silinir.'}},
+  hb:{ad:'Hayat bilgisi',acik:{1:'Çocuk daha okuyamadığı için soruyu ve seçenekleri siz okuyun, çocuk resme dokunsun. Bu yüzden 1. sınıfta süre değerlendirilmez, yalnızca doğru ve yanlışa bakılır. İşlediğiniz konuları işaretleyin.',x:'Yalnızca sınıfta işlediğiniz öğrenme alanlarını işaretleyin. İşlenmemiş konudan soru gelirse çocuk bilmediği için takılır ve sonuç yanıltır.'}},
   fen:{ad:'Fen bilimleri',acik:'Yalnızca sınıfta işlediğiniz üniteleri işaretleyin. İşlenmemiş üniteden soru gelirse çocuk konuyu bilmediği için takılır ve sonuç yanıltır.'},
   sos:{ad:'Sosyal bilgiler',acik:'Yalnızca sınıfta işlediğiniz üniteleri işaretleyin. İşlenmemiş üniteden soru gelirse çocuk konuyu bilmediği için takılır ve sonuç yanıltır.'}
 };
-/* Sosyal bilgiler: 2018 programının yedi öğrenme alanı (4. sınıf bu programı 2026-2027 yılında da izliyor) */
+/* 1-3. sınıf: Maarif Modeli programları. 4. sınıf: 2018 programı (2026-2027 yılında da izleniyor). */
+const DERS_SINIF={1:['mat','oku','yaz','hb'],2:['mat','oku','yaz','hb'],3:['mat','oku','yaz','hb','fen'],4:['mat','oku','yaz','fen','sos']};
+const HARF_GRUP=["anetil","okurım","üsöydz","çbgcş","phvğfj"];
+const HAYAT=["Ben ve Okulum","Sağlığım ve Güvenliğim","Ailem ve Toplum","Yaşadığım Yer ve Ülkem","Doğa ve Çevre","Bilim, Teknoloji ve Sanat"],FEN3=["Bilimsel Keşif Yolculuğu","Canlılar Dünyasına Yolculuk","Yer Bilimciler İş Başında","Maddeyi Tanıyalım, Karıştırıp Ayıralım","Hareketi Keşfediyorum","Yaşamımızı Kolaylaştıran Elektrik","Toprağı Tanıyorum, Tarımı Keşfediyorum","Canlıların Yaşam Alanlarına Yolculuk"];
+const sinifNo=()=>S.cls?+S.cls.grade:4;
+/* Dersin işaretlenebilir üniteleri ya da harf grupları */
+const uniteler=ders=>{const g=sinifNo();return g===1&&(ders==='oku'||ders==='yaz')?HARF_GRUP.map(x=>[...x].join(' ')):ders==='hb'?HAYAT:ders==='fen'&&g===3?FEN3:UNITELER[ders]||null};
+const uniteAlani=ders=>ders==='oku'||ders==='yaz'?'harfGrup':UNITE_ALANI[ders];
+const uniteOku=ders=>{const n=(uniteler(ders)||[]).length,y=S[uniteAlani(ders)].filter(u=>u<=n);return y.length?y:[1]};
+const uniteAdi=(ders,i)=>uniteAlani(ders)==='harfGrup'?(i+1)+'. harf grubu: ':ders==='hb'?(i+1)+'. öğrenme alanı: ':(i+1)+'. ünite: ';
 const UNITELER={fen:["Yer Kabuğu ve Dünya'mızın Hareketleri","Besinlerimiz","Kuvvetin Etkileri","Maddenin Özellikleri","Aydınlatma ve Ses Teknolojileri","İnsan ve Çevre","Basit Elektrik Devreleri"],
   sos:["Birey ve Toplum","Kültür ve Miras","İnsanlar, Yerler ve Çevreler","Bilim, Teknoloji ve Toplum","Üretim, Dağıtım ve Tüketim","Etkin Vatandaşlık","Küresel Bağlantılar"]};
-const UNITE_ALANI={fen:'fenUnite',sos:'sosUnite'};
-const dersVar=()=>DIL==='tr'&&!!S.cls&&+S.cls.grade===4;
+const UNITE_ALANI={fen:'fenUnite',sos:'sosUnite',hb:'hbUnite'};
+const dersVar=()=>DIL==='tr'&&!!S.cls;
 let selDers='mat';
-const dersSimdi=()=>dersVar()?selDers:'mat';
+const dersSimdi=()=>dersVar()&&DERS_SINIF[sinifNo()].includes(selDers)?selDers:'mat';
 function rotating(g,ders){
-  if(ders==='oku')return ['kelime','gercek','hece','cumle','bosluk'];
-  if(ders==='yaz')return ['yazim','harf','kopya'];
-  if(UNITELER[ders])return S[UNITE_ALANI[ders]].map(u=>ders+u);
-  if(dersVar())return ['ritmik','toplama','cikarma','carpma','sayi'];
+  if(ders==='oku')return +g===1?['harfbul','resim','kelime','hece']:['kelime','gercek','hece','cumle','bosluk'];
+  if(ders==='yaz')return +g===1?['harf','kopya']:['yazim','harf','kopya'];
+  if(UNITE_ALANI[ders])return uniteOku(ders).map(u=>(ders==='fen'&&+g===3?'fu':ders)+u);
+  if(dersVar())return g>=2?['ritmik','toplama','cikarma','carpma','sayi']:['ritmik','toplama','cikarma','sayi'];
   return g>=2?['ritmik','toplama','cikarma','carpma','sayi','kelime']:['ritmik','toplama','cikarma','sayi','kelime']}
 function sessionTypes(code,g,ders){
   ders=ders||dersSimdi();
@@ -1099,35 +1202,513 @@ sos7:[["Hangi ülke Türkiye'nin komşusudur?","Yunanistan","Japonya","Brezilya"
 ["Dünya'nın küçük, yuvarlak modeline ne denir?","küre","kroki","pusula"],
 ["23 Nisan'da başka ülkelerden çocuklar ülkemize ne için gelir?","çocuk şenliği için","kar tatili için","yazılı sınav için"]]
 };
+/* ---------- 1, 2 ve 3. sınıf soru bankası ----------
+   Seçenekli sorularda ilk seçenek doğru cevaptır. 1. sınıf hayat bilgisinde seçenek "resim kelime" biçimindedir. */
+const DUZEY={
+1:{resim:[["at","🐴"],["et","🥩"],["el","✋"],["lale","🌷"],["nine","👵"],["elma","🍎"],["inek","🐄"],["okul","🏫"],["kalem","✏️"],["limon","🍋"],["armut","🍐"],["kar","❄️"],["tren","🚂"],["arı","🐝"],["kulak","👂"],["marul","🥬"],["koala","🐨"],["su","💧"],["ay","🌙"],["muz","🍌"],["ayı","🐻"],["saat","⏰"],["yıldız","⭐"],["kedi","🐱"],["üzüm","🍇"],["ördek","🦆"],["aslan","🦁"],["yumurta","🥚"],["domates","🍅"],["yılan","🐍"],["kiraz","🍒"],["mısır","🌽"],["tırtıl","🐛"],["süt","🥛"],["balık","🐟"],["bulut","☁️"],["çilek","🍓"],["çiçek","🌸"],["gemi","🚢"],["göz","👁️"],["güneş","☀️"],["araba","🚗"],["bisiklet","🚲"],["bebek","👶"],["gözlük","👓"],["şeker","🍬"],["kelebek","🦋"],["karınca","🐜"],["gitar","🎸"],["uçak","✈️"],["kuş","🐦"],["top","⚽"],["kitap","📖"],["ev","🏠"],["fil","🐘"],["tavuk","🐔"],["ağaç","🌳"],["köpek","🐶"],["hediye","🎁"],["havuç","🥕"],["peynir","🧀"],["fare","🐭"],["yaprak","🍃"],["tavşan","🐰"],["horoz","🐓"]],
+benzer:{"b":"dp","d":"bp","p":"bd","m":"nr","n":"mu","u":"ün","ü":"uö","o":"öa","ö":"oü","ı":"il","i":"ıl","s":"şz","ş":"sç","c":"çe","ç":"cş","g":"ğy","ğ":"gy","a":"eo","e":"ac","t":"fl","f":"tl","k":"ht","h":"kn","l":"ıt","r":"nv","v":"yu","y":"vg","z":"sn","j":"iy"},
+farkli:[["at","et"],["el","al"],["ana","ata"],["anne","nine"],["il","el"],["ela","ala"],["tel","tek"],["nane","nine"],["kar","kır"],["kol","kul"],["nar","kar"],["ok","ak"],["kim","kin"],["mor","mar"],["kale","kule"],["kum","mum"],["okul","okur"],["dar","dal"],["söz","süz"],["sol","sal"],["dün","dön"],["yaz","yas"],["düz","diz"],["yol","yıl"],["oda","ada"],["bal","dal"],["baş","boş"],["gel","gül"],["diş","dış"],["bir","dir"],["baba","dede"],["çam","cam"],["buz","boz"],["ev","av"],["pas","bas"],["dağ","bağ"],["hal","hol"],["kap","kep"],["top","tap"],["fal","fil"]],
+ayni:["ana","ata","el","et","lale","nine","kar","kol","elma","okul","inek","arı","süt","ayı","masa","saat","kedi","yol","bal","gemi","baba","çam","kuş","top","ev","fil","dağ","kapı"],
+hece:["at","el","lale","nine","anne","nane","kar","kol","elma","okul","inek","kalem","limon","arı","makarna","süt","su","masa","kedi","saat","domates","yumurta","üzüm","balık","bulut","çiçek","araba","kelebek","gemi","bisiklet","top","ev","kitap","ağaç","tavuk","hediye","pencere"],
+harf:["ana","ata","tel","nane","lale","anne","nine","alet","tane","inat","okul","kalem","elma","kale","nar","kar","kol","inek","erik","limon","arı","kum","mum","kulak","süt","saat","masa","sıra","yol","yaz","kedi","oda","dede","yüz","tuz","üzüm","bal","bulut","gece","baba","gemi","çilek","kuş","çam","top","kitap","hava","dağ","ağaç","fil","fare","kapı"],
+kopya:["at","el","et","ana","ata","nane","lale","anne","nine","tel","ok","kar","kol","okul","elma","nar","arı","kum","mum","inek","su","süt","ay","masa","kedi","yol","oda","dede","muz","bal","kuş","gemi","baba","çam","göz","top","ev","dağ","fil","kapı"],
+hb1:[["Okulda dersi kim anlatır?","👩‍🏫 öğretmen","👨‍🍳 aşçı","👮 polis"],
+["Yazıyı ne ile yazarız?","✏️ kalem","🥄 kaşık","🔑 anahtar"],
+["Kitaplarımızı okula neyle götürürüz?","🎒 çanta","🛏️ yatak","🎈 balon"],
+["Ders görmek için nereye gideriz?","🏫 okul","🏥 hastane","⛺ çadır"],
+["Sınıfta söz almak için ne yaparız?","✋ parmak kaldırırız","🏃 koşarız","😴 uyuruz"],
+["Teneffüste hangisiyle oynayabiliriz?","⚽ top","🔪 bıçak","🔥 ateş"],
+["Çöpümüzü nereye atarız?","🗑️ çöp kutusu","🎒 çanta","🛏️ yatak"],
+["Hangi yüz mutludur?","😀 mutlu","😢 üzgün","😠 kızgın"],
+["Okulda en çok kitap nerededir?","📚 kütüphane","🚿 banyo","🚌 otobüs"],
+["Kâğıdı ne ile keseriz?","✂️ makas","📖 kitap","✏️ kalem"]],
+hb2:[["Hangisi dişlerimize ve sağlığımıza iyi gelir?","🍎 elma","🍭 lolipop","🍬 şeker"],
+["Dişlerimizi en çok hangisi çürütür?","🍬 şeker","🥛 süt","🍎 elma"],
+["Bize kırmızı ışık yanınca ne yaparız?","✋ dururuz","🏃 koşarız","🚶 yürürüz"],
+["Hangi renk ışıkta karşıya geçeriz?","💚 yeşil","❤️ kırmızı","💛 sarı"],
+["Hastalanınca bizi kim iyileştirir?","👩‍⚕️ doktor","👨‍🍳 aşçı","👨‍🚒 itfaiyeci"],
+["Yangın çıkınca hangi araç gelir?","🚒 itfaiye","🚌 otobüs","🚜 traktör"],
+["Hasta birini hastaneye hangi araç götürür?","🚑 ambulans","🚜 traktör","🚂 tren"],
+["Gece dinlenmek için ne yaparız?","😴 uyuruz","🏃 koşarız","⚽ top oynarız"],
+["Ellerimizi ne ile yıkarız?","💧 su","🔥 ateş","🍯 bal"],
+["Hangisiyle oynamak tehlikelidir?","🔪 bıçak","⚽ top","🎈 balon"]],
+hb3:[["Ailemizle nerede yaşarız?","🏠 ev","🏫 okul","🏥 hastane"],
+["Sofraya hangisini koyarız?","🍽️ tabak","⚽ top","👟 ayakkabı"],
+["Bize hediye verilince ne deriz?","🎁 teşekkür ederim","🌙 iyi geceler","👋 güle güle"],
+["Sabah kalkınca ne deriz?","☀️ günaydın","🌙 iyi geceler","👋 hoşça kal"],
+["Gece yatarken ne deriz?","🌙 iyi geceler","☀️ günaydın","🎂 iyi ki doğdun"],
+["Hangisi ailenin en yaşlısıdır?","👵 nine","👶 bebek","👧 çocuk"],
+["Evde hangi işi biz yapabiliriz?","📚 kitaplarımızı toplamak","🚗 araba sürmek","🔥 ocağı yakmak"],
+["Doğum gününde hangisini keseriz?","🎂 pasta","📖 kitap","👕 gömlek"],
+["Evden ayrılan birine ne deriz?","👋 güle güle","☀️ günaydın","🎂 iyi ki doğdun"],
+["Yemek yaparken aileye hangisi gerekir?","🍳 tava","🚲 bisiklet","☂️ şemsiye"]],
+hb4:[["Bayrağımız hangi renktedir?","❤️ kırmızı","💙 mavi","💚 yeşil"],
+["Bayrağımızda hangisi vardır?","⭐ yıldız","🌳 ağaç","🐟 balık"],
+["23 Nisan kimlerin bayramıdır?","👧 çocukların","👨‍🌾 çiftçilerin","👨‍🚒 itfaiyecilerin"],
+["Bayramda sınıfımızı ne ile süsleriz?","🎈 balon","🗑️ çöp","👟 ayakkabı"],
+["Fırından ne alırız?","🍞 ekmek","💊 ilaç","📚 kitap"],
+["Eczaneden ne alırız?","💊 ilaç","🍞 ekmek","👟 ayakkabı"],
+["Şehirde insanları hangisi taşır?","🚌 otobüs","🚜 traktör","🚒 itfaiye"],
+["Tarlayı hangi araç sürer?","🚜 traktör","🚌 otobüs","🚢 gemi"],
+["Bayramda misafire ne ikram ederiz?","🍬 şeker","🔑 anahtar","✏️ kalem"],
+["Denizde hangisiyle yolculuk ederiz?","🚢 gemi","🚂 tren","🚲 bisiklet"]],
+hb5:[["Gündüz bizi ne ısıtır?","☀️ Güneş","🌙 Ay","⭐ yıldız"],
+["Gece gökyüzünde hangisini görürüz?","🌙 Ay","☀️ Güneş","🌈 gökkuşağı"],
+["Biz hangisinin üzerinde yaşarız?","🌍 Dünya","🌙 Ay","☀️ Güneş"],
+["Hangisi bir bitkidir?","🌳 ağaç","🐱 kedi","🚗 araba"],
+["Hangisi bir hayvandır?","🐟 balık","🌷 lale","⚽ top"],
+["Hangisi canlı değildir?","🚗 araba","🐶 köpek","🌳 ağaç"],
+["Yağmur yağınca ne kullanırız?","☂️ şemsiye","🕶️ güneş gözlüğü","🎈 balon"],
+["Kâğıt kutusuna hangisini atarız?","📰 gazete","🍌 muz","🔋 pil"],
+["Süt hangi hayvandan gelir?","🐄 inek","🐟 balık","🐝 arı"],
+["Balı hangi hayvan yapar?","🐝 arı","🐄 inek","🐔 tavuk"]],
+hb6:[["Uzaktaki biriyle ne ile konuşuruz?","📱 telefon","✏️ kalem","🍎 elma"],
+["Resim yaparken ne kullanırız?","🎨 boya","🔑 anahtar","🥄 kaşık"],
+["Hangisi bir müzik aletidir?","🎸 gitar","🔨 çekiç","📖 kitap"],
+["Sabah bizi hangisi uyandırır?","⏰ çalar saat","☂️ şemsiye","🍽️ tabak"],
+["Hangisi havada gider?","✈️ uçak","🚢 gemi","🚂 tren"],
+["Hangisi rayların üstünde gider?","🚂 tren","🚢 gemi","✈️ uçak"],
+["Ne ile fotoğraf çekeriz?","📷 fotoğraf makinesi","🔨 çekiç","🥄 kaşık"],
+["Karanlıkta hangisi ışık verir?","🔦 el feneri","📖 kitap","👟 ayakkabı"],
+["Şarkıcı hangisini kullanır?","🎤 mikrofon","🔨 çekiç","🍴 çatal"],
+["Yıldızlara ne ile bakarız?","🔭 teleskop","🎸 gitar","⏰ saat"]]},
+2:{gercek:["elma","masa","kapı","kedi","okul","balık","çanta","kuzu","limon","bebek","silgi","araba","deniz","tavuk","çilek","sabun","kaşık","fare","köpek","çorba","bahçe","kalem","tabak","yaprak","uçak","kazak","horoz","tilki","bayrak","bulut"],
+uydurma:["emla","sıpo","pıkat","kidel","lokus","lıbak","natça","zuko","nolmi","kebeb","gisli","narağa","zeden","vukat","leçik","nubas","şıkak","refa","pöket","roçba","çebah","mekal","takab","prayak","kuça","zakak","rohoz","likti","raybak","tulub"],
+hece:["kuş","süt","top","göz","diş","kapı","okul","çiçek","kedi","masa","kalem","bulut","balık","saat","karpuz","tavşan","araba","kelebek","domates","pencere","portakal","yumurta","patates","öğretmen","salıncak","çikolata","gökkuşağı"],
+cumleDogru:["Kuşlar uçar.","Kar beyazdır.","Balıklar suda yaşar.","Elma bir meyvedir.","Gece uyuruz.","Arı bal yapar.","Yazın hava sıcaktır.","Köpek havlar.","İnek süt verir.","Kalemle yazı yazarız.","Bir haftada yedi gün vardır.","Güneş gündüz görünür.","Dondurma soğuktur.","Tren rayda gider.","Ayakkabı ayağa giyilir.","Tavuk yumurtlar.","Limon ekşidir.","Çayı bardakla içeriz.","Kitap okunur.","Bir elde beş parmak vardır."],
+cumleYanlis:["Balıklar ağaçta yaşar.","Kedi havlar.","Kar sıcaktır.","Elma bir hayvandır.","İnek uçar.","Güneş gece görünür.","Arı süt verir.","Ateş soğuktur.","Kaplumbağa çok hızlı koşar.","Şapka ayağa giyilir.","Bir elde on parmak vardır.","Makasla su içeriz.","Fil çok küçük bir hayvandır.","Gemi havada uçar.","Köpeğin kanatları vardır.","Dondurma sıcaktır.","Masanın kulakları vardır.","Bardakla yazı yazarız.","Taş yumuşaktır.","Tavuk denizde yüzer."],
+bosluk:[["Kedi süt ____.","içti","yazdı","okudu"],
+["Ali topu ____.","attı","içti","uyudu"],
+["Annem yemek ____.","pişirdi","uçtu","yağdı"],
+["Dün çok kar ____.","yağdı","güldü","koştu"],
+["Ayşe kitap ____.","okudu","yedi","içti"],
+["Bebek çok ____.","ağladı","yazdı","dikti"],
+["Kuş gökyüzünde ____.","uçtu","yüzdü","yazdı"],
+["Balık suda ____.","yüzer","uçar","yazar"],
+["Acıktım, ekmek ____.","yedim","giydim","okudum"],
+["Üşüdüm, mont ____.","giydim","içtim","yedim"],
+["Elimi sabunla ____.","yıkadım","kestim","yazdım"],
+["Sabah erken ____.","kalktım","yağdım","pişirdim"],
+["Susadım, su ____.","içtim","yedim","giydim"],
+["Bahçeye çiçek ____.","diktik","içtik","okuduk"],
+["Limonun tadı ____.","ekşidir","mavidir","hızlıdır"],
+["Karpuz çok ____.","tatlıdır","sessizdir","tembeldir"],
+["Dişlerimi ____ temizlerim.","fırçayla","kaşıkla","kalemle"],
+["Tavşan havuç ____.","yer","okur","giyer"],
+["Kapıyı ____ içeri girdi.","açıp","içip","yiyip"],
+["Yağmur yağınca ____ açtım.","şemsiye","kaşık","yastık"]],
+yazim:[["ağaç","aaç","ağac"],
+["çiçek","cicek","çicek"],
+["öğretmen","öyretmen","öretmen"],
+["arkadaş","arkadas","akradaş"],
+["yağmur","yamur","yağmır"],
+["şeker","şaker","şeger"],
+["köpek","köbek","köpeh"],
+["kitap","kitab","kitep"],
+["defter","defder","detfer"],
+["bahçe","bahce","baçhe"],
+["güneş","günes","gunes"],
+["toprak","torpak","topırak"],
+["bisiklet","bisklet","bisiglet"],
+["domates","domatez","tomates"],
+["portakal","portokal","portakar"],
+["yumurta","yımırta","yumurda"],
+["pencere","pençere","penceri"],
+["Ankara","ankara","Ankra"],
+["Ali okula gitti.","ali okula gitti.","Ali okula giti."],
+["Kedim süt içti.","kedim süt içti.","Kedim süt icti."]],
+harf:["elma","okul","kapı","masa","kedi","araba","kalem","balık","deniz","limon","silgi","çanta","bulut","çilek","sabun","tavuk","köpek","horoz","tabak","kazak","resim","sepet","güneş","şeker","kuzu"],
+kopya:["ev","okul","masa","kedi","elma","kapı","balık","süt","dede","anne","baba","araba","kuzu","arı","oda","limon","bulut","kalem","çilek","tavuk","resim","silgi","deniz","çanta","uçak"],
+hb1:[["Günlük işlerimizi sırayla gösteren çizelgeye ne denir?","günlük plan","harita","fatura"],
+["Bir günde kaç saat vardır?","24","12","60"],
+["Okul çantamızı neye göre hazırlarız?","ders programına","hava durumuna","oyuncaklarımıza"],
+["Arkadaşımız konuşurken ne yapmalıyız?","onu dinlemeliyiz","sözünü kesmeliyiz","arkamızı dönmeliyiz"],
+["Sınıfta konuşmak için ne yaparız?","parmak kaldırırız","bağırırız","masaya vururuz"],
+["Arkadaşımızı üzersek ne yapmalıyız?","özür dilemeliyiz","gülmeliyiz","kaçmalıyız"],
+["Sınıf başkanını nasıl seçeriz?","oylamayla","koşu yarışıyla","boy ölçerek"],
+["Hangisi arkadaşlığı güçlendirir?","paylaşmak","alay etmek","küsmek"],
+["Ödevimizi ne zaman yapmalıyız?","zamanında","bir ay sonra","hiçbir zaman"],
+["Birinin eşyasını almadan önce ne yaparız?","izin isteriz","gizlice alırız","saklarız"],
+["Konuşurken karşımızdakinin neresine bakarız?","yüzüne","ayağına","arkasına"],
+["Oyunda sıramızı nasıl bekleriz?","sabırla","iterek","kavga ederek"],
+["Sınıfça karar almak için ne yaparız?","oylama yaparız","ağlarız","sınıftan çıkarız"],
+["Haftanın ilk okul günü hangisidir?","pazartesi","çarşamba","cuma"],
+["Okula dinç gelmek için akşam ne yapmalıyız?","erken yatmalıyız","geç yatmalıyız","hiç uyumamalıyız"]],
+hb2:[["Dişlerimizi günde en az kaç kez fırçalamalıyız?","2","0","20"],
+["Hangisi sağlıklı bir içecektir?","süt","gazoz","kola"],
+["Kahvaltı günün hangi öğünüdür?","sabah","öğle","akşam"],
+["Uzun süre tablete bakmak neyimizi yorar?","gözlerimizi","saçımızı","tırnağımızı"],
+["İnternet şifremizi kim bilebilir?","anne babamız","tanımadığımız biri","herkes"],
+["İnternette tanımadığımız biri yazarsa ne yaparız?","büyüğümüze söyleriz","adresimizi veririz","fotoğraf göndeririz"],
+["Trafikte kırmızı ışık ne demektir?","dur","geç","hızlan"],
+["Trafikte sarı ışık ne demektir?","hazırlan","koş","uyu"],
+["Yaya geçidi yolda nasıl görünür?","beyaz çizgilerle","mavi daireyle","yeşil kareyle"],
+["Karşıya nereden geçmeliyiz?","yaya geçidinden","arabaların arasından","virajdan"],
+["Acil durumda hangi numarayı ararız?","112","200","500"],
+["Acil yardım ararken önce ne söyleriz?","ne olduğunu ve yerimizi","en sevdiğimiz oyunu","okul numaramızı"],
+["Arabada ne takmalıyız?","emniyet kemeri","şapka","eldiven"],
+["Spor yapmak vücudumuza ne yapar?","güçlendirir","zayıflatır","hasta eder"],
+["Ellerimizi ne ile yıkamalıyız?","su ve sabunla","yalnızca havluyla","kâğıtla"]],
+hb3:[["Zor bir günümüzde bize kim destek olur?","ailemiz","televizyon","oyuncağımız"],
+["Yemek yiyenlere ne deriz?","afiyet olsun","geçmiş olsun","iyi yolculuklar"],
+["Hasta olan birine ne deriz?","geçmiş olsun","afiyet olsun","kutlu olsun"],
+["Yola çıkan birine ne deriz?","iyi yolculuklar","geçmiş olsun","afiyet olsun"],
+["Eve gelen misafire ne deriz?","hoş geldiniz","güle güle","iyi geceler"],
+["Otobüste ayakta kalan yaşlı birine ne yaparız?","yer veririz","güleriz","bakmayız"],
+["Evde hangisi bizim görevimiz olabilir?","odamızı toplamak","araba sürmek","kira ödemek"],
+["Sofrayı ailece kurmak neye örnektir?","iş birliğine","tembelliğe","kavgaya"],
+["Birinin odasına girerken önce ne yaparız?","kapıyı çalarız","bağırırız","koşarız"],
+["Yemekten sonra tabağımızı nereye götürürüz?","mutfağa","yatağa","bahçeye"],
+["Babamızın erkek kardeşine ne deriz?","amca","dayı","dede"],
+["Annemizin kız kardeşine ne deriz?","teyze","hala","nine"],
+["Annemizin erkek kardeşine ne deriz?","dayı","amca","dede"],
+["Bize yardım eden birine ne deriz?","teşekkür ederim","bana ne","çabuk ol"],
+["Komşumuz rahatsız olmasın diye ne yaparız?","gürültü yapmayız","evde top oynarız","bağırırız"]],
+hb4:[["Köyün yöneticisi kimdir?","muhtar","vali","kaptan"],
+["İlin yöneticisi kimdir?","vali","muhtar","şoför"],
+["İlçenin yöneticisi kimdir?","kaymakam","muhtar","kaptan"],
+["Belediyenin başında kim bulunur?","belediye başkanı","okul müdürü","doktor"],
+["Ayasofya hangi şehrimizdedir?","İstanbul","Ankara","İzmir"],
+["Anıtkabir hangi şehrimizdedir?","Ankara","İstanbul","Bursa"],
+["Peribacaları nerededir?","Kapadokya'da","Trabzon'da","Edirne'de"],
+["Pamukkale hangi renktedir?","beyaz","siyah","yeşil"],
+["Atatürk nerede doğdu?","Selanik'te","Ankara'da","İzmir'de"],
+["Atatürk'ün annesinin adı nedir?","Zübeyde","Makbule","Latife"],
+["Cumhuriyet Bayramı ne zamandır?","29 Ekim","23 Nisan","19 Mayıs"],
+["Çocuk Bayramı ne zamandır?","23 Nisan","29 Ekim","30 Ağustos"],
+["Atatürk'e \"Kemal\" adını kim verdi?","matematik öğretmeni","annesi","komşusu"],
+["Ramazan ayından sonra hangi bayram gelir?","Ramazan Bayramı","Zafer Bayramı","Cumhuriyet Bayramı"],
+["Bayramlarda kimleri ziyaret ederiz?","büyüklerimizi","hiç kimseyi","tanımadıklarımızı"]],
+hb5:[["Bir yılda kaç mevsim vardır?","4","7","12"],
+["Yapraklar en çok hangi mevsimde dökülür?","sonbahar","yaz","ilkbahar"],
+["Kar en çok hangi mevsimde yağar?","kış","yaz","ilkbahar"],
+["Ağaçlar hangi mevsimde çiçek açar?","ilkbahar","kış","sonbahar"],
+["Güneş hangi yönden doğar?","doğu","batı","kuzey"],
+["Güneş hangi yönden batar?","batı","doğu","güney"],
+["Kutup Yıldızı hangi yönü gösterir?","kuzey","güney","batı"],
+["Ağaçların yosunlu yüzü genellikle hangi yöne bakar?","kuzey","güney","doğu"],
+["Diş fırçalarken musluğu ne yapmalıyız?","kapatmalıyız","açık bırakmalıyız","sonuna kadar açmalıyız"],
+["Odadan çıkarken ışığı ne yapmalıyız?","söndürmeliyiz","açık bırakmalıyız","boyamalıyız"],
+["Gök gürlerken gökyüzünde ne çakar?","şimşek","gökkuşağı","yıldız"],
+["Yağmurdan sonra güneş açınca ne görebiliriz?","gökkuşağı","kar","sis"],
+["Sel tehlikesinde nereye gitmeliyiz?","yüksek bir yere","dere kenarına","bodruma"],
+["Kâğıdı boşa harcarsak ne azalır?","ağaçlar","taşlar","bulutlar"],
+["Yarınki havayı nereden öğrenebiliriz?","hava durumu haberinden","masal kitabından","ders programından"]],
+hb6:[["Ampulü geliştiren mucit kimdir?","Edison","Mimar Sinan","Nasreddin Hoca"],
+["Telefonu bulan kişi olarak kim bilinir?","Graham Bell","Mimar Sinan","Keloğlan"],
+["Eskiden mektupla yaptığımız işi bugün ne yapar?","telefon mesajı","ütü","fırın"],
+["Eskiden evler ne ile aydınlatılırdı?","gaz lambasıyla","bilgisayarla","buzdolabıyla"],
+["Makine yokken çamaşırlar nasıl yıkanırdı?","elde","fırında","ütüyle"],
+["Resim yapan sanatçıya ne denir?","ressam","şoför","terzi"],
+["Şarkı söyleyen sanatçıya ne denir?","şarkıcı","fırıncı","berber"],
+["Tiyatroda rol yapan kişiye ne denir?","oyuncu","postacı","çiftçi"],
+["Kitap yazan kişiye ne denir?","yazar","aşçı","kaptan"],
+["Hangisi bir müzik aletidir?","keman","çekiç","tornavida"],
+["Selimiye Camii'ni kim yaptı?","Mimar Sinan","Edison","Graham Bell"],
+["Bilim insanı ne yapar?","araştırma yapar","saç keser","ekmek satar"],
+["Hangisi artık çok az kullanılır?","daktilo","cep telefonu","televizyon"],
+["Yeni bir araç bulan kişiye ne denir?","mucit","seyirci","müşteri"],
+["Resim sergisinde neye bakarız?","tablolara","ilaçlara","ekmeklere"]]},
+3:{cumleDogru:["Kışın hava soğuk olur ve kar yağar.","Arılar çiçeklerden bal yapar.","Bir yılda dört mevsim vardır.","Balıklar solungaçlarıyla nefes alır.","Ağaçların kökleri toprağın altındadır.","Doktorlar hastaları muayene eder.","Güneş doğudan doğar, batıdan batar.","Trafikte kırmızı ışıkta dururuz.","Tavuklar yumurtlar, inekler süt verir.","Kütüphaneden ödünç kitap alabiliriz.","Buz eriyince suya dönüşür.","Kartal yükseklerde uçan bir kuştur.","Postacı mektup ve paket dağıtır.","Dişlerimizi her gün fırçalamalıyız.","Pusula yönümüzü bulmaya yarar.","Fidanlar büyüyünce ağaç olur.","Geceleri gökyüzünde yıldızlar görünür.","Uçaklar havada, gemiler denizde gider.","Terzi kumaştan elbise diker.","Sonbaharda yapraklar sararır ve dökülür."],
+cumleYanlis:["Kelebekler denizin dibinde yaşar.","Ağustos ayında kardan adam yaparız.","Kaplumbağa tavşandan daha hızlı koşar.","Bir günde on iki ay vardır.","Kedilerin kanatları vardır ve uçarlar.","Fırıncı hastaları muayene eder.","Limon çok tatlı bir sebzedir.","Ateş buzdan daha soğuktur.","Köpekler ağaç dallarında yuva yapar.","Kulaklarımızla görür, gözlerimizle duyarız.","Gemiler karada giden taşıtlardır.","Elma toprağın altında yetişir.","Eldiveni ayağımıza giyeriz.","Makasla çorba içeriz.","Filler farelerden daha küçüktür.","Ağaçların yaprakları camdan yapılmıştır.","Buzdolabı yemekleri pişirir.","Perşembe gününden sonra salı günü gelir.","İnekler denizde yaşar ve balık yer.","Geceleri güneş gökyüzünde parlar."],
+bosluk:[["Yağmur başlayınca ____ açtık.","şemsiyemizi","yastığımızı","kaşığımızı"],
+["Hava çok soğuktu, ____ üşüdük.","bu yüzden","ama","oysa"],
+["Erken yattım, ____ çok yorulmuştum.","çünkü","ama","yoksa"],
+["Topa vurdu ____ top kaleye girmedi.","ama","çünkü","eğer"],
+["Dedem her sabah gazete ____.","okur","içer","giyer"],
+["Kardeşim düşünce dizi ____.","kanadı","uçtu","pişti"],
+["Annem düğmeyi ____ dikti.","iğneyle","kaşıkla","kalemle"],
+["Kütüphanede ____ konuşmalıyız.","sessizce","bağırarak","koşarak"],
+["Çiçekler solmasın diye onları ____.","suladım","okudum","yedim"],
+["Karpuzu ____ kestik.","bıçakla","kalemle","havluyla"],
+["Otobüs durağında sıraya ____.","girdik","içtik","yazdık"],
+["Fidanı bahçeye ____.","diktik","okuduk","giydik"],
+["Ellerini yıkayıp ____ kuruladı.","havluyla","tabakla","kitapla"],
+["Soruyu cevaplamak için elini ____.","kaldırdı","içti","pişirdi"],
+["Öğretmen konuyu bize ____.","anlattı","giydi","yedi"],
+["Tren istasyondan yavaşça ____.","ayrıldı","güldü","yazdı"],
+["Kitabın son ____ okudum.","sayfasını","tekerleğini","kanadını"],
+["Bisikletin ____ patlamış.","tekerleği","sayfası","yaprağı"],
+["Doktor hastaya ilaç ____.","yazdı","koştu","uçtu"],
+["Çok çalıştı, ____ yarışmayı kazandı.","bu yüzden","ama","oysa"]],
+yazim:[["yalnız","yanlız","yalınız"],
+["yanlış","yalnış","yannış"],
+["herkes","herkez","herkeş"],
+["çünkü","çünki","çunkü"],
+["kirpik","kiprik","kirbik"],
+["kibrit","kirbit","kibirit"],
+["gazete","gazte","gazata"],
+["fotoğraf","fotoraf","fotograf"],
+["sandalye","sandelye","sandalya"],
+["merdiven","merdven","mardiven"],
+["çarşamba","çarşanba","çarçamba"],
+["perşembe","perşenbe","perşebe"],
+["tren","tiren","tıren"],
+["spor","sipor","ispor"],
+["pantolon","pantalon","pantolun"],
+["kahvaltı","kavaltı","kahfaltı"],
+["makine","makina","makıne"],
+["eşofman","eşortman","eşorfman"],
+["Geldin mi?","Geldinmi?","Geldin mı?"],
+["Ayşe Ankara'ya gitti.","Ayşe ankaraya gitti.","ayşe Ankara'ya gitti."]],
+harf:["kalem","deniz","bulut","kitap","güneş","orman","köprü","balık","çanta","silgi","tavuk","şapka","limon","bahçe","çorap","armut","düğme","resim","şehir","pilav","çorba","simit","kemer","fener","yelek"],
+kopya:["çiçek","yaprak","bardak","defter","toprak","bayrak","tabak","kaşık","bıçak","yastık","balon","uçak","köpek","tavşan","aslan","kartal","güneş","kitap","orman","deniz","şeker","çanta","kuzey","masal","sepet"],
+hb1:[["İyi yaptığımız işler bizim neyimizdir?","güçlü yönümüz","hatamız","korkumuz"],
+["Zorlandığımız bir konuda ne yapmalıyız?","daha çok çalışmalıyız","vazgeçmeliyiz","kızmalıyız"],
+["Hangisi okuldaki bir hakkımızdır?","soru sormak","sıraya yazı yazmak","derse geç gelmek"],
+["Hangisi okuldaki bir sorumluluğumuzdur?","kurallara uymak","karne vermek","zil çalmak"],
+["Kaç yaşına kadar herkes çocuk sayılır?","18","8","25"],
+["Hangisi bir çocuk hakkıdır?","oyun oynamak","araba kullanmak","seçimde oy vermek"],
+["Hasta bir çocuğun tedavi olması hangi haktır?","sağlık hakkı","oy hakkı","tatil hakkı"],
+["Okula gitmek hangi haktır?","eğitim hakkı","oy hakkı","tatil hakkı"],
+["Çocuklar için çalışan kuruluş hangisidir?","UNICEF","FIFA","NASA"],
+["Okul eşyalarını nasıl kullanmalıyız?","özenle","kırarak","çizerek"],
+["Takım çalışmasında en önemli olan nedir?","iş birliği","kavga","küsmek"],
+["Okulda bir sorun yaşarsak kime söyleriz?","öğretmenimize","hiç kimseye","yoldan geçene"],
+["Hata yapınca ne yapmalıyız?","hatamızı düzeltmeliyiz","onu saklamalıyız","başkasını suçlamalıyız"],
+["Sınıf kurallarını birlikte belirlemek neye örnektir?","demokrasiye","haksızlığa","tembelliğe"],
+["Dünya Çocuk Hakları Günü ne zamandır?","20 Kasım","30 Ağustos","1 Ocak"]],
+hb2:[["Hapşırırken ağzımızı ne ile kapatırız?","mendille","kitapla","kalemle"],
+["Bizi hastalıklardan koruyan iğneye ne denir?","aşı","alçı","sargı"],
+["Açıkta satılan yiyecekler neden zararlı olabilir?","mikroplu olabilir","renkli olabilir","ucuz olabilir"],
+["Paketli bir yiyecek alırken neye bakarız?","son tüketim tarihine","paketin resmine","paketin rengine"],
+["Vitamin almak için en çok ne yemeliyiz?","sebze ve meyve","cips","şekerleme"],
+["Tanımadığımız biri bizi çağırırsa ne yaparız?","gitmeyiz","hemen gideriz","adresimizi söyleriz"],
+["Prize hangisi takılır?","fiş","çivi","tel"],
+["Temizlik ilaçlarını görünce ne yapmalıyız?","dokunmamalıyız","tatmalıyız","karıştırmalıyız"],
+["Yayalar nereden yürümelidir?","kaldırımdan","yolun ortasından","araçların arasından"],
+["Bisiklete binerken başımıza ne takarız?","kask","taç","atkı"],
+["Emniyet kemerini ne zaman takarız?","araba kalkmadan önce","yolculuk bitince","hiçbir zaman"],
+["Yollarda trafiği kim düzenler?","trafik polisi","fırıncı","eczacı"],
+["Kırmızı çerçeveli üçgen levhalar neyi bildirir?","tehlikeyi","lokantayı","tatili"],
+["Karşıya geçerken önce hangi yöne bakarız?","sola","yukarı","arkaya"],
+["Düzenli uyku neyimiz için gereklidir?","sağlığımız","saçımız","giysimiz"]],
+hb3:[["İhtiyacı olan birine destek olmaya ne denir?","yardımlaşma","yarışma","alışveriş"],
+["Kızılay ne yapar?","ihtiyacı olana yardım eder","film çeker","ev satar"],
+["Toplumun en küçük birimi hangisidir?","aile","şehir","ülke"],
+["Hasta hayvanları kim iyileştirir?","veteriner","terzi","pilot"],
+["Uçağı kim kullanır?","pilot","makinist","şoför"],
+["Treni kim kullanır?","makinist","pilot","kaptan"],
+["Gemiyi kim yönetir?","kaptan","makinist","şoför"],
+["Elbiseyi kim diker?","terzi","berber","kasap"],
+["Bozulan musluğu kim onarır?","tesisatçı","fırıncı","ressam"],
+["Mahkemede kararı kim verir?","hâkim","mimar","aşçı"],
+["Binaların planını kim çizer?","mimar","doktor","çiftçi"],
+["Komşumuz hastalanınca ne yaparız?","onu ziyaret ederiz","gürültü yaparız","kapısını çalıp kaçarız"],
+["Köyde herkesin bir işi birlikte yapmasına ne denir?","imece","bayram","sınav"],
+["Eti nereden alırız?","kasaptan","manavdan","eczaneden"],
+["Tahtadan masa ve dolap yapan kimdir?","marangoz","kuyumcu","postacı"]],
+hb4:[["Ülkemizin yönetim şekli nedir?","cumhuriyet","krallık","padişahlık"],
+["Cumhuriyet ne zaman ilan edildi?","29 Ekim 1923","23 Nisan 1920","19 Mayıs 1919"],
+["Ülkemizin başkenti hangisidir?","Ankara","İstanbul","İzmir"],
+["Cumhuriyette yöneticileri kim seçer?","halk","kral","padişah"],
+["İlk cumhurbaşkanımız kimdir?","Mustafa Kemal Atatürk","Fatih Sultan Mehmet","Mimar Sinan"],
+["Millî marşımızın adı nedir?","İstiklâl Marşı","Gençlik Marşı","İzmir Marşı"],
+["İstiklâl Marşı'nın şairi kimdir?","Mehmet Akif Ersoy","Yunus Emre","Nasreddin Hoca"],
+["Nemrut Dağı'nda neler vardır?","dev heykeller","deniz fenerleri","gemiler"],
+["Peribacalarını görmek için nereye gideriz?","Kapadokya'ya","Trabzon'a","Edirne'ye"],
+["Türkiye'nin en büyük gölü hangisidir?","Van Gölü","Tuz Gölü","Eğirdir Gölü"],
+["30 Ağustos hangi bayramdır?","Zafer Bayramı","Çocuk Bayramı","Cumhuriyet Bayramı"],
+["Atatürk çocuklara hangi günü armağan etti?","23 Nisan","30 Ağustos","29 Ekim"],
+["1928'de hangi harfler kabul edildi?","yeni Türk harfleri","Çin harfleri","Yunan harfleri"],
+["Bayrağımızda ne vardır?","ay ve yıldız","güneş","ağaç"],
+["Zor günlerde bir araya gelmemiz neyi gösterir?","birlik ve beraberliği","yarışmayı","küskünlüğü"]],
+hb5:[["Bir yerin kuş bakışı, kaba çizimine ne denir?","kroki","masal","şiir"],
+["Krokide neler gösterilir?","yollar ve binalar","duygular","sesler"],
+["Ağaçlar havaya ne verir?","oksijen","duman","toz"],
+["Arılar bize ne verir?","bal","süt","yün"],
+["Koyundan ne elde ederiz?","yün","bal","yumurta"],
+["Sel gelirse nereye gitmeliyiz?","yüksek bir yere","dere kenarına","köprü altına"],
+["Yangında ne yapmalıyız?","dışarı çıkıp 112'yi aramalıyız","dolaba saklanmalıyız","asansöre binmeliyiz"],
+["Afet çantasına ne koyarız?","su ve el feneri","oyun konsolu","ütü"],
+["Afetten sonra nerede toplanırız?","toplanma alanında","bodrumda","asansörde"],
+["Cam şişeyi nereye atmalıyız?","cam geri dönüşüm kutusuna","sokağa","denize"],
+["Kâğıt neyden yapılır?","ağaçtan","taştan","sütten"],
+["Plastik doğada ne kadar sürede yok olur?","çok uzun sürede","bir günde","bir haftada"],
+["Hangisi su tasarrufudur?","kısa duş almak","musluğu açık bırakmak","hortumla oynamak"],
+["Bez çanta kullanınca ne azalır?","plastik çöp","yağmur","ağaç"],
+["Krokide bir yeri tarif ederken neyi kullanırız?","yönleri","mevsimleri","ayları"]],
+hb6:[["Aşının bulunması ne sağladı?","hastalıklardan korunmayı","uçmayı","yazı yazmayı"],
+["Uçak hayatımızı nasıl kolaylaştırdı?","uzağa çabuk gideriz","yemek pişiririz","ders çalışırız"],
+["İnternet neyi kolaylaştırır?","bilgiye ulaşmayı","uyumayı","diş fırçalamayı"],
+["\"Kaplumbağa Terbiyecisi\" tablosunu kim yaptı?","Osman Hamdi Bey","Mimar Sinan","Edison"],
+["Selimiye Camii'nin mimarı kimdir?","Mimar Sinan","Osman Hamdi Bey","Âşık Veysel"],
+["Âşık Veysel hangi alanda sanatçıydı?","halk müziği","resim","mimarlık"],
+["Taştan ya da kilden heykel yapan kimdir?","heykeltıraş","marangoz","kasap"],
+["Teleskopla neye bakarız?","yıldızlara","mikroplara","kitaplara"],
+["Mikroskopla neyi görebiliriz?","çok küçük canlıları","yıldızları","dağları"],
+["Röntgen neyi görmeye yarar?","kemiklerimizi","saçımızı","düşüncemizi"],
+["Ekrana çok uzun bakarsak ne olur?","gözlerimiz yorulur","boyumuz kısalır","sesimiz değişir"],
+["Müzik eseri oluşturan sanatçıya ne denir?","besteci","yazar","ressam"],
+["Elektrik kesilince hangisi çalışmaz?","buzdolabı","bisiklet","makas"],
+["Doğru bilgiyi nereden öğrenebiliriz?","ansiklopediden","söylentiden","reklamdan"],
+["Eski eserler nerede sergilenir?","müzede","markette","hastanede"]],
+fu1:[["Bilim insanı araştırmaya nasıl başlar?","soru sorarak","uyuyarak","tatil yaparak"],
+["Duyularımızla dikkatlice bilgi toplamaya ne denir?","gözlem","masal","oyun"],
+["Bir düşünceyi sınamak için ne yaparız?","deney","alışveriş","tatil"],
+["Ne olacağını önceden söylemeye ne denir?","tahmin","ölçme","kayıt"],
+["Bilim insanı bulduklarını ne yapar?","kaydeder","unutur","siler"],
+["Kalemin boyunu ne ile ölçeriz?","cetvelle","termometreyle","saatle"],
+["Küçük şeyleri büyük gösteren araç hangisidir?","büyüteç","makas","terazi"],
+["Deneyde gözümüzü ne korur?","koruyucu gözlük","şapka","atkı"],
+["Hangisi bilim insanının özelliğidir?","meraklı olmak","tembel olmak","acele karar vermek"],
+["Elmanın kütlesini ne ile ölçeriz?","teraziyle","cetvelle","saatle"],
+["Koşu süresini ne ile ölçeriz?","kronometreyle","cetvelle","teraziyle"],
+["Deney yapılan yere ne denir?","laboratuvar","lokanta","tiyatro"],
+["Deneyi başarısız olan bilim insanı ne yapar?","yeniden dener","hemen vazgeçer","sonucu değiştirir"],
+["Deneyi tekrarlamak neye yarar?","sonuçtan emin olmaya","yorulmaya","eğlenmeye"],
+["Bilmediğimiz bir maddeyi tatmak nasıldır?","tehlikelidir","gereklidir","faydalıdır"]],
+fu2:[["Hangisi canlıdır?","ağaç","taş","masa"],
+["Hangisi cansızdır?","taş","kedi","çiçek"],
+["Şapkalı mantar hangi canlı grubundadır?","mantarlar","bitkiler","hayvanlar"],
+["Hangisi yalnızca mikroskopla görülür?","bakteri","karınca","serçe"],
+["Hangi organımızla görürüz?","göz","kulak","burun"],
+["Hangi organımızla koku alırız?","burun","göz","deri"],
+["Hangi organımızla tat alırız?","dil","kulak","göz"],
+["Sıcağı ve soğuğu hangi organımızla hissederiz?","deri","göz","kulak"],
+["Hangi organımızla duyarız?","kulak","dil","deri"],
+["Kelebek yumurtasından ne çıkar?","tırtıl","civciv","iribaş"],
+["Civciv büyüyünce ne olur?","tavuk","ördek","güvercin"],
+["Kurbağanın suda yaşayan yavrusuna ne denir?","iribaş","civciv","tırtıl"],
+["Fasulye bitkisi neyden büyür?","tohumdan","taştan","camdan"],
+["Bitkiler besin yapmak için neyi kullanır?","güneş ışığını","ay ışığını","sesi"],
+["Sütü yoğurda dönüştüren canlılar hangileridir?","bakteriler","karıncalar","solucanlar"]],
+fu3:[["Dağları oluşturan sert yapılara ne denir?","kayaç","bulut","yaprak"],
+["Taşlaşmış canlı kalıntısına ne denir?","fosil","mineral","kum"],
+["Fosilleri inceleyen bilim insanına ne denir?","paleontolog","astronot","veteriner"],
+["Ekonomik değeri olan kayaçlara ne denir?","maden","fosil","çakıl"],
+["Takı yapmak için hangi maden kullanılır?","altın","kömür","tuz"],
+["Isınmak için hangisi yakılır?","kömür","altın","mermer"],
+["Elektrik telleri hangi madenden yapılır?","bakır","tuz","kömür"],
+["Kayaçların yapısında ne bulunur?","mineraller","yapraklar","pamuk"],
+["Fosiller ne kadar sürede oluşur?","çok uzun yıllarda","bir günde","bir haftada"],
+["Hangisinin fosili bulunabilir?","dinozorun","arabanın","telefonun"],
+["Yemeğe tat veren mineral hangisidir?","tuz","altın","demir"],
+["Mermeri nerede kullanırız?","merdivenlerde","yemeklerde","kazaklarda"],
+["Fosiller en çok nerede bulunur?","kayaçların arasında","bulutlarda","ağaç dallarında"],
+["Demirden ne yapılır?","çivi","ekmek","kazak"],
+["Yer altından maden çıkaran kişiye ne denir?","madenci","fırıncı","kaptan"]],
+fu4:[["Hangisi serttir?","taş","pamuk","sünger"],
+["Hangisi yumuşaktır?","pamuk","taş","demir"],
+["Hangisi suda batar?","taş","tahta parçası","plastik top"],
+["Hangisi suda yüzer?","tahta parçası","demir çivi","taş"],
+["Hangisinin arkasını görebiliriz?","camın","tahtanın","demirin"],
+["Mıknatıs hangisini çeker?","demir çivi","plastik kaşık","kâğıt"],
+["Hangisi suyu emer?","sünger","cam","plastik"],
+["Hangisi çekince uzar, bırakınca eski hâline döner?","paket lastiği","taş","cam bardak"],
+["Hangisi bir karışımdır?","salata","altın","bakır"],
+["Kum ile çakılı nasıl ayırırız?","eleyerek","yakarak","dondurarak"],
+["Haşlanmış makarnayı suyundan nasıl ayırırız?","süzerek","mıknatısla","yakarak"],
+["Demir tozu ile kumu ne ile ayırırız?","mıknatısla","kaşıkla","bezle"],
+["Şekeri suya karıştırınca ne elde ederiz?","karışım","fosil","maden"],
+["Hangisi düşünce kolayca kırılır?","cam bardak","lastik top","yün kazak"],
+["Hangisinin yüzeyi pürüzlüdür?","zımpara kâğıdı","ayna","cam"]],
+fu5:[["Salıncak nasıl hareket eder?","sallanır","döner","yuvarlanır"],
+["Dönme dolap nasıl hareket eder?","döner","sallanır","zıplar"],
+["Hangisi en hızlı gider?","uçak","bisiklet","salyangoz"],
+["Hangisi en yavaş gider?","salyangoz","tavşan","at"],
+["Duran salıncağı hareket ettirmek için ne yaparız?","iteriz","bakarız","bekleriz"],
+["Frene basınca bisiklet ne yapar?","yavaşlar","hızlanır","uçar"],
+["Yokuş aşağı yuvarlanan top ne yapar?","hızlanır","küçülür","erir"],
+["Çekmeceyi kendimize doğru açmak hangi harekettir?","çekme","itme","zıplama"],
+["Market arabasını önümüzde götürmek hangi harekettir?","itme","çekme","zıplama"],
+["Saatin yelkovanı nasıl hareket eder?","döner","zıplar","sallanır"],
+["Direksiyon çevrilince araba ne yapar?","yön değiştirir","büyür","renk değiştirir"],
+["Kaydıraktan nasıl ineriz?","kayarak","yüzerek","uçarak"],
+["Yuvarlanan topun neyi değişir?","yeri","rengi","kokusu"],
+["Hangisi sallanma hareketi yapar?","beşik","tekerlek","asansör"],
+["Hangisi hareketsiz durur?","bina","akan su","uçan kuş"]],
+fu6:[["Hangisi elektrikle çalışır?","buzdolabı","makas","tarak"],
+["Hangisi pille çalışır?","el feneri","bıçak","kitap"],
+["Hangisi elektriksiz kullanılır?","tarak","televizyon","ütü"],
+["Islak elle prize ne yapmamalıyız?","dokunmamalıyız","bakmamalıyız","gülmemeliyiz"],
+["Kopmuş bir elektrik teli görünce ne yaparız?","uzak durup haber veririz","elimizle tutarız","bağlarız"],
+["Fişi prizden nasıl çıkarırız?","fişten tutarak","kablodan çekerek","ayağımızla iterek"],
+["Odayı ne aydınlatır?","lamba","halı","perde"],
+["Hangisini şarj ederiz?","cep telefonunu","defteri","sandalyeyi"],
+["Kullanmadığımız elektrikli aleti ne yaparız?","kapatırız","açık bırakırız","ıslatırız"],
+["Hangisi odayı ısıtır?","elektrikli ısıtıcı","buzdolabı","vantilatör"],
+["Biten pili nereye atarız?","atık pil kutusuna","çöpe","toprağa"],
+["Rüzgârdan elektrik üreten araç hangisidir?","rüzgâr türbini","soba","uçurtma"],
+["Güneşten elektrik üreten araç hangisidir?","güneş paneli","perde","şemsiye"],
+["Elektrik kesilince ne kullanırız?","el feneri","televizyon","ütü"],
+["Buruşuk giysileri hangi alet düzeltir?","ütü","fırın","radyo"]],
+fu7:[["Bitkiler nereye kök salar?","toprağa","cama","buluta"],
+["Toprak nasıl oluşur?","kayaçların parçalanmasıyla","suyun donmasıyla","ışığın sönmesiyle"],
+["Toprağı havalandıran canlı hangisidir?","solucan","kelebek","balık"],
+["Tohumun çimlenmesi için ne gerekir?","su","şeker","duman"],
+["Toprağı ekip ürün yetiştirmeye ne denir?","tarım","sanat","spor"],
+["Tarlada ürün yetiştiren kişiye ne denir?","çiftçi","pilot","terzi"],
+["Yeni dikilen küçük ağaca ne denir?","fidan","kütük","çalı"],
+["Domates, biber gibi sebzelerin küçük bitkisine ne denir?","fide","kütük","dal"],
+["Toprağı verimli yapan nedir?","gübre","plastik","cam"],
+["Buğdaydan ne yapılır?","un","süt","bal"],
+["Bitkinin kökü ne yapar?","topraktan su alır","meyve verir","ses çıkarır"],
+["Hangisi toprağın üstünde yetişir?","domates","patates","havuç"],
+["Hangisi toprağın altında yetişir?","havuç","elma","kiraz"],
+["Bitkinin büyümesi için ne gerekir?","ışık, su ve hava","müzik ve ses","gölge ve taş"],
+["Tarladaki buğdayı hangi makine biçer?","biçerdöver","vinç","itfaiye aracı"]],
+fu8:[["Balıklar nerede yaşar?","suda","çölde","ağaçta"],
+["Develer en çok nerede yaşar?","çölde","buzulda","denizde"],
+["Kutup ayısı nerede yaşar?","kutupta","çölde","ormanda"],
+["Sincaplar en çok nerede yaşar?","ormanda","denizde","çölde"],
+["Kurbağalar en çok nerede bulunur?","göl kenarında","çölde","buzulda"],
+["Kaktüs nerede yetişir?","çölde","denizde","buzulda"],
+["Penguenler neyi çok iyi yapar?","yüzmeyi","uçmayı","tırmanmayı"],
+["Ormanlar yok olursa hayvanlar ne olur?","yuvasız kalır","çoğalır","büyür"],
+["Nilüfer çiçeği nerede yetişir?","suyun üstünde","çölde","kayalıkta"],
+["Arıların yuvasına ne denir?","kovan","kümes","ahır"],
+["Tavuklar nerede barınır?","kümeste","kovanda","akvaryumda"],
+["İnekler nerede barınır?","ahırda","kümeste","kovanda"],
+["Denizi kirletirsek en çok kim zarar görür?","balıklar","taşlar","bulutlar"],
+["Kuş yuvası görünce ne yapmalıyız?","dokunmamalıyız","bozmalıyız","eve götürmeliyiz"],
+["Kutup ayısının kalın kürkü ne işe yarar?","soğuktan korur","ses çıkarır","besin yapar"]]}
+};
+/* Düzeyin kendi listesi varsa o, yoksa genel liste */
+const banka=(t,g)=>(DUZEY[g]&&DUZEY[g][t])||BANKA[t];
+/* 1. sınıf: yalnızca öğretilen harflerden oluşan kelimeler */
+const ogretilen=()=>new Set(uniteOku('oku').map(u=>HARF_GRUP[u-1]).join(''));
+const okunur=(L,ad)=>{const H=ogretilen(),y=L.filter(x=>[...ad(x)].every(c=>H.has(c)));return y.length>=5?y:L.filter(x=>[...ad(x)].every(c=>HARF_GRUP[0].includes(c)||H.has(c)))};
+function blok1(t,code,k,th){
+  const D=DUZEY[1];
+  if(t==='harfbul'){const L=[...ogretilen()];return sec(L,th,5*k,5).map(i=>{const c=L[i];return {prompt:c,options:shuffle([c,...D.benzer[c]].map(x=>({label:x,val:x===c?1:0}))),answer:1,operand:c,alt:''}})}
+  if(t==='resim'){const L=okunur(D.resim,x=>x[0]);return sec(L,th,5*k,5).map(i=>{const [w,e]=L[i],o=shuffle(L.filter(x=>x[0]!==w)).sort((a,b)=>(b[0][0]===w[0])-(a[0][0]===w[0])).slice(0,2);return {prompt:'<span style="font-size:1.5em;line-height:1">'+e+'</span>',options:shuffle([{label:w,val:1},...o.map(x=>({label:x[0],val:0}))]),answer:1,operand:w,alt:'',os:'orta'}})}
+  if(t==='kelime'){const F=okunur(D.farkli,x=>x.join('')),A=okunur(D.ayni,x=>x),n=k%2?2:3,q=(a,b,v)=>({prompt:a+'&nbsp;&nbsp;&nbsp;&nbsp;'+b,options:[{label:T('Aynı'),val:1},{label:T('Farklı'),val:0}],answer:v,operand:v?'ayni':'farkli',alt:''});
+    return [...sec(F,th,Math.ceil(5*k/2),n).map(i=>Math.random()<.5?q(F[i][0],F[i][1],0):q(F[i][1],F[i][0],0)),...sec(A,th+'a',5*k-Math.ceil(5*k/2),5-n).map(i=>q(A[i],A[i],1))]}
+  return null;
+}
 /* Her çocuk için sabit karışık sıra: bütün sorular bitmeden aynı soru tekrar gelmez */
 function sira(n,tohum){let s=7;for(const c of tohum)s=(s*31+c.charCodeAt(0))%2147483647;s=s||1;const a=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function sec(liste,tohum,bas,adet){const o=sira(liste.length,tohum);return Array.from({length:adet},(_,i)=>o[(bas+i)%o.length])}
 function blok(t,g,code){
   if(t==='buyukluk')return [1,2].map(i=>gen(t,g,i)); /* 2 soru, her oturumda aynı zorlukta */
-  if(!TYPES[t].bilgi)return [0,1,2,3,4].map(i=>gen(t,g,i));
   const k=S.taskSessions.filter(s=>s.code===code&&s.items.some(i=>i.type===t)).length,th=code+t;
+  if(+g===1&&dersVar()){const y=blok1(t,code,k,th);if(y)return y}
+  if(!TYPES[t].bilgi)return [0,1,2,3,4].map(i=>gen(t,g,i));
   if(t==='gercek'||t==='cumle'){
-    const D=t==='cumle'?BANKA.cumleDogru:BANKA.gercek,Y=t==='cumle'?BANKA.cumleYanlis:BANKA.uydurma,nd=k%2?2:3,db=Math.ceil(5*k/2),yb=5*k-db;
+    const D=banka(t==='cumle'?'cumleDogru':'gercek',g),Y=banka(t==='cumle'?'cumleYanlis':'uydurma',g),nd=k%2?2:3,db=Math.ceil(5*k/2),yb=5*k-db;
     const sec2=t==='cumle'?['Doğru','Yanlış']:['Evet','Hayır'];
     const q=(m,v,o)=>({prompt:esc(m),options:[{label:sec2[0],val:1},{label:sec2[1],val:0}],answer:v,operand:o,alt:v?'dogru':'yanlis',ps:t==='cumle'?'metin':'',os:'orta'});
     return [...sec(D,th,db,nd).map(i=>q(D[i],1,'d'+(i+1))),...sec(Y,th+'y',yb,5-nd).map(i=>q(Y[i],0,'y'+(i+1)))];
   }
-  const L=BANKA[t];
+  let L=banka(t,g);if(+g===1&&['hece','harf','kopya'].includes(t))L=okunur(L,x=>x);
+  const resimli=+g===1&&/^hb/.test(t);
   return sec(L,th,5*k,5).map(i=>{const x=L[i],o=i+1;
     if(t==='hece'){const n=(x.match(/[aeıioöuü]/g)||[]).length,a=Math.max(1,n-rnd(0,2));return {prompt:x,options:[a,a+1,a+2].map(v=>({label:String(v),val:v})),answer:n,operand:o,alt:String(n)}}
     if(t==='harf'||t==='kopya')return {mod:t,kelime:x,answer:t==='harf'?x:1,operand:o,alt:''};
     if(t==='yazim')return {prompt:'',options:shuffle(x.map((y,j)=>({label:esc(y),val:j?0:1}))),answer:1,operand:o,alt:'',os:'metin'};
-    return {prompt:esc(x[0]).replace('____','<u>&emsp;&emsp;&emsp;</u>'),options:shuffle(x.slice(1).map((y,j)=>({label:esc(y),val:j?0:1}))),answer:1,operand:o,alt:'',ps:'metin',os:'metin'};
+    return {prompt:esc(x[0]).replace('____','<u>&emsp;&emsp;&emsp;</u>'),options:shuffle(x.slice(1).map((y,j)=>({label:resimli?y.replace(/^(\S+) (.*)$/,(m,e,w)=>'<span>'+e+'</span>'+esc(w)):esc(y),val:j?0:1}))),answer:1,operand:o,alt:'',ps:'metin',os:resimli?'resimli':'metin'};
   });
 }
 let selCode=null,RUN=null;
 function renderDers(){
   const v=dersVar();$('#dersKutu').hidden=!v;if(!v)return;
-  $('#dersler').innerHTML=Object.keys(DERSLER).map(k=>'<button data-d="'+k+'" class="'+(k===selDers?'on':'')+'">'+DERSLER[k].ad+'</button>').join('');
+  const DL=DERS_SINIF[sinifNo()];if(!DL.includes(selDers))selDers='mat';
+  $('#dersler').innerHTML=DL.map(k=>'<button data-d="'+k+'" class="'+(k===selDers?'on':'')+'">'+DERSLER[k].ad+'</button>').join('');
   $$('#dersler button').forEach(b=>b.onclick=()=>{selDers=b.dataset.d;renderTaskCodes()});
-  $('#dersAciklama').textContent=DERSLER[selDers].acik;
-  $('#uniteler').innerHTML=UNITELER[selDers]?UNITELER[selDers].map((a,i)=>'<label class="pm"><input type="checkbox" value="'+(i+1)+'"'+(S[UNITE_ALANI[selDers]].includes(i+1)?' checked':'')+'> '+(i+1)+'. ünite: '+esc(a)+'</label>').join(''):'';
-  $$('#uniteler input').forEach(c=>c.onchange=()=>{const y=$$('#uniteler input:checked').map(x=>+x.value);if(!y.length){alert('En az bir ünite işaretli olmalı.');c.checked=true;return}S[UNITE_ALANI[selDers]]=y;save();renderTaskCodes()});
+  const ack=DERSLER[selDers].acik,ul=uniteler(selDers),ua=uniteAlani(selDers);$('#dersAciklama').textContent=typeof ack==='string'?(selDers==='mat'&&sinifNo()===1?ack.replace(' çarpma,',''):ack):ack[sinifNo()]||ack.x;
+  $('#uniteler').innerHTML=ul?ul.map((a,i)=>'<label class="pm"><input type="checkbox" value="'+(i+1)+'"'+(uniteOku(selDers).includes(i+1)?' checked':'')+'> '+uniteAdi(selDers,i)+esc(a)+'</label>').join(''):'';
+  $$('#uniteler input').forEach(c=>c.onchange=()=>{const y=$$('#uniteler input:checked').map(x=>+x.value);if(!y.length){alert('En az biri işaretli olmalı.');c.checked=true;return}S[ua]=y;save();renderTaskCodes()});
 }
 $('#chkIsaret').onchange=e=>{S.isaret=e.target.checked;save()};
 function renderTaskCodes(){
@@ -1143,7 +1724,7 @@ $('#btnTaskStart').onclick=()=>{
   const blocks=types.map(t=>({type:t,qs:blok(t,g,selCode)}));
   blocks.forEach(b=>shuffle(b.qs));
   RUN={code:selCode,grade:g,dil:DIL,ders,yazilar:[],start:new Date().toISOString(),blocks,bi:0,qi:0,items:[],t0:0,timer:null,busy:false};
-  $('#taskStage').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  $('#taskStage').classList.toggle('ilk',+g===1);$('#taskStage').hidden=false;try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   blockIntro();
 };
 function progDots(){const n=RUN.blocks.reduce((s,b)=>s+b.qs.length,0),d=RUN.items.length;$('#tProg').innerHTML=Array.from({length:n},(_,i)=>'<i class="'+(i<d?'d':'')+'"></i>').join('')}
@@ -1161,7 +1742,7 @@ function showQ(){
   $$('#tBody .topts button').forEach(btn=>btn.onclick=()=>answer(q.options[+btn.dataset.i].val));
   clearTimeout(RUN.timer);RUN.timer=setTimeout(()=>answer(null),sinir(b.type)*1000);
 }
-const sinir=t=>TYPES[t].sure||20;
+const sinir=t=>Math.round((TYPES[t].sure||20)*({1:2,2:1.5,3:1.2}[RUN?+RUN.grade:4]||1)); // küçük sınıflara daha uzun süre
 /* Kelimeyi kısa süre göster, gizle, harflerden kurdur. Süre harfler görününce başlar. */
 function harfEkrani(q,b){
   const R=RUN,bas='<div class="tq">'+esc(TYPES.harf.soru)+'</div>';
@@ -1175,7 +1756,7 @@ function harfEkrani(q,b){
       $('#hSil').onclick=()=>{sec.pop();ciz()};$('#hTamam').onclick=()=>answer(sec.map(i=>k[i]).join(''));
     };
     ciz();requestAnimationFrame(()=>{R.t0=performance.now()});R.timer=setTimeout(()=>answer(null),sinir('harf')*1000);
-  },3000);
+  },+R.grade===1?4500:3000);
 }
 /* Bakarak yazma: süre ilk dokunuştan son kalem kaldırmaya kadar. Çizgiler yalnızca bellekte tutulur, kaydedilmez. */
 function cizgiler(cv,yz,oran){
@@ -1227,19 +1808,21 @@ function closeTask(){$('#taskStage').hidden=true;try{document.fullscreenElement&
 $('#btnTaskExit').onclick=()=>{if(RUN&&!confirm(T('Görev yarıda kesilsin mi? Bu oturum kaydedilmez.')))return;if(RUN)clearTimeout(RUN.timer);RUN=null;closeTask()};
 
 /* ---------- analiz ---------- */
-const Z_ESIK=2.5,ERR_ESIK=0.4,KURUCU=3;
+const Z_ESIK=2.5,KURUCU=3;
 /* Büyüklük görevi oturum başına 2 sorudur: temel ölçüm için 3 oturumda en az 4 doğru cevap yeter; hata işareti için ikisinin de yanlış olması gerekir */
 const enAz=t=>t==='buyukluk'?4:6;
 /* Soruyu okumaya yetmeyecek kadar kısa süre (ms). Bir görevde cevapların en az %60'ı bundan hızlıysa o görev ölçüme katılmaz, raporda ayrıca gösterilir. */
-const enKisa=t=>t==='kopya'?0:t==='harf'?2000:t==='sayi'||t==='buyukluk'?350:t==='yazim'?700:/^(cumle|bosluk|fen|sos)/.test(t)?1000:500;
+const enKisa=t=>t==='kopya'?0:t==='harf'?2000:t==='sayi'||t==='buyukluk'?350:t==='yazim'?700:/^(cumle|bosluk|fen|sos|hb|fu)/.test(t)?1000:t==='harfbul'?400:500;
 const cokHizli=i=>!i.missed&&i.rt<enKisa(i.type);
 const hizliMi=L=>L.filter(cokHizli).length/L.length>=.6;
 /* Rastgele basarak doğru bulma olasılığı */
 const sans=t=>t==='harf'||t==='kopya'?0:['kelime','gercek','cumle','sayi','buyukluk'].includes(t)?1/2:1/3;
 /* Doğru sayısı çok mu düşük: soruların yarısından azı doğru ya da rastgele basmaya yakın */
 function dusukMu(L){const n=L.length,c=L.filter(i=>i.correct).length,s=L.reduce((a,i)=>a+sans(i.type),0);return c/n<.5||(c-s)/(n-s)<.25}
-/* Türkçe, fen ve sosyal bilgiler: hata sınırı çocuğun kendi başlangıç hatasına göre. 5 soruda rastlantıyla görülme olasılığı %1'in altında kalan yanlış sayısı aranır. */
+/* Bütün görevlerde hata sınırı çocuğun kendi başlangıç hatasına göre. 5 soruda rastlantıyla görülme olasılığı %1'in altında kalan yanlış sayısı aranır. */
 function hataSiniri(ilk){const p=(ilk.filter(i=>!i.correct).length+1)/(ilk.length+2);const C=[1,5,10,10,5,1];for(let c=2;c<=5;c++){let s=0;for(let k=c;k<=5;k++)s+=C[k]*p**k*(1-p)**(5-k);if(s<=.01)return c/5-1e-9}return 1-1e-9}
+/* 1. sınıf hayat bilgisinde soruyu öğretmen okur; süre çocuğu göstermez */
+const suresiz=(t,s)=>+s.grade===1&&/^hb/.test(t);
 function analyze(code){
   const sess=S.taskSessions.filter(s=>s.code===code).sort((a,b)=>a.start<b.start?-1:1);
   const ka=sess.flatMap(s=>s.items).filter(i=>i.arac).map(i=>i.arac).pop(); // bakarak yazma: yalnızca son kullanılan araçla (kalem/parmak) yapılanlar karşılaştırılır
@@ -1256,14 +1839,14 @@ function analyze(code){
     const ready=G.length>=KURUCU&&fl.length>=enAz(t);
     let base=null;
     if(ready){const m=mean(fl),n=fl.length,v=fl.reduce((s,l)=>s+(l-m)**2,0)/(n-1);const sd=Math.max(0.08,Math.sqrt((n*v+25*pooled*pooled)/(n+25)));const w=Z_ESIK*1.2533*sd/Math.sqrt(G.at(-1).items.length);base={m,sd,geo:Math.exp(m),lo:Math.exp(m-w),hi:Math.exp(m+w)}}
-    const hs=TYPES[t].bilgi?hataSiniri(G.slice(0,KURUCU).flatMap(x=>x.items)):ERR_ESIK;
+    const hs=hataSiniri(G.slice(0,KURUCU).flatMap(x=>x.items));
     const entries=L.map(x=>{const j=G.indexOf(x),hizli=j<0;
       const ok=x.items.filter(i=>i.correct),err=1-ok.length/x.items.length;
       const med=ok.length?median(ok.map(i=>i.rt/1000)):null;
       let z=null;if(base&&ok.length)z=(median(ok.map(i=>Math.log(i.rt/1000)))-base.m)/(1.2533*base.sd/Math.sqrt(ok.length));
       const founding=!hizli&&j<KURUCU;
-      const flag=!hizli&&!founding&&!!base&&(err>=(x.items.length<3?1:hs)||(z!=null&&z>=Z_ESIK));
-      const why=flag?[err>=(x.items.length<3?1:hs)?T('hata'):null,(z!=null&&z>=Z_ESIK)?T('süre'):null].filter(Boolean).join('+'):'';
+      const flag=!hizli&&!founding&&!!base&&(err>=(x.items.length<3?1:hs)||(z!=null&&z>=Z_ESIK&&!suresiz(t,x.s)));
+      const why=flag?[err>=(x.items.length<3?1:hs)?T('hata'):null,(z!=null&&z>=Z_ESIK&&!suresiz(t,x.s))?T('süre'):null].filter(Boolean).join('+'):'';
       const hv=x.items.filter(i=>i.hava!=null).map(i=>i.hava);
       return {hizli,hava:hv.length?median(hv):null,date:x.s.start,si:x.si,n:x.items.length,nok:ok.length,err,med,z,founding,flag,why};
     });
@@ -1291,7 +1874,7 @@ function analyze(code){
     const ctrl=dev.includes('buyukluk'),al=new Set(dev.filter(t=>t!=='buyukluk').map(t=>TYPES[t].alan));
     if(ctrl)note=T('Kontrol görevi de yavaşladı. Genel bir neden olabilir (yorgunluk, uyku, hastalık, uzun devamsızlık). Önce bu nedenleri düşünün.');
     else if(al.size===1||(al.size===2&&al.has('okuma')&&al.has('yazma'))){
-      const TEK={matematik:'Sapma matematik görevlerinde toplanıyor.',okuma:'Sapma okuma görevlerinde toplanıyor.',yazma:'Sapma yazma görevlerinde toplanıyor. Çocuğun defterine de bakın.',fen:'Sapma fen sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.',sosyal:'Sapma sosyal bilgiler sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.'};
+      const TEK={matematik:'Sapma matematik görevlerinde toplanıyor.',okuma:'Sapma okuma görevlerinde toplanıyor.',yazma:'Sapma yazma görevlerinde toplanıyor. Çocuğun defterine de bakın.',hayat:'Sapma hayat bilgisi sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.',fen:'Sapma fen sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.',sosyal:'Sapma sosyal bilgiler sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.'};
       note=al.size===2?T('Sapma okuma ve yazma görevlerinde toplanıyor.'):al.has('matematik')&&types.buyukluk&&types.buyukluk.ready?T('Sapma matematik görevlerinde toplanıyor; kontrol görevi kendi düzeyinde.'):T(TEK[[...al][0]]);
       if(Object.keys(types).some(t=>TYPES[t].alan&&!al.has(TYPES[t].alan)&&types[t].ready))note+=' '+T('Öteki derslerde kalıcı bir değişiklik yok.');
     }
@@ -1403,16 +1986,19 @@ $('#btnPrint').onclick=()=>{$('#t-rapor').classList.add('printing');window.print
 
 /* ---------- 6 veri ---------- */
 function download(name,text,type){const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-$('#btnExport').onclick=()=>download('hcfe_yedek_'+today()+'.json',JSON.stringify(S),'application/json');
-$('#inImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.taskSessions))throw 0;if(!confirm(T('Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?')))return;S=Object.assign(blank(),d);save();refreshSampleBar();renderDataStat();alert(T('Yedek yüklendi.'))}catch(x){alert(T('Bu dosya bir yedek dosyası değil.'))}};r.readAsText(f);e.target.value=''};
-$('#btnCsv').onclick=()=>{const L=['kod,tarih,gorev,operand,alt,dogru,sure_ms,cevapsiz,dil,ders,havada'];S.taskSessions.forEach(s=>s.items.forEach(i=>L.push([s.code,s.start,i.type,i.operand,i.alt,i.correct?1:0,i.rt,i.missed?1:0,s.dil||'tr',s.ders||'mat',i.hava??''].join(','))));download('hcfe_gorevler_'+today()+'.csv',L.join('\n'),'text/csv')};
-$('#btnWipe').onclick=()=>{if(confirm(T('Bütün veriler bu bilgisayardan silinecek. Önce yedek aldınız mı? Silinsin mi?'))){S=blank();save();refreshSampleBar();renderDataStat()}};
-function renderDataStat(){$('#dataStat').textContent=(memOnly?T('Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir.')+' ':'')+(S.cls?T('Kayıtlı: {c} sınıfı, {n} kod, {t} görev oturumu, {k} kamera dersi.',{c:S.cls.code,n:S.pupils.length,t:S.taskSessions.length,k:S.camSessions.length}):T('Kayıtlı: {t} görev oturumu, {k} kamera dersi.',{t:S.taskSessions.length,k:S.camSessions.length}))}
+$('#btnExport').onclick=()=>download('hcfe_yedek_'+today()+'.json',JSON.stringify({surum:2,aktif:S.id,siniflar:[S,...DIGER].filter(s=>s.cls)}),'application/json');
+$('#inImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);const coklu=d&&Array.isArray(d.siniflar)&&d.siniflar.length&&d.siniflar.every(s=>s&&Array.isArray(s.taskSessions));if(!coklu&&(!d||!Array.isArray(d.taskSessions)))throw 0;if(!confirm(T('Yedek yüklenecek, mevcut veriler değişecek. Devam edilsin mi?')))return;const Y=(coklu?d.siniflar:[d]).map(ac);
+  if(!coklu){DIGER=[S,...DIGER].filter(s=>s.cls&&s.cls.code!==(Y[0].cls||{}).code)} /* eski, tek sınıflık yedek: yalnızca aynı kodlu sınıfın yerine geçer */ else DIGER=[];
+  const i=Math.max(0,Y.findIndex(s=>s.id===d.aktif));S=Y[i];DIGER.push(...Y.filter((_,j)=>j!==i));saveHepsi();sinifDegisti();alert(T('Yedek yüklendi.'))}catch(x){alert(T('Bu dosya bir yedek dosyası değil.'))}};r.readAsText(f);e.target.value=''};
+$('#btnCsv').onclick=()=>{const L=['kod,tarih,gorev,operand,alt,dogru,sure_ms,cevapsiz,dil,ders,havada,sinif_duzeyi'];(S.sample?[S]:siniflar().filter(s=>!s.sample)).flatMap(s=>s.taskSessions).forEach(s=>s.items.forEach(i=>L.push([s.code,s.start,i.type,i.operand,i.alt,i.correct?1:0,i.rt,i.missed?1:0,s.dil||'tr',s.ders||'mat',i.hava??'',s.grade].join(','))));download('hcfe_gorevler_'+today()+'.csv',L.join('\n'),'text/csv')};
+$('#btnWipe').onclick=()=>{if(confirm(T('Bütün veriler bu bilgisayardan silinecek. Önce yedek aldınız mı? Silinsin mi?'))){S=blank();DIGER=[];saveHepsi();sinifDegisti()}};
+function renderDataStat(){const L=siniflar(),sat=s=>T('Kayıtlı: {c} sınıfı, {n} kod, {t} görev oturumu, {k} kamera dersi.',{c:esc(sinifEtiket(s)),n:s.pupils.length,t:s.taskSessions.length,k:s.camSessions.length});$('#dataStat').innerHTML=(memOnly?T('Uyarı: Bu tarayıcı veri saklamaya izin vermiyor; sayfa kapanınca veriler silinir.')+'<br>':'')+(L.length?L.map(sat).join('<br>'):T('Kayıtlı: {t} görev oturumu, {k} kamera dersi.',{t:0,k:0}))}
 
 /* ---------- örnek veri ---------- */
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 $('#btnSample').onclick=()=>{
-  if((S.cls||S.taskSessions.length)&&!confirm(T('Mevcut veriler silinip örnek veri yüklenecek. Emin misiniz?')))return;
+  if(LESSON){alert(T('Önce süren kamera dersini bitirin.'));return}
+  DIGER=[S,...DIGER].filter(s=>s.cls&&!s.sample); /* gerçek sınıflar olduğu gibi kalır */
   S=blank();createClass('4A',4,36,6,3,2);S.sample=true;S.planOk=new Date().toISOString();
   /* Örnek veri her yüklemede aynı çıksın (gösterim için) */
   const rastgele=Math.random;let tohum=23757;Math.random=()=>(tohum=tohum*16807%2147483647)/2147483647;
@@ -1442,7 +2028,7 @@ $('#btnSample').onclick=()=>{
     const seats={};for(const k in S.plan){const c=S.plan[k];const n=+c.slice(-2);let vp=.72+.2*((n*13+L*7)%10)/10;if(c==='4A-07'&&L>=3)vp-=.18;seats[k]={code:c,visPct:Math.min(.97,vp),awayCount:4+((n*3+L)%9),medReturn:1.6+((n*7+L*3)%30)/10}}
     S.camSessions.push({id:'k'+L,start:date.toISOString(),end:date.toISOString(),seats});
   }
-  save();refreshSampleBar();renderClass();alert(T('Örnek veri yüklendi. "Raporlar" sekmesine bakabilirsiniz.'));
+  saveHepsi();sinifDegisti();alert(T('Örnek veri yüklendi. "Raporlar" sekmesine bakabilirsiniz.'));
 };
 
 /* ---------- 3 kamera ---------- */
@@ -1491,6 +2077,7 @@ async function fillDevices(secilen){
   const a=bul(S.cams.A)||(devs.some(d=>d.deviceId===secilen)?secilen:devs[0]?devs[0].deviceId:''),b=bul(S.cams.B);
   $('#selCamA').value=a;$('#selCamB').value=b===a?'':b;
 }
+function camForm(){$('#aFrom').value=S.cams.A.from;$('#aTo').value=S.cams.A.to;$('#bFrom').value=S.cams.B.from;$('#bTo').value=S.cams.B.to}
 function readCamForm(){
   if($('#selCamA').options.length>1){for(const k of ['A','B']){const o=$('#selCam'+k).selectedOptions[0];S.cams[k].dev=o.value;S.cams[k].ad=o.value?o.textContent:''}} // liste daha dolmadıysa kayıtlı seçim silinmesin
   S.cams.A.from=+$('#aFrom').value;S.cams.A.to=+$('#aTo').value;S.cams.B.from=+$('#bFrom').value;S.cams.B.to=+$('#bTo').value;save();
@@ -1646,9 +2233,10 @@ function renderLessonSummary(cs){
 }
 
 /* ---------- birden fazla sekme ---------- */
-window.addEventListener('storage',e=>{if(e.key!==LS)return;load();refreshSampleBar();const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif')});
+window.addEventListener('storage',e=>{if(e.key!==LS&&e.key!==LS_D)return;load();refreshSampleBar();const t=document.querySelector('.tabs button[aria-selected=true]');showTab(t?t.dataset.tab:'sinif')});
 /* ---------- dil değiştirme ---------- */
 function dilUygula(){
+  sinifSecici();camForm();
   sabitMetin();
   $('#btnCalib').textContent=T(calib?'Izgara tamam':'Izgarayı ayarla');
   $('#selCamA').options[0].textContent=T('— seçin —');$('#selCamB').options[0].textContent=T('— kullanma —');
