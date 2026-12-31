@@ -84,6 +84,8 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .codes{display:flex;flex-wrap:wrap;gap:8px}
 .codes button{font:800 16px Nunito,"Open Sans",sans-serif;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;min-width:84px}
 .codes button.on{border-color:var(--blue);background:var(--blue2);color:var(--blue)}
+.kodis{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:50px;margin:12px 0}.kodis b{font-size:20px}.kodis p{margin:0}
+#codeList button:hover{border-color:var(--blue)}
 .tprompt.metin{font-size:clamp(25px,4.2vw,46px);font-weight:800;line-height:1.35;max-width:22em;letter-spacing:.01em}
 .topts.metin{flex-direction:column;align-items:stretch;gap:14px;width:min(92vw,640px)}
 .topts.metin button{font-size:clamp(21px,2.8vw,32px);font-weight:800;min-height:72px;min-width:0;border-width:3px;border-radius:18px;line-height:1.25}
@@ -99,7 +101,7 @@ th{font-size:13px;color:var(--mute);font-weight:700}
 .yzler>div{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.yzler canvas{width:100%;height:110px;display:block}
 .yzler .codes{justify-content:center;margin-top:6px}
 .unite{display:flex;flex-direction:column;gap:6px;margin:8px 0 0}
-#dersler button{text-align:left}
+#dersler button{text-align:left}#dersler button:disabled{opacity:1;color:var(--mute);background:#f4f5f7;border-style:dashed;cursor:default}
 .grup{margin:16px 0 8px;font-size:16px;color:var(--mute)}
 .topts.resimli{gap:20px}.topts.resimli button{min-width:150px;min-height:170px;font-size:clamp(17px,2.2vw,24px);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;line-height:1.15;max-width:240px}
 .topts.resimli button span{font-size:clamp(64px,11vw,110px);line-height:1.1}
@@ -231,7 +233,8 @@ body.pcodes #t-sinif .card{display:none!important}
 <div class="card" id="clsInfo" hidden>
 <div class="row" style="justify-content:space-between;align-items:center"><h3 id="clsTitle" style="margin:0"></h3>
 <div class="row"><button class="btn ghost" id="btnAddPupil" data-t>+ Öğrenci ekle</button><button class="btn ghost" id="btnPrintCodes" data-t>Kod listesini yazdır</button><button class="btn ghost" id="btnSinifSil" style="color:var(--red);border-color:var(--red)" data-t>Bu sınıfı sil</button></div></div>
-<div class="codes" id="codeList" style="margin-top:12px"></div>
+<div class="kodis" id="kodIs"></div>
+<div class="codes" id="codeList"></div>
 <p class="small" style="margin-top:10px" data-t>Kod listesini yazdırıp çocukların adlarını <b>kâğıda elle</b> yazın. Bu kâğıt sınıfta, sizde kalır; sisteme girmez.</p>
 </div>
 <div class="card">
@@ -314,7 +317,7 @@ body.pcodes #t-sinif .card{display:none!important}
 <h2 data-t>Tablet görevi</h2>
 <p data-t>En fazla 17 soru: her görev türünden 5'er soru; matematikte ayrıca 2 kısa büyüklük sorusu. Her soruda doğru cevap ve cevaplama süresi kaydedilir. Cevap doğruysa yeşil tik, yanlışsa kırmızı çarpı görünür.</p>
 <div id="dersKutu" hidden>
-<h3>Dersi seçin</h3>
+<h3 data-t>Dersi seçin</h3>
 <div class="codes" id="dersler"></div>
 <p class="small" id="dersAciklama" style="margin:10px 0 0"></p>
 <div class="unite" id="uniteler"></div>
@@ -424,7 +427,7 @@ const SOZLUK={
 "<b>Yedeği geri yükle:</b> Bilgisayar değişirse ya da kayıtlar silinirse o dosyayı açar. Buradaki kayıtların yerine yedektekiler geçer.":["<b>Palauta varmuuskopio:</b> Avaa tiedoston, jos tietokone vaihtuu tai tiedot katoavat. Varmuuskopio korvaa täällä olevat tiedot.","<b>Restore a backup:</b> Opens that file if you change computers or lose your records. The backup replaces the records here.","<b>Sicherung laden:</b> Öffnet diese Datei, wenn Sie den Computer wechseln oder Daten verloren gehen. Die Sicherung ersetzt die Daten hier.","<b>Restaurer :</b> Ouvre ce fichier si vous changez d'ordinateur ou perdez vos données. La sauvegarde remplace les données présentes ici.","<b>Restaurar:</b> Abre ese archivo si cambia de ordenador o pierde los datos. La copia sustituye los datos que hay aquí.","<b>Восстановить:</b> Открывает этот файл, если вы сменили компьютер или потеряли данные. Копия заменит данные, которые есть здесь.","<b>Ripristina:</b> Apre quel file se cambia computer o perde i dati. Il backup sostituisce i dati presenti qui.","<b>Επαναφορά:</b> Ανοίγει το αρχείο αν αλλάξετε υπολογιστή ή χαθούν τα δεδομένα. Το αντίγραφο αντικαθιστά όσα υπάρχουν εδώ."],
 "<b>CSV:</b> Bütün cevapları Excel'de açılan bir tablo olarak indirir. Araştırma yapacaklar içindir.":["<b>CSV:</b> Lataa kaikki vastaukset taulukkona, joka avautuu Excelissä. Tarkoitettu tutkimuskäyttöön.","<b>CSV:</b> Downloads all answers as a table that opens in Excel. It is meant for research.","<b>CSV:</b> Lädt alle Antworten als Tabelle für Excel herunter. Gedacht für Forschungszwecke.","<b>CSV :</b> Télécharge toutes les réponses dans un tableau lisible avec Excel. Destiné à la recherche.","<b>CSV:</b> Descarga todas las respuestas en una tabla que se abre en Excel. Es para investigación.","<b>CSV:</b> Скачивает все ответы таблицей для Excel. Предназначено для исследований.","<b>CSV:</b> Scarica tutte le risposte in una tabella per Excel. Serve per la ricerca.","<b>CSV:</b> Κατεβάζει όλες τις απαντήσεις σε πίνακα για το Excel. Προορίζεται για έρευνα."],
 "<b>Yapar:</b> Her çocuğu kendi önceki performansıyla karşılaştırır, doğru sayısına da bakar. Birkaç oturum süren belirgin bir değişiklik ya da çok sayıda yanlış görürse öğretmene \"daha yakından incele\" der.":["<b>Tekee:</b> Vertaa jokaista lasta hänen omiin aiempiin suorituksiinsa ja katsoo myös oikeiden vastausten määrää. Jos se havaitsee useita kertoja kestävän selvän muutoksen tai paljon virheitä, se kehottaa opettajaa tarkastelemaan lähemmin.","<b>It does:</b> It compares each child with their own earlier performance and also looks at the number of correct answers. If it sees a clear change over several sessions or many mistakes, it tells the teacher to “look more closely”.","<b>Sie tut:</b> Sie vergleicht jedes Kind mit seinen eigenen früheren Leistungen und achtet auch auf die Zahl der richtigen Antworten. Bei einer deutlichen Veränderung über mehrere Sitzungen oder vielen Fehlern sagt sie der Lehrkraft: „genauer hinsehen“.","<b>Elle fait :</b> Elle compare chaque enfant à ses propres performances antérieures et regarde aussi le nombre de réponses justes. Si elle voit un changement net sur plusieurs séances ou beaucoup d'erreurs, elle dit à l'enseignant d'« observer de plus près ».","<b>Hace:</b> Compara a cada niño con su propio rendimiento anterior y mira también el número de respuestas correctas. Si ve un cambio claro durante varias sesiones o muchos errores, le dice al docente «observar con más atención».","<b>Делает:</b> Сравнивает каждого ребёнка с его собственными прежними результатами и учитывает число верных ответов. Если видит явное изменение на протяжении нескольких сеансов или много ошибок, советует учителю присмотреться внимательнее.","<b>Fa:</b> Confronta ogni bambino con le proprie prestazioni precedenti e guarda anche il numero di risposte corrette. Se vede un cambiamento evidente per più sessioni o molti errori, dice all'insegnante di «osservare con più attenzione».","<b>Κάνει:</b> Συγκρίνει κάθε παιδί με τις δικές του προηγούμενες επιδόσεις και κοιτά και τον αριθμό σωστών απαντήσεων. Αν δει σαφή αλλαγή σε πολλές συνεδρίες ή πολλά λάθη, λέει στον εκπαιδευτικό να «παρατηρήσει πιο προσεκτικά»."],
-"Hayat bilgisi":["Ympäristöoppi","Life studies","Sachkunde","Découverte du monde","Conocimiento del medio","Окружающий мир","Conoscenza del mondo","Μελέτη περιβάλλοντος"],
+"Hayat bilgisi":["Ympäristöoppi","Life studies","Sachunterricht","Questionner le monde","Conocimiento del Medio","Окружающий мир","Conoscenza del mondo","Μελέτη περιβάλλοντος"],
 "Sapma hayat bilgisi sorularında toplanıyor. Konu eksiği ya da devamsızlık olabilir. Bu sorular okuma da gerektirir.":["Poikkeama on ympäristöopin kysymyksissä. Syynä voi olla aukko aiheen osaamisessa tai poissaolo. Nämä kysymykset vaativat myös lukemista.","The change is in the life studies questions. A gap in the topic or absence may be the reason. These questions also require reading.","Die Abweichung zeigt sich in den Fragen zur Sachkunde. Grund können Lücken im Thema oder Fehlzeiten sein. Diese Fragen erfordern auch Lesen.","L'écart concerne les questions de découverte du monde. Une lacune sur le sujet ou une absence est possible. Ces questions demandent aussi de lire.","El cambio está en las preguntas de conocimiento del medio. Puede deberse a lagunas en el tema o a ausencias. Estas preguntas también exigen leer.","Отклонение наблюдается в вопросах по окружающему миру. Причиной могут быть пробелы в теме или пропуски. Эти вопросы требуют и чтения.","Lo scostamento riguarda le domande di conoscenza del mondo. Può dipendere da lacune sull'argomento o da assenze. Queste domande richiedono anche di leggere.","Η απόκλιση είναι στις ερωτήσεις μελέτης περιβάλλοντος. Μπορεί να οφείλεται σε κενά στο θέμα ή σε απουσίες. Οι ερωτήσεις αυτές απαιτούν και ανάγνωση."],
 "Hayat 1 · Okul":["Ympäristö 1 · Koulu","Life 1 · School","Sachk. 1 · Schule","Monde 1 · École","Medio 1 · Escuela","Мир 1 · Школа","Mondo 1 · Scuola","Περιβάλλον 1 · Σχολείο"],
 "Hayat 2 · Sağlık":["Ympäristö 2 · Terveys","Life 2 · Health","Sachk. 2 · Gesundheit","Monde 2 · Santé","Medio 2 · Salud","Мир 2 · Здоровье","Mondo 2 · Salute","Περιβάλλον 2 · Υγεία"],
@@ -587,6 +590,9 @@ const SOZLUK={
 "İki kelime aynı mı?":["Ovatko sanat samat?","Are the two words the same?","Sind die zwei Wörter gleich?","Les deux mots sont-ils pareils ?","¿Son iguales las dos palabras?","Эти два слова одинаковые?","Le due parole sono uguali?","Είναι ίδιες οι δύο λέξεις;"],
 "Aynı":["Samat","Same","Gleich","Pareils","Iguales","Да","Uguali","Ίδιες"],
 "Farklı":["Eri sanat","Different","Anders","Différents","Distintas","Нет","Diverse","Διαφορετικές"],
+"Dersi seçin":["Valitse oppiaine","Choose the subject","Fach wählen","Choisissez la matière","Elija la asignatura","Выберите предмет","Scelga la materia","Επιλέξτε μάθημα"],
+"hazırlanıyor":["valmisteilla","in preparation","in Vorbereitung","en préparation","en preparación","готовится","in preparazione","υπό προετοιμασία"],
+"Bu dilde şimdilik matematik ve kelime görevleri var. Öbür derslerin soruları, o dilde öğretmenlik yapan biriyle birlikte yazılmalıdır.":["Tällä kielellä on toistaiseksi matematiikan ja sanojen tehtäviä. Muiden aineiden kysymykset on laadittava yhdessä kyseisellä kielellä opettavan opettajan kanssa.","In this language there are maths and word tasks so far. The questions for the other subjects need to be written with a teacher who teaches in this language.","In dieser Sprache gibt es bisher Mathematik- und Wortaufgaben. Die Fragen für die anderen Fächer müssen gemeinsam mit einer Lehrkraft geschrieben werden, die in dieser Sprache unterrichtet.","Dans cette langue, il existe pour l'instant des tâches de mathématiques et de mots. Les questions des autres matières doivent être rédigées avec un enseignant qui enseigne dans cette langue.","En este idioma hay por ahora tareas de matemáticas y de palabras. Las preguntas de las demás asignaturas deben redactarse con un docente que enseñe en este idioma.","На этом языке пока есть задания по математике и со словами. Вопросы по остальным предметам нужно составлять вместе с учителем, преподающим на этом языке.","In questa lingua ci sono per ora attività di matematica e sulle parole. Le domande delle altre materie vanno scritte insieme a un insegnante che insegna in questa lingua.","Σε αυτή τη γλώσσα υπάρχουν προς το παρόν ασκήσεις μαθηματικών και λέξεων. Οι ερωτήσεις των άλλων μαθημάτων πρέπει να γραφτούν μαζί με εκπαιδευτικό που διδάσκει σε αυτή τη γλώσσα."],
 "Kodu seçin":["Valitse koodi","Choose the code","Code wählen","Choisissez le code","Elija el código","Выберите код","Scelga il codice","Επιλέξτε κωδικό"],
 "Görevi başlat":["Aloita tehtävä","Start task","Aufgabe starten","Commencer la tâche","Empezar la tarea","Начать задание","Avvia l'attività","Έναρξη δραστηριότητας"],
 "Önce sınıfı oluşturun.":["Luo ensin luokka.","Create the class first.","Legen Sie zuerst die Klasse an.","Créez d'abord la classe.","Primero cree la clase.","Сначала создайте класс.","Prima crei la classe.","Δημιουργήστε πρώτα την τάξη."],
@@ -1034,6 +1040,7 @@ const SOZLUK={
 "İlgi ve gelişim gözlendi. Yeni fırsatlar sunulabilir.":["Kiinnostusta ja kehitystä havaittu. Uusia tilaisuuksia voi tarjota.","Interest and progress observed. New opportunities can be offered.","Interesse und Fortschritt beobachtet. Neue Gelegenheiten können angeboten werden.","Intérêt et progrès observés. De nouvelles occasions peuvent être proposées.","Interés y progreso observados. Se pueden ofrecer nuevas oportunidades.","Замечены интерес и развитие. Можно предложить новые возможности.","Interesse e progressi osservati. Si possono offrire nuove occasioni.","Παρατηρήθηκε ενδιαφέρον και πρόοδος. Μπορούν να δοθούν νέες ευκαιρίες."],
 "Henüz öne çıkan bir alan yok, gözlem sürüyor.":["Mikään alue ei ole vielä noussut esiin, havainnointi jatkuu.","No area stands out yet; observation continues.","Noch sticht kein Bereich hervor, die Beobachtung läuft weiter.","Aucun domaine ne ressort encore, l'observation continue.","Aún no destaca ningún área; la observación continúa.","Пока ни одна область не выделяется, наблюдение продолжается.","Per ora nessuna area spicca, l'osservazione continua.","Δεν ξεχωρίζει ακόμη κάποιος τομέας, η παρατήρηση συνεχίζεται."],
 "Henüz fırsatı olmayan alanlar:":["Alueet, joihin ei ole vielä ollut tilaisuutta:","Areas with no opportunity yet:","Bereiche ohne bisherige Gelegenheit:","Domaines pas encore essayés :","Áreas aún sin oportunidad:","Области, где ещё не было возможности:","Aree senza occasioni finora:","Τομείς χωρίς ευκαιρία ακόμη:"],
+"Bir çocuğun koduna dokunun, ne yapmak istediğinizi seçin.":["Napauta lapsen koodia ja valitse, mitä haluat tehdä.","Tap a child's code and choose what you want to do.","Tippen Sie auf den Code eines Kindes und wählen Sie, was Sie tun möchten.","Touchez le code d'un enfant et choisissez ce que vous voulez faire.","Toque el código de un niño y elija lo que quiere hacer.","Нажмите на код ребёнка и выберите, что хотите сделать.","Tocchi il codice di un bambino e scelga cosa vuole fare.","Αγγίξτε τον κωδικό ενός παιδιού και επιλέξτε τι θέλετε να κάνετε."],
 "Yetenek":["Vahvuudet","Talents","Talente","Talents","Talentos","Способности","Talenti","Ταλέντα"],
 "Yetenek keşfi":["Vahvuuksien löytäminen","Talent discovery","Talente entdecken","Découverte des talents","Descubrir talentos","Раскрытие способностей","Scoperta dei talenti","Ανακάλυψη ταλέντων"],
 "Deneme bölümü":["Kokeiluosio","Trial section","Testbereich","Section d'essai","Sección de prueba","Пробный раздел","Sezione di prova","Δοκιμαστική ενότητα"],
@@ -1664,7 +1671,20 @@ function renderClass(){
   const has=!!S.cls;$('#clsInfo').hidden=!has;
   if(!has)return;
   $('#clsTitle').textContent=T('Seçili sınıf')+': '+(kcSinif(S)?S.cls.code+' · '+sinifAd(S.cls.grade)+' · '+T('{n} öğrenci',{n:S.pupils.length}):T('{c} · {s} · {n} öğrenci · {d} dizi × {r} sıra, her sırada {p} öğrenci',{c:S.cls.code,s:sinifAd(S.cls.grade),n:S.pupils.length,d:dz(),r:S.cls.rows,p:per()}));
-  $('#codeList').innerHTML=S.pupils.map(p=>'<button disabled>'+p+'</button>').join('');
+  if(!S.pupils.includes(kodSec))kodSec=null;
+  $('#codeList').innerHTML=S.pupils.map(p=>'<button data-p="'+p+'" class="'+(p===kodSec?'on':'')+'" aria-pressed="'+(p===kodSec)+'">'+p+'</button>').join('');
+  $$('#codeList button').forEach(b=>b.onclick=()=>{kodSec=kodSec===b.dataset.p?null:b.dataset.p;renderClass();const y=document.querySelector('#codeList button[data-p="'+b.dataset.p+'"]');if(y)y.focus({preventScroll:true});const k=$('#kodIs').getBoundingClientRect();if(kodSec&&k.top<70)window.scrollBy({top:k.top-90,behavior:'smooth'})});
+  $('#kodIs').innerHTML=kodSec?'<b>'+kodSec+'</b>'+(kcSinif(S)?[['gelisim','Gelişim'],['yetenek','Yetenek']]:[['gorev','Tablet görevi'],['rapor','Raporlar'],['yetenek','Yetenek']]).map(([k,a])=>'<button class="btn" data-is="'+k+'">'+T(a)+'</button>').join(''):'<p>'+T('Bir çocuğun koduna dokunun, ne yapmak istediğinizi seçin.')+'</p>';
+  $$('#kodIs [data-is]').forEach(b=>b.onclick=()=>kodAc(b.dataset.is,kodSec));
+}
+/* Sınıf listesinde seçilen çocuğun görevini, raporunu, gözlem kartını ya da yetenek profilini açar */
+let kodSec=null;
+function kodAc(yer,kod){
+  if(yer==='gorev')selCode=kod;
+  if(yer==='gelisim'){gKod=kod;gC=null;gGor='kart'}
+  if(yer==='yetenek'){yKod=kod;yAktif=null;yGor='profil'}
+  showTab(yer);
+  if(yer==='rapor'){$('#selReport').value=kod;renderReport()}
 }
 
 /* ---------- 2 oturma planı ---------- */
@@ -1749,7 +1769,7 @@ const TYPES={
 };
 const TYPE_ORDER=['ritmik','toplama','cikarma','carpma','sayi','harfbul','resim','kelime','gercek','hece','cumle','bosluk','yazim','harf','kopya','hb1','hb2','hb3','hb4','hb5','hb6','fu1','fu2','fu3','fu4','fu5','fu6','fu7','fu8','fen1','fen2','fen3','fen4','fen5','fen6','fen7','sos1','sos2','sos3','sos4','sos5','sos6','sos7','buyukluk'];
 const GRUPLAR=[['matematik','Matematik'],['okuma','Okuma'],['yazma','Yazma'],['hayat','Hayat bilgisi'],['fen','Fen bilimleri'],['sosyal','Sosyal bilgiler']];
-/* Matematik dışındaki dersler Türkçedir; başka dilde yalnızca matematik ve kelime görevi çıkar. Her düzeyin kendi soruları vardır (bkz. BANKA ve DUZEY). */
+/* Bu ders metinleri Türkçe içindir; başka dillerin ders adları DERS_DIL içindedir, orada yalnızca matematik ve kelime görevi çıkar. Her düzeyin kendi soruları vardır (bkz. BANKA ve DUZEY). */
 const DERSLER={
   mat:{ad:'Matematik',acik:'Ritmik sayma, toplama, çıkarma, çarpma, sayı karşılaştırma ve 2 kısa büyüklük sorusu. Yaklaşık 2 dakika.'},
   oku:{ad:'Türkçe · okuma',acik:{1:'Harf tanıma, resmin adını bulma, kelime ayırt etme, hece sayma. Yaklaşık 3 dakika. Yalnızca öğrettiğiniz harf gruplarını işaretleyin; kelimeler o harflerden seçilir. Görevin ne istediğini çocuğa siz söyleyin.',x:'Kelime ayırt etme, gerçek kelimeyi bulma, hece sayma, cümle okuma, boşluk doldurma. Yaklaşık 3 dakika.'}},
@@ -1773,13 +1793,25 @@ const UNITELER={fen:["Yer Kabuğu ve Dünya'mızın Hareketleri","Besinlerimiz",
 const UNITE_ALANI={fen:'fenUnite',sos:'sosUnite',hb:'hbUnite'};
 const dersVar=()=>DIL==='tr'&&!!S.cls;
 let selDers='mat';
-const dersSimdi=()=>dersVar()&&DERS_SINIF[sinifNo()].includes(selDers)?selDers:'mat';
+/* Türkçe dışındaki dillerde dersler, o ülkenin ilkokul programındaki adlarıyla görünür. Görevi hazır olanlar DERS_HAZIR içindedir. Program adları Aralık 2026'da resmî kaynaklardan bakıldı. */
+const DERS_HAZIR=['mat','oku'];
+const DERS_DIL={
+  fi:g=>[['oku','Äidinkieli · lukeminen'],['yaz','Äidinkieli · kirjoittaminen'],['fen','Ympäristöoppi'],...(g>=4?[['sos','Yhteiskuntaoppi']]:[])],
+  en:g=>[['oku','English · reading'],['yaz','English · writing'],['fen','Science'],['sos','History and geography']],
+  de:g=>[['oku','Deutsch · Lesen'],['yaz','Deutsch · Schreiben'],['hb','Sachunterricht']],
+  fr:g=>[['oku','Français · lecture'],['yaz','Français · écriture'],...(g===2||g===3?[['hb','Questionner le monde']]:[['fen','Sciences et technologie'],['sos','Histoire et géographie']])],
+  es:g=>[['oku','Lengua · lectura'],['yaz','Lengua · escritura'],['hb','Conocimiento del Medio']],
+  ru:g=>[['oku','Литературное чтение'],['yaz','Русский язык'],['hb','Окружающий мир']],
+  it:g=>[['oku','Italiano · lettura'],['yaz','Italiano · scrittura'],['fen','Scienze'],['sos','Storia e geografia']],
+  el:g=>[['oku','Γλώσσα · ανάγνωση'],['yaz','Γλώσσα · γραφή'],['hb','Μελέτη Περιβάλλοντος'],...(g>=3?[['sos','Ιστορία']]:[])]
+};
+const dersSimdi=()=>(dersVar()?DERS_SINIF[sinifNo()]:DERS_HAZIR).includes(selDers)?selDers:'mat';
 function rotating(g,ders){
+  if(!dersVar()&&ders==='oku')return ['kelime'];
   if(ders==='oku')return +g===1?['harfbul','resim','kelime','hece']:['kelime','gercek','hece','cumle','bosluk'];
   if(ders==='yaz')return +g===1?['harf','kopya']:['yazim','harf','kopya'];
   if(UNITE_ALANI[ders])return uniteOku(ders).map(u=>(ders==='fen'&&+g===3?'fu':ders)+u);
-  if(dersVar())return g>=2?['ritmik','toplama','cikarma','carpma','sayi']:['ritmik','toplama','cikarma','sayi'];
-  return g>=2?['ritmik','toplama','cikarma','carpma','sayi','kelime']:['ritmik','toplama','cikarma','sayi','kelime']}
+  return g>=2?['ritmik','toplama','cikarma','carpma','sayi']:['ritmik','toplama','cikarma','sayi']}
 function sessionTypes(code,g,ders){
   ders=ders||dersSimdi();
   const k=S.taskSessions.filter(s=>s.code===code&&(s.ders||'mat')===ders).length,rot=rotating(g,ders),n=rot.length,m=Math.min(3,n);
@@ -2645,7 +2677,13 @@ function blok(t,g,code){
 }
 let selCode=null,RUN=null;
 function renderDers(){
-  const v=dersVar();$('#dersKutu').hidden=!v;if(!v)return;
+  $('#dersKutu').hidden=!S.cls;if(!S.cls)return;
+  if(!dersVar()){ /* Türkçe dışı: o ülkenin ders adları */
+    selDers=dersSimdi();const g=sinifNo(),L=[['mat',T('Matematik')],...DERS_DIL[DIL](g)],H=k=>DERS_HAZIR.includes(k);
+    $('#dersler').innerHTML=L.map(([k,ad])=>'<button data-d="'+k+'"'+(H(k)?'':' disabled')+' class="'+(k===selDers?'on':'')+'">'+esc(ad)+(H(k)?'':'<br><span class="small">'+T('hazırlanıyor')+'</span>')+'</button>').join('');
+    $$('#dersler button:not([disabled])').forEach(b=>b.onclick=()=>{selDers=b.dataset.d;renderTaskCodes()});
+    $('#dersAciklama').textContent=[...rotating(g,selDers),...(selDers==='mat'?['buyukluk']:[])].map(t=>T(TYPES[t].ad)).join(', ')+'. '+T('Bu dilde şimdilik matematik ve kelime görevleri var. Öbür derslerin soruları, o dilde öğretmenlik yapan biriyle birlikte yazılmalıdır.');
+    $('#uniteler').innerHTML='';return}
   const DL=DERS_SINIF[sinifNo()];if(!DL.includes(selDers))selDers='mat';
   $('#dersler').innerHTML=DL.map(k=>'<button data-d="'+k+'" class="'+(k===selDers?'on':'')+'">'+DERSLER[k].ad+'</button>').join('');
   $$('#dersler button').forEach(b=>b.onclick=()=>{selDers=b.dataset.d;renderTaskCodes()});
@@ -2657,7 +2695,7 @@ $('#chkIsaret').onchange=e=>{S.isaret=e.target.checked;save()};
 function renderTaskCodes(){
   renderDers();$('#chkIsaret').checked=S.isaret;
   if(!S.cls){$('#taskCodes').innerHTML='<p>'+T('Önce sınıfı oluşturun.')+'</p>';return}
-  $('#taskCodes').innerHTML=S.pupils.map(p=>'<button data-p="'+p+'" class="'+(p===selCode?'on':'')+'">'+p+'<br><span class="small">'+T('{n} oturum',{n:S.taskSessions.filter(s=>s.code===p&&(!dersVar()||(s.ders||'mat')===selDers)).length})+'</span></button>').join('');
+  $('#taskCodes').innerHTML=S.pupils.map(p=>'<button data-p="'+p+'" class="'+(p===selCode?'on':'')+'">'+p+'<br><span class="small">'+T('{n} oturum',{n:S.taskSessions.filter(s=>s.code===p&&(s.ders||'mat')===selDers).length})+'</span></button>').join('');
   $$('#taskCodes button').forEach(b=>b.onclick=()=>{selCode=b.dataset.p;renderTaskCodes()});
   $('#btnTaskStart').disabled=!selCode;
   $('#taskPlanTxt').textContent=selCode?T('Bu oturumdaki görevler: {l}',{l:sessionTypes(selCode,S.cls.grade).map(t=>T(TYPES[t].ad)).join(', ')}):'';
@@ -3869,7 +3907,7 @@ $('#btnSample').onclick=()=>{
   const rastgele=Math.random;let tohum=23757;Math.random=()=>(tohum=tohum*16807%2147483647)/2147483647;
   S.fenUnite=[1,2,3];S.sosUnite=[1,2,3];
   const BASE={ritmik:2.6,toplama:3.3,cikarma:3.7,carpma:3.0,sayi:1.9,kelime:2.2,buyukluk:1.6,gercek:2.3,hece:3.6,cumle:4.8,bosluk:5.2,yazim:4.4,harf:9,kopya:7.5};
-  const DERS_N=dersVar()?{mat:14,oku:12,yaz:10,fen:9,sos:9}:{mat:16};
+  const DERS_N=dersVar()?{mat:14,oku:12,yaz:10,fen:9,sos:9}:{mat:16,oku:10};
   const d0=new Date();d0.setDate(d0.getDate()-46);
   const kids=S.pupils.slice(0,12);
   kids.forEach((code,ci)=>{
